@@ -1,0 +1,44 @@
+{
+  "name": "@hestia-earth/data",
+  "version": "0.0.0",
+  "description": "Hestia Data Utils library",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "release": "standard-version -a",
+    "postrelease": "git push origin master --follow-tags"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@gitlab.com/hestia-earth/hestia-data-utils.git"
+  },
+  "keywords": [
+    "hestia",
+    "data",
+    "plot"
+  ],
+  "author": "Guillaume Royer <guillaume@hestia.earth>",
+  "license": "GPL-3.0-or-later",
+  "bugs": {
+    "url": "https://gitlab.com/hestia-earth/hestia-data-utils/issues"
+  },
+  "homepage": "https://gitlab.com/hestia-earth/hestia-data-utils#readme",
+  "devDependencies": {
+    "@commitlint/cli": "^16.2.1",
+    "@commitlint/config-conventional": "^16.2.1",
+    "husky": "^4.3.8",
+    "standard-version": "^9.3.2"
+  },
+  "standard-version": {
+    "scripts": {
+      "postchangelog": "node scripts/update-package-version.js && git add hestia_earth/data/version.py"
+    }
+  },
+  "husky": {
+    "hooks": {
+      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# admins
+CODEOWNERS @mebibou
+/envs/ @mebibou
+.gitlab-ci.yml @mebibou
+setup.py @mebibou
+
+# hestia
+CONTRIBUTING.md @hestia-earth
+LICENSE @hestia-earth
+README.md @hestia-earth

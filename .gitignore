@@ -1,0 +1,26 @@
+**/.idea
+**/__pycache__
+**/*.pyc
+*.DS_Store
+
+.pytest_cache
+coverage/
+.coverage
+*.zip
+.env
+samples/
+*.png
+
+# distribution
+build/
+dist/
+*.egg-info
+
+# python files
+python/docs/_autosummary
+python/docs/_build
+
+# nodejs
+node_modules/
+.nyc_output/
+coverage/

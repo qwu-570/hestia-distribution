@@ -1,0 +1,29 @@
+default:
+  image: python:3.9
+  before_script:
+    - pip install -r requirements.txt
+
+stages:
+  - test
+
+lint-commit:
+  image: node:12
+  stage: test
+  before_script:
+    - npm install
+  script:
+    - git fetch origin develop
+    - npx commitlint --from=origin/develop
+  except:
+    - tags
+    - develop
+    - master
+
+lint:
+  stage: test
+  before_script:
+    - pip install flake8
+  script:
+    - flake8
+  except:
+    - tags
