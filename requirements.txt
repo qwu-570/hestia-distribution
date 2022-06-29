@@ -1,0 +1,6 @@
+hestia_earth.utils>=0.10.0
+numpy
+pandas
+scipy
+seaborn==0.11.2
+matplotlib
