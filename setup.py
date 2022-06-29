@@ -13,14 +13,14 @@ REQUIRES = (HERE / 'requirements.txt').read_text().splitlines()
 
 # This call to setup() does all the work
 setup(
-    name='hestia-earth-utils',
+    name='hestia-earth-data',
     version=VERSION,
-    description="Hestia's utils library",
+    description="Hestia's Data utils library",
     long_description=README,
     long_description_content_type='text/markdown',
-    url='https://gitlab.com/hestia-earth/hestia-utils',
+    url='https://gitlab.com/hestia-earth/hestia-data-utils',
     author='Hestia Team',
-    author_email='guillaumeroyer.mail@gmail.com',
+    author_email='guillaume@hestia.earth',
     license='GPL-3.0-or-later',
     classifiers=[
         'License :: OSI Approved :: GNU General Public License v3 (GPLv3)',
@@ -29,9 +29,5 @@ setup(
     packages=find_packages(exclude=('tests', 'scripts')),
     include_package_data=True,
     install_requires=REQUIRES,
-    python_requires='>=3',
-    scripts=[
-        'bin/hestia-pivot-csv',
-        'bin/hestia-format-upload'
-    ]
+    python_requires='>=3'
 )
