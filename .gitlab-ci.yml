@@ -5,6 +5,7 @@ default:
 
 stages:
   - test
+  - deploy
 
 lint-commit:
   image: node:12
@@ -26,4 +27,23 @@ lint:
   script:
     - flake8
   except:
+    - tags
+
+deploy-dev:
+  stage: deploy
+  script:
+    - python setup.py sdist bdist_wheel
+    - pip install twine
+    - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --repository-url https://test.pypi.org/legacy/ dist/* || true
+    - twine upload -u npm -p $GITLAB_NPM_TOKEN --repository-url https://$GITLAB_PYPI_URL dist/* || true
+  only:
+    - develop
+
+deploy:
+  stage: deploy
+  script:
+    - python setup.py sdist bdist_wheel
+    - pip install twine
+    - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --skip-existing dist/*
+  only:
     - tags
