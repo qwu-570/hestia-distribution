@@ -8,7 +8,8 @@ FERTILIZER_COLUMNS = [
     'Nitrogen (kg N)',
     'Phosphorus (kg P2O5)',
     'Sulphur (kg K2O)',
-    'Magnesium (kg Mg)'
+    'Magnesium (kg Mg)',
+    'FertCompleteness'
 ]
 FERTILIZER_UNITS = [
     'kg N',
@@ -38,6 +39,6 @@ def cycle_yield_distribution(cycles: list):
 
     for cycle in cycles:
         value = list_sum(find_primary_product(cycle).get('value'))
-        df.loc[cycle.get('@id')] = [value] + _cycle_fertilizers(cycle)
+        df.loc[cycle.get('@id')] = [value] + _cycle_fertilizers(cycle) + [cycle.get('dataCompleteness')['fertilizer']]
 
     return df

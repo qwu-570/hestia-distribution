@@ -71,12 +71,14 @@ def main():
     print('Computing yield distribution...')
     df_yield = cycle_yield_distribution(cycles)
 
-    hue='Phosphorus known'
-    df_yield[hue] = df_yield['Phosphorus (kg P2O5)'] > 0
+    hue='Phosphorus used'
+    df_yield[hue] = (df_yield['Phosphorus (kg P2O5)'] > 0)
+    df_yield.loc[:, hue] = df_yield[hue].map({True: 'Yes', False: 'No or unknown'}) # Replace boolean by string
+    hue_order = ['Yes', 'No or unknown']
 
     print('Plotting...')
     sns.jointplot(
-        data=df_yield, x=FERTILIZER_COLUMNS[0], y=YIELD_COLUMN, kind='kde', hue=hue
+        data=df_yield, x=FERTILIZER_COLUMNS[0], y=YIELD_COLUMN, kind='kde', hue=hue, hue_order=hue_order
     ).savefig(args.output_file)
 
 
