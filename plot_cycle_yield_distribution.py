@@ -56,7 +56,8 @@ def main():
                         "site.country.name": args.country_name
                     }
                 }
-            ]
+            ],
+            "must_not": [{"match": {"aggregated": True}}]
         }
     }, limit=args.limit)
     print('Found', len(cycles), 'cycles in total, restricting by product with yield...')
