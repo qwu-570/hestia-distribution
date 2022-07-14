@@ -1,6 +1,6 @@
 import pandas as pd
 from hestia_earth.utils.model import find_primary_product
-from hestia_earth.utils.tools import list_sum
+from hestia_earth.utils.tools import list_sum, list_average
 
 
 YIELD_COLUMN = 'Grain yield (kg/ha)'
@@ -38,7 +38,7 @@ def cycle_yield_distribution(cycles: list):
     df = pd.DataFrame(index=list(map(lambda c: c.get('@id'), cycles)), columns=[YIELD_COLUMN] + FERTILIZER_COLUMNS)
 
     for cycle in cycles:
-        value = list_sum(find_primary_product(cycle).get('value'))
+        value = list_average(find_primary_product(cycle).get('value'))
         df.loc[cycle.get('@id')] = [value] + _cycle_fertilizers(cycle) + [cycle.get('dataCompleteness')['fertilizer']]
 
     return df

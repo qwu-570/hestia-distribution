@@ -11,7 +11,7 @@ import sys
 import argparse
 from hestia_earth.utils.api import search, download_hestia
 from hestia_earth.utils.model import find_primary_product
-from hestia_earth.utils.tools import list_sum
+from hestia_earth.utils.tools import list_average
 from hestia_earth.data.distribution import YIELD_COLUMN, FERTILIZER_COLUMNS, cycle_yield_distribution
 
 parser = argparse.ArgumentParser()
@@ -29,7 +29,7 @@ args = parser.parse_args()
 def _filter_primary_product(product_name: str):
     def run_filter(cycle: dict):
         primary_product = find_primary_product(cycle) or {}
-        product_value = list_sum(primary_product.get('value', [0]))
+        product_value = list_average(primary_product.get('value', [0]))
         return primary_product.get('term', {}).get('name') == product_name and product_value > 0
     return run_filter
 
