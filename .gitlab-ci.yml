@@ -29,6 +29,25 @@ lint:
   except:
     - tags
 
+test:
+  stage: test
+  before_script:
+    - pip install -r requirements.txt
+    - pip install pytest-cov pytest-xdist coverage
+  script:
+    - pytest -n 5 --cov-config=.coveragerc --cov-report term --cov-report html --cov=./ --cov-fail-under=90
+    - coverage run -m pytest && coverage report && coverage xml
+  coverage: /Total coverage\s*:\s*([^%]+)/
+  artifacts:
+    paths:
+      - coverage/
+    reports:
+      coverage_report:
+        coverage_format: cobertura
+        path: coverage.xml
+  except:
+    - tags
+
 deploy-dev:
   stage: deploy
   script:

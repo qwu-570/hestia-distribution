@@ -1,0 +1,1402 @@
+[
+  {
+    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
+    "@id": "zk2zj1l7oc7-",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "192N (Plot 9)",
+    "site": {
+      "@id": "z9w-4yxmvfhz",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "enpqexrh0huw",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          7287.5
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "3kfjccvqpvzb",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          148.8
+        ],
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          192
+        ],
+        "@type": "Input"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          132.8
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - 192N (Plot 9)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.3.1",
+    "originalId": "540"
+  },
+  {
+    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
+    "@id": "b-q0ahoqmads",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "288N (Plot 16)",
+    "site": {
+      "@id": "6hffwuvvigh_",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "enpqexrh0huw",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          8247.142857142857
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "3kfjccvqpvzb",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          197.2
+        ],
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          288
+        ],
+        "@type": "Input"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          210.6
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - 288N (Plot 16)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.3.1",
+    "originalId": "543"
+  },
+  {
+    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
+    "@id": "mo7gcz_yp_tu",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "FYM + 96N (Plot 21)",
+    "site": {
+      "@id": "66lzagoaakuw",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "enpqexrh0huw",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          8254.285714285716
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "3kfjccvqpvzb",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          170
+        ],
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          96
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Manure, fresh (kg N)",
+          "termType": "organicFertilizer",
+          "@id": "manureFreshKgN",
+          "units": "kg N"
+        },
+        "value": [
+          265
+        ],
+        "@type": "Input"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          340.2
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - FYM + 96N (Plot 21)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.3.1",
+    "originalId": "545"
+  },
+  {
+    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
+    "@id": "q7shnqwetcit",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "48N (Plot 6)",
+    "site": {
+      "@id": "z9w-4yxmvfhz",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "enpqexrh0huw",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          3535
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "3kfjccvqpvzb",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          50.7
+        ],
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          48
+        ],
+        "@type": "Input"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          52.6
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - 48N (Plot 6)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.3.1",
+    "originalId": "537"
+  },
+  {
+    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
+    "@id": "wbwvqsn_ou_q",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "240N (Plot 15)",
+    "site": {
+      "@id": "z9w-4yxmvfhz",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "enpqexrh0huw",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          7709.999999999999
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "3kfjccvqpvzb",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          175.6
+        ],
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          240
+        ],
+        "@type": "Input"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          197.5
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - 240N (Plot 15)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.3.1",
+    "originalId": "541"
+  },
+  {
+    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
+    "@id": "bhz-zh4tmsaj",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "96N (Plot 7)",
+    "site": {
+      "@id": "z9w-4yxmvfhz",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "enpqexrh0huw",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          5160.000000000001
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "3kfjccvqpvzb",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          79.3
+        ],
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          96
+        ],
+        "@type": "Input"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          66.4
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - 96N (Plot 7)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.3.1",
+    "originalId": "538"
+  },
+  {
+    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
+    "@id": "1dzvcw818brh",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "144N (Plot 8)",
+    "site": {
+      "@id": "z9w-4yxmvfhz",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "enpqexrh0huw",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          6321.25
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "3kfjccvqpvzb",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          108.9
+        ],
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          114
+        ],
+        "@type": "Input"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          97.4
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - 144N (Plot 8)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.3.1",
+    "originalId": "539"
+  },
+  {
+    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
+    "@id": "8alk_tsvft57",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "No N (Plot 5)",
+    "site": {
+      "@id": "z9w-4yxmvfhz",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "enpqexrh0huw",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          1082.5
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "3kfjccvqpvzb",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          16.1
+        ],
+        "@type": "Product"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          47
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - No N (Plot 5)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.3.1",
+    "originalId": "536"
+  },
+  {
+    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
+    "@id": "pumtm6xfblfn",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "No N (Plot 5)",
+    "site": {
+      "@id": "6hffwuvvigh_",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "enpqexrh0huw",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          1161.4285714285716
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "3kfjccvqpvzb",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          17.2
+        ],
+        "@type": "Product"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          37.3
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - No N (Plot 5)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.3.1",
+    "originalId": "542"
+  },
+  {
+    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
+    "@id": "b0qzkxiewbcl",
+    "@type": "Cycle",
+    "site": {
+      "@id": "e05wcqhsnelh",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "3dr96pefvmcu",
+      "@type": "Source"
+    },
+    "functionalUnit": "1 ha",
+    "endDate": "2007",
+    "description": "Winter bread wheat, conventional",
+    "dataCompleteness": {
+      "electricityFuel": false,
+      "material": false,
+      "fertilizer": true,
+      "other": false,
+      "pesticidesAntibiotics": false,
+      "soilAmendments": true,
+      "water": true,
+      "products": true,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "@type": "Completeness"
+    },
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Inorganic Nitrogen fertilizer, unspecified (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "inorganicNitrogenFertilizerUnspecifiedKgN",
+          "units": "kg N"
+        },
+        "value": [
+          205.52856732634288
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Inorganic Phosphorus fertilizer, unspecified (kg P2O5)",
+          "termType": "inorganicFertilizer",
+          "@id": "inorganicPhosphorusFertilizerUnspecifiedKgP2O5",
+          "units": "kg P2O5"
+        },
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Inorganic Potassium fertilizer, unspecified (kg K2O)",
+          "termType": "inorganicFertilizer",
+          "@id": "inorganicPotassiumFertilizerUnspecifiedKgK2O",
+          "units": "kg K2O"
+        },
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Lime",
+          "termType": "soilAmendment",
+          "@id": "lime",
+          "units": "kg CaCO3"
+        },
+        "value": [
+          1364.6898432174505
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Dolomitic lime",
+          "termType": "soilAmendment",
+          "@id": "dolomiticLime",
+          "units": "kg CaMg(CO3)2"
+        },
+        "value": [
+          0
+        ],
+        "@type": "Input"
+      }
+    ],
+    "practices": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Rainfed",
+          "termType": "waterRegime",
+          "@id": "rainfed",
+          "units": "%"
+        },
+        "@type": "Practice"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Full tillage",
+          "termType": "tillage",
+          "@id": "fullTillage",
+          "units": "%"
+        },
+        "@type": "Practice"
+      }
+    ],
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          7731.958762886598
+        ],
+        "primary": true,
+        "economicValueShare": 100,
+        "@type": "Product"
+      }
+    ],
+    "transformations": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Grain drying (kg grain)",
+          "termType": "operation",
+          "@id": "grainDryingKgGrain",
+          "units": "kg"
+        },
+        "inputs": [
+          {
+            "term": {
+              "@type": "Term",
+              "termType": "crop",
+              "name": "Wheat, grain",
+              "units": "kg",
+              "@id": "wheatGrain"
+            },
+            "value": [
+              7731.958762886598
+            ],
+            "@type": "Input"
+          }
+        ],
+        "products": [
+          {
+            "term": {
+              "@type": "Term",
+              "termType": "crop",
+              "name": "Wheat, grain",
+              "units": "kg",
+              "@id": "wheatGrain"
+            },
+            "value": [
+              7500
+            ],
+            "primary": true,
+            "@type": "Product"
+          }
+        ],
+        "@type": "Transformation"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "GWP100",
+          "termType": "characterisedIndicator",
+          "@id": "gwp100",
+          "units": "kg CO2eq"
+        },
+        "methodModel": {
+          "@type": "Term",
+          "name": "IPCC (2007)",
+          "termType": "model",
+          "@id": "ipcc2007"
+        },
+        "value": [
+          82.5
+        ],
+        "methodTier": "background",
+        "inputs": [
+          {
+            "@type": "Term",
+            "name": "Seed",
+            "termType": "other",
+            "@id": "seed",
+            "units": "kg"
+          }
+        ],
+        "@type": "Emission"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "CO2, to air, lime hydrolysis",
+          "termType": "emission",
+          "@id": "co2ToAirLimeHydrolysis",
+          "units": "kg CO2"
+        },
+        "methodModel": {
+          "@type": "Term",
+          "name": "IPCC (2006)",
+          "termType": "model",
+          "@id": "ipcc2006"
+        },
+        "value": [
+          600
+        ],
+        "methodTier": "tier 1",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 2007 - Winter bread wheat, convention...",
+    "dataDescription": "Modelled GWP100 and CO2 emissions. Partial data on inputs and products. No site measurements.",
+    "schemaVersion": "7.7.1",
+    "originalId": "84"
+  }
+]

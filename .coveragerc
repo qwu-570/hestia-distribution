@@ -1,0 +1,11 @@
+[run]
+omit =
+    setup.py
+    tests/*
+    hestia_earth/distribution/version.py
+    generate_yield_prior.py
+    plot_cycle_yield_distribution.py
+    plot_yield_prior.py
+
+[html]
+directory=coverage
