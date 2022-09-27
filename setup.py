@@ -1,7 +1,7 @@
 import pathlib
 from setuptools import find_packages, setup
 
-from hestia_earth.data.version import VERSION
+from hestia_earth.distribution.version import VERSION
 
 # The directory containing this file
 HERE = pathlib.Path(__file__).parent
@@ -13,7 +13,7 @@ REQUIRES = (HERE / 'requirements.txt').read_text().splitlines()
 
 # This call to setup() does all the work
 setup(
-    name='hestia-earth-data',
+    name='hestia-earth-distribution',
     version=VERSION,
     description="Hestia's Data utils library",
     long_description=README,

@@ -7,12 +7,11 @@ load_dotenv()
 
 
 import seaborn as sns
-import sys
 import argparse
 from hestia_earth.utils.api import search, download_hestia
 from hestia_earth.utils.model import find_primary_product
 from hestia_earth.utils.tools import list_average
-from hestia_earth.data.distribution import YIELD_COLUMN, FERTILIZER_COLUMNS, cycle_yield_distribution
+from hestia_earth.distribution.cycle_yield import YIELD_COLUMN, FERTILIZER_COLUMNS, cycle_yield_distribution
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--output-file', type=str, default='result.png',
