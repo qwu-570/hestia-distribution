@@ -1,7 +1,3 @@
-# usage:
-# 1. Install python-dotenv
-# 2. Set your env variables in a `.env` file
-# 3. Run `python plot_cycle_yield_distribution.py "Wheat, grain" "United Kingdom"`
 from dotenv import load_dotenv
 load_dotenv()
 

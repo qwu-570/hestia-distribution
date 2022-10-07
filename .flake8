@@ -1,4 +1,4 @@
 [flake8]
-exclude = plot_cycle_yield_distribution.py
+exclude = generate_prior_yield.py, plot_cycle_yield_distribution.py, plot_prior_yield.py
 max-line-length = 120
 max-complexity = 6

@@ -10,6 +10,11 @@ coverage/
 .env
 samples/
 *.png
+!tests/fixtures/**/*.png
+*.pkl
+!tests/fixtures/**/*.pkl
+*.csv
+!tests/fixtures/**/*.csv
 
 # distribution
 build/
