@@ -22,4 +22,5 @@ def test_cycle_yield_distribution():
     result.index.name = 'id'
     _round_column(result, 'Grain yield (kg/ha)')
     _round_column(result, 'Nitrogen (kg N)')
+    result.to_csv('distribution.csv')
     assert result.to_csv() == expected.to_csv()

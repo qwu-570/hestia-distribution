@@ -14,7 +14,7 @@ parser.add_argument('--output', type=str,
                     default='FAO_Yield_prior_per_product_per_country.pkl',
                     help='path to output CSV or PKL file')
 parser.add_argument('--overwrite', type=bool,
-                    default=False,
+                    default=True,
                     help='Whether to overwrite existing prior file')
 args = parser.parse_args()
 

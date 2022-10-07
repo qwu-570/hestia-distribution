@@ -4,6 +4,7 @@ omit =
     tests/*
     hestia_earth/distribution/log.py
     hestia_earth/distribution/version.py
+    generate_prior_fert.py
     generate_prior_yield.py
     plot_cycle_yield_distribution.py
     plot_prior_yield.py

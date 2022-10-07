@@ -9,10 +9,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 from hestia_earth.distribution.log import logger
-from hestia_earth.distribution.utils.fao import create_df_fao, get_FAO_crop_name, is_nonempty_str
-from hestia_earth.distribution.prior_yield import (
-    get_mean_std_per_country_per_product, get_fao_yield, calculate_worldwide_mean_sigma
+from hestia_earth.distribution.utils.fao import (
+    create_df_fao, get_FAO_crop_name, is_nonempty_str, get_mean_std_per_country_per_product,
+    get_fao_yield, get_fao_fertuse, get_FAO_name
 )
+from hestia_earth.distribution.prior_yield import calculate_worldwide_mean_sigma
 
 
 class PlotType(Enum):
@@ -21,6 +22,8 @@ class PlotType(Enum):
     fao_per_product = 'fao_per_product'
     fao_per_country_per_product = 'fao_per_country_per_product'
     world_mu_signma = 'world_mu_signma'
+    prior_per_country_per_fert = 'prior_per_country_per_fert'
+    fao_per_country_per_fert = 'fao_per_country_per_fert'
 
 
 parser = argparse.ArgumentParser(description='Plot Yield Priors figures')
@@ -59,13 +62,13 @@ def _split_yields_str(data_element: str):
         return yields, n_years
 
 
-def plot_fao_products_by_country_code(output_filename: str, country_code: str):
+def plot_fao_products_by_country_code(output_file: str, country_code: str):
     """
     Plot FAO yield records for all products for a specific contry or region,
 
     Parameters
     ----------
-    output_filename: str
+    output_file: str
         Output figure file name, e.g. fao_yield_all_products_GBR.png
     country_code : str
         GADM country code, e.g. 'GADM-GBR', or a region name, e.g. 'region-south-america'.
@@ -91,16 +94,16 @@ def plot_fao_products_by_country_code(output_filename: str, country_code: str):
             axs[i].plot(yields[0], yields[1], alpha=0.5)
             axs[i].set_title(f'{colname}:{n_years} records')
 
-    plt.savefig(output_filename)
+    plt.savefig(output_file)
 
 
-def plot_fao_products_by_product_id(output_filename: str, prod_code: str):
+def plot_fao_products_by_product_id(output_file: str, prod_code: str):
     """
     Plot all FAO yield records for a specified product name for all contries and regions,
 
     Parameters
     ----------
-    output_filename: str
+    output_file: str
         Output figure file name, e.g. fao_yield_all_countries_wheat.png
     prod_code : str
         Product code from HESTIA glossary, e.g. 'wheatGrain'.
@@ -125,24 +128,26 @@ def plot_fao_products_by_product_id(output_filename: str, prod_code: str):
                 axs[i].plot(yields[0], yields[1], alpha=0.8, color=colors[1])
             axs[i].set_title(f'{idx}:{n_years} records')
 
-    plt.savefig(output_filename)
+    plt.savefig(output_file)
 
 
-def plot_fao_10yr_by_product(output_filename: str, product_id: str, gadm_code: str):
+def plot_fao_10yr_by_product(output_file: str, product_id: str, gadm_code: str, func):
     """
     Plots the FAO yield records for a specific country/region for a specific product,
     and it returns the record as an array.
 
     Parameters
     ----------
-    output_filename: str
+    output_file: str
         Output figure file name, e.g. fao_yield_10yr_gbr_wheat.png
     term_id: str
         Crop product term ID from HESTIA glossary, e.g. 'wheatGrain'.
     GADM_code : str
         GADM country code, e.g. 'GADM-GBR', or a region name, e.g. 'region-south-america'.
+    func: function
+        Name of the functions being used to get FAO time-series values, e.g. get_fao_yield, get_fao_fertuse
     """
-    yields = get_fao_yield(gadm_code, product_id, n_years=70)
+    yields = func(gadm_code, product_id, n_years=70)
 
     yields10yr = yields[:, -min(10, len(yields[0])):]
     mean_all_records = int(yields[1].mean())
@@ -150,11 +155,11 @@ def plot_fao_10yr_by_product(output_filename: str, product_id: str, gadm_code: s
 
     gap = max(yields[0]) - min(yields[0]) + 1
 
-    fao_colname = get_FAO_crop_name(product_id)
+    fao_colname = get_FAO_name(product_id)
 
     sns.set()
     fig, axs = plt.subplots(1, 1, sharex=True, sharey=False, squeeze=True, figsize=(4, 4))
-    fig.suptitle(f'{fao_colname} annual yield, {gadm_code} (kg/ha)')
+    fig.suptitle(f'Annual {fao_colname}, {gadm_code} (kg/ha)')
 
     if 'GADM' in gadm_code:  # a country
         axs.plot(yields[0], yields[1], alpha=0.5)
@@ -163,16 +168,16 @@ def plot_fao_10yr_by_product(output_filename: str, product_id: str, gadm_code: s
     axs.plot(yields10yr[0], yields10yr[1], '*')
     axs.set_title(f'{gap} yr mean: {mean_all_records}, {min(10,gap)} yr mean {mean_10yr}')
 
-    plt.savefig(output_filename)
+    plt.savefig(output_file)
 
 
-def plot_mu_and_sigma_all_country(output_filename: str, product_code: str):
+def plot_mu_and_sigma_all_country(output_file: str, product_code: str):
     """
     Plot the means and standard deviations of FAO yield for a specific product for all countries and regions.
 
     Parameters
     ----------
-    output_filename: str
+    output_file: str
         Output figure file name, e.g. scatterplot_mu_sigma_wheat.png
     product_code: str
         Crop product term ID from HESTIA glossary, e.g. 'wheatGrain'.
@@ -186,7 +191,7 @@ def plot_mu_and_sigma_all_country(output_filename: str, product_code: str):
     [mm, ms, sm, ss] = calculate_worldwide_mean_sigma(product_code)
 
     for gadm_code, row in df_fao.iterrows():
-        _mean, _sigma, _n = get_mean_std_per_country_per_product(product_code, gadm_code)
+        _mean, _sigma, _n = get_mean_std_per_country_per_product(product_code, gadm_code, get_fao_yield)
         if None not in [_mean, _sigma]:
             if 'GADM' not in gadm_code:
                 plt.scatter(_mean, _sigma, label=gadm_code.split('-')[1:])
@@ -198,26 +203,28 @@ def plot_mu_and_sigma_all_country(output_filename: str, product_code: str):
                     tx = plt.annotate(' '.join(gadm_code.split('-')[1:]), (_mean, _sigma))
                     tx.set_fontsize(8)
 
-    plt.savefig(output_filename)
+    plt.savefig(output_file)
 
 
-def plot_prior_by_country_by_product(output_filename: str, country_code: str, product_code: str, sample_size=1000):
+def plot_prior_by_country_by_product(output_file: str, country_code: str, product_code: str, func, sample_size=1000):
     """
     Plots prior statistics (means, std and n_years) of FAO yield for one product for one country.
 
     Parameters
     ----------
-    output_filename: str
+    output_file: str
         Output figure file name, e.g. prior_GBR-wheat_sample100.png
     country_code : str
         GADM country code, e.g. 'GADM-GBR', or a region name, e.g. 'region-south-america'.
     product_code: str
         Crop product term ID from HESTIA glossary, e.g. 'wheatGrain'.
+    func: function
+        Name of the functions being used to get FAO time-series values, e.g. get_fao_yield, get_fao_fertuse
     sample_size: int
         Number of samples to generate.
         Default: 1000.
     """
-    vals = get_mean_std_per_country_per_product(product_code, country_code)
+    vals = get_mean_std_per_country_per_product(product_code, country_code, func)
 
     if None not in vals:
         sns.set()
@@ -227,19 +234,25 @@ def plot_prior_by_country_by_product(output_filename: str, country_code: str, pr
         prior_rand = np.random.normal(loc=vals[0], scale=vals[1], size=sample_size)
         sns.histplot(prior_rand, kde=True).set(title=f'Prior of {product_code} from {country_name}')
 
-        plt.savefig(output_filename)
+        plt.savefig(output_file)
     else:
         print('Error plotting, value is empty.')
 
 
 PLOT_BY_TYPE = {
     PlotType.prior_per_country_per_product.value: lambda args: plot_prior_by_country_by_product(
-        args.figname, args.country, args.product, args.nsamples
+        args.figname, args.country, args.product, get_fao_yield, args.nsamples
+    ),
+    PlotType.prior_per_country_per_fert.value: lambda args: plot_prior_by_country_by_product(
+        args.figname, args.country, args.product, get_fao_fertuse, args.nsamples
     ),
     PlotType.fao_per_country.value: lambda args: plot_fao_products_by_country_code(args.figname, args.country),
     PlotType.fao_per_product.value: lambda args: plot_fao_products_by_product_id(args.figname, args.product),
     PlotType.fao_per_country_per_product.value: lambda args: plot_fao_10yr_by_product(
-        args.figname, args.product, args.country
+        args.figname, args.product, args.country, get_fao_yield
+    ),
+    PlotType.fao_per_country_per_fert.value: lambda args: plot_fao_10yr_by_product(
+        args.figname, args.product, args.country, get_fao_fertuse
     ),
     PlotType.world_mu_signma.value: lambda args: plot_mu_and_sigma_all_country(args.figname, args.product),
     None: lambda args: logger.error('Unsupported plotting option.')
