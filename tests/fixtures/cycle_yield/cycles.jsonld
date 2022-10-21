@@ -15,7 +15,7 @@
     },
     "endDate": "1998",
     "dataCompleteness": {
-      "fertilizer": false,
+      "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
       "water": true,
@@ -91,7 +91,7 @@
         "term": {
           "@type": "Term",
           "name": "Ammonium Nitrate (kg N)",
-          "termType": "inorganicFertilizer",
+          "termType": "inorganicFertiliser",
           "@id": "ammoniumNitrateKgN",
           "units": "kg N"
         },
@@ -147,7 +147,7 @@
     },
     "endDate": "1998",
     "dataCompleteness": {
-      "fertilizer": false,
+      "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
       "water": true,
@@ -223,7 +223,7 @@
         "term": {
           "@type": "Term",
           "name": "Ammonium Nitrate (kg N)",
-          "termType": "inorganicFertilizer",
+          "termType": "inorganicFertiliser",
           "@id": "ammoniumNitrateKgN",
           "units": "kg N"
         },
@@ -279,7 +279,7 @@
     },
     "endDate": "1998",
     "dataCompleteness": {
-      "fertilizer": false,
+      "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
       "water": true,
@@ -355,7 +355,7 @@
         "term": {
           "@type": "Term",
           "name": "Ammonium Nitrate (kg N)",
-          "termType": "inorganicFertilizer",
+          "termType": "inorganicFertiliser",
           "@id": "ammoniumNitrateKgN",
           "units": "kg N"
         },
@@ -368,7 +368,7 @@
         "term": {
           "@type": "Term",
           "name": "Manure, fresh (kg N)",
-          "termType": "organicFertilizer",
+          "termType": "organicFertiliser",
           "@id": "manureFreshKgN",
           "units": "kg N"
         },
@@ -424,7 +424,7 @@
     },
     "endDate": "1998",
     "dataCompleteness": {
-      "fertilizer": false,
+      "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
       "water": true,
@@ -500,7 +500,7 @@
         "term": {
           "@type": "Term",
           "name": "Ammonium Nitrate (kg N)",
-          "termType": "inorganicFertilizer",
+          "termType": "inorganicFertiliser",
           "@id": "ammoniumNitrateKgN",
           "units": "kg N"
         },
@@ -556,7 +556,7 @@
     },
     "endDate": "1998",
     "dataCompleteness": {
-      "fertilizer": false,
+      "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
       "water": true,
@@ -632,7 +632,7 @@
         "term": {
           "@type": "Term",
           "name": "Ammonium Nitrate (kg N)",
-          "termType": "inorganicFertilizer",
+          "termType": "inorganicFertiliser",
           "@id": "ammoniumNitrateKgN",
           "units": "kg N"
         },
@@ -688,7 +688,7 @@
     },
     "endDate": "1998",
     "dataCompleteness": {
-      "fertilizer": false,
+      "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
       "water": true,
@@ -764,7 +764,7 @@
         "term": {
           "@type": "Term",
           "name": "Ammonium Nitrate (kg N)",
-          "termType": "inorganicFertilizer",
+          "termType": "inorganicFertiliser",
           "@id": "ammoniumNitrateKgN",
           "units": "kg N"
         },
@@ -820,7 +820,7 @@
     },
     "endDate": "1998",
     "dataCompleteness": {
-      "fertilizer": false,
+      "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
       "water": true,
@@ -896,7 +896,7 @@
         "term": {
           "@type": "Term",
           "name": "Ammonium Nitrate (kg N)",
-          "termType": "inorganicFertilizer",
+          "termType": "inorganicFertiliser",
           "@id": "ammoniumNitrateKgN",
           "units": "kg N"
         },
@@ -952,7 +952,7 @@
     },
     "endDate": "1998",
     "dataCompleteness": {
-      "fertilizer": false,
+      "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
       "water": true,
@@ -1069,7 +1069,7 @@
     },
     "endDate": "1998",
     "dataCompleteness": {
-      "fertilizer": false,
+      "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
       "water": true,
@@ -1188,7 +1188,7 @@
     "dataCompleteness": {
       "electricityFuel": false,
       "material": false,
-      "fertilizer": true,
+      "fertiliser": true,
       "other": false,
       "pesticidesAntibiotics": false,
       "soilAmendments": true,
@@ -1203,9 +1203,9 @@
       {
         "term": {
           "@type": "Term",
-          "name": "Inorganic Nitrogen fertilizer, unspecified (kg N)",
-          "termType": "inorganicFertilizer",
-          "@id": "inorganicNitrogenFertilizerUnspecifiedKgN",
+          "name": "Inorganic Nitrogen fertiliser, unspecified (kg N)",
+          "termType": "inorganicFertiliser",
+          "@id": "inorganicNitrogenfertiliserUnspecifiedKgN",
           "units": "kg N"
         },
         "value": [
@@ -1216,9 +1216,9 @@
       {
         "term": {
           "@type": "Term",
-          "name": "Inorganic Phosphorus fertilizer, unspecified (kg P2O5)",
-          "termType": "inorganicFertilizer",
-          "@id": "inorganicPhosphorusFertilizerUnspecifiedKgP2O5",
+          "name": "Inorganic Phosphorus fertiliser, unspecified (kg P2O5)",
+          "termType": "inorganicFertiliser",
+          "@id": "inorganicPhosphorusfertiliserUnspecifiedKgP2O5",
           "units": "kg P2O5"
         },
         "@type": "Input"
@@ -1226,9 +1226,9 @@
       {
         "term": {
           "@type": "Term",
-          "name": "Inorganic Potassium fertilizer, unspecified (kg K2O)",
-          "termType": "inorganicFertilizer",
-          "@id": "inorganicPotassiumFertilizerUnspecifiedKgK2O",
+          "name": "Inorganic Potassium fertiliser, unspecified (kg K2O)",
+          "termType": "inorganicFertiliser",
+          "@id": "inorganicPotassiumfertiliserUnspecifiedKgK2O",
           "units": "kg K2O"
         },
         "@type": "Input"
