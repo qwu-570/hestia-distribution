@@ -1,10 +1,9 @@
-from dotenv import load_dotenv
-load_dotenv()
-
-
 import argparse
 import time
+from dotenv import load_dotenv
 from hestia_earth.distribution.prior_yield import generate_prior_yield_file
+
+load_dotenv()
 
 parser = argparse.ArgumentParser(description='Generating Yield Priors File')
 parser.add_argument('--input', type=str,

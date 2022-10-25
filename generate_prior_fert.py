@@ -1,7 +1,8 @@
 import argparse
 import time
-from hestia_earth.distribution.prior_fert import generate_prior_fert_file
 from dotenv import load_dotenv
+from hestia_earth.distribution.prior_fert import generate_prior_fert_file
+
 load_dotenv()
 
 parser = argparse.ArgumentParser(description='Generating Fertiliser Use Priors File')

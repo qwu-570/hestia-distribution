@@ -1,13 +1,12 @@
-from dotenv import load_dotenv
-load_dotenv()
-
-
 import argparse
+from dotenv import load_dotenv
 import seaborn as sns
 from hestia_earth.utils.api import search, download_hestia
 from hestia_earth.utils.model import find_primary_product
 from hestia_earth.utils.tools import list_average
-from hestia_earth.distribution.cycle_yield import YIELD_COLUMN, FERTILIZER_COLUMNS, cycle_yield_distribution
+from hestia_earth.distribution.cycle_yield import YIELD_COLUMN, FERTILISER_COLUMNS, cycle_yield_distribution
+
+load_dotenv()
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--output-file', type=str, default='result.png',
@@ -67,14 +66,14 @@ def main():
     print('Computing yield distribution...')
     df_yield = cycle_yield_distribution(cycles)
 
-    hue='Phosphorus used'
+    hue = 'Phosphorus used'
     df_yield[hue] = (df_yield['Phosphorus (kg P2O5)'] > 0)
-    df_yield.loc[:, hue] = df_yield[hue].map({True: 'Yes', False: 'No or unknown'}) # Replace boolean by string
+    df_yield.loc[:, hue] = df_yield[hue].map({True: 'Yes', False: 'No or unknown'})  # Replace boolean by string
     hue_order = ['Yes', 'No or unknown']
 
     print('Plotting...')
     sns.jointplot(
-        data=df_yield, x=FERTILIZER_COLUMNS[0], y=YIELD_COLUMN, kind='kde', hue=hue, hue_order=hue_order
+        data=df_yield, x=FERTILISER_COLUMNS[0], y=YIELD_COLUMN, kind='kde', hue=hue, hue_order=hue_order
     ).savefig(args.output_file)
 
 

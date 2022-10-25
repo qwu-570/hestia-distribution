@@ -1,8 +1,5 @@
-from dotenv import load_dotenv
-load_dotenv()
-
-
 import argparse
+from dotenv import load_dotenv
 from enum import Enum
 import pandas as pd
 import numpy as np
@@ -14,6 +11,8 @@ from hestia_earth.distribution.utils.fao import (
     get_fao_yield, get_fao_fertuse, get_FAO_name
 )
 from hestia_earth.distribution.prior_yield import calculate_worldwide_mean_sigma
+
+load_dotenv()
 
 
 class PlotType(Enum):
