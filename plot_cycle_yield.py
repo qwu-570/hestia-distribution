@@ -2,8 +2,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-import seaborn as sns
 import argparse
+import seaborn as sns
 from hestia_earth.utils.api import search, download_hestia
 from hestia_earth.utils.model import find_primary_product
 from hestia_earth.utils.tools import list_average
