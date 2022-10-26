@@ -4,7 +4,7 @@ from tests.utils import fixtures_path
 from hestia_earth.distribution.utils.priors import read_prior_stats
 
 from hestia_earth.distribution.prior_fert import (
-    get_fert_priors_NKP, generate_prior_fert_file, get_fao_fert
+    get_fert_priors_NPK, generate_prior_fert_file, get_fao_fert
 )
 
 
@@ -21,13 +21,13 @@ def test_get_fao_fert():
 
 def test_get_fertuse_priors():
     df_expected = pd.read_pickle(product_per_country_pkl_file)
-    df_stats = get_fert_priors_NKP()
+    df_stats = get_fert_priors_NPK()
     assert df_stats.to_string() == df_expected.to_string()
 
 
-def test_generate_prior_fert_nkp_pkl():
+def test_generate_prior_fert_npk_pkl():
     output = 'test_prior_fert_npk.pkl'
-    df_stats = generate_prior_fert_file(output, overwrite=True, NKP_only=True)
+    df_stats = generate_prior_fert_file(output, overwrite=True, NPK_only=True)
     assert os.path.exists(output)
     os.remove(output)
 
@@ -37,7 +37,7 @@ def test_generate_prior_fert_nkp_pkl():
 
 def test_generate_prior_fert_all_pkl():
     output = 'test_prior_fert_all.pkl'
-    df_stats = generate_prior_fert_file(output, overwrite=True, NKP_only=False)
+    df_stats = generate_prior_fert_file(output, overwrite=True, NPK_only=False)
     assert os.path.exists(output)
     os.remove(output)
 

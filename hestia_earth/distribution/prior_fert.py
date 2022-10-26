@@ -29,10 +29,11 @@ def get_fao_fert(country_code: str, fert_id: str, n_years: int = 10):
     return get_fao_fertuse(country_code, FERT_GROUPS[fert_group], n_years=n_years)
 
 
-def get_fert_priors_NKP():
+def get_fert_priors_NPK(n_rows=3):
     """
     Returns FAO fert use priors as a DataFrame for all products for all countries and regions.
-
+    n_rows: int
+        number of rows to return, default 3 rows, and should always be 3.
     Returns
     -------
     pd.DataFrame
@@ -40,6 +41,7 @@ def get_fert_priors_NKP():
     """
     fert_lookup = download_lookup(LOOKUP_FERTUSE)
     countries = pd.Series(fert_lookup['termid']).drop_duplicates()
+    # idx = FERT_GROUPS.values()[:min(n_rows, len(FERT_GROUPS))]
     df_stats = pd.DataFrame(columns=countries, index=FERT_GROUPS.values())
 
     for i, fert_id in enumerate(FERT_GROUPS.values()):
@@ -54,7 +56,7 @@ def get_fert_priors_NKP():
     return df_stats
 
 
-def generate_prior_fert_file(prior_file: str, overwrite=False, NKP_only=True):
+def generate_prior_fert_file(prior_file: str, overwrite=False, NPK_only=True):
     """
     Return all prior statistics (means, std and n_years) of FAO fertiliser use from a CSV file.
     If prior file exisits, prior data will be read in; otherwise, generate priors and store into prior_filename path.
@@ -73,4 +75,4 @@ def generate_prior_fert_file(prior_file: str, overwrite=False, NKP_only=True):
     """
 
     read_existing = os.path.exists(prior_file) and not overwrite
-    return read_prior_stats(prior_file) if read_existing else generate_and_save_priors(prior_file, get_fert_priors_NKP)
+    return read_prior_stats(prior_file) if read_existing else generate_and_save_priors(prior_file, get_fert_priors_NPK)

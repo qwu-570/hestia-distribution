@@ -8,13 +8,13 @@ from hestia_earth.distribution.prior_yield import (
 
 
 fixtures_folder = os.path.join(fixtures_path, 'prior_files')
-product_per_country_pkl_file = os.path.join(fixtures_folder, 'FAO_Yield_prior_per_product_per_country.pkl')
-product_per_country_csv_file = os.path.join(fixtures_folder, 'FAO_Yield_prior_per_product_per_country.csv')
+product_per_country_pkl_file = os.path.join(fixtures_folder, 'FAO_Yield_prior_per_product_per_country_n50.pkl')
+product_per_country_csv_file = os.path.join(fixtures_folder, 'FAO_Yield_prior_per_product_per_country_n50.csv')
 
 
 def test_generate_prior_yield_file_pkl():
-    output = 'test_prior.pkl'
-    df_stats = generate_prior_yield_file(output, True)
+    output = 'test_prior_yield.pkl'
+    df_stats = generate_prior_yield_file(output, 50, True)
     assert os.path.exists(output)
     os.remove(output)
 
@@ -23,8 +23,8 @@ def test_generate_prior_yield_file_pkl():
 
 
 def test_generate_prior_yield_file_csv():
-    output = 'test_prior.csv'
-    generate_prior_yield_file(output, True)
+    output = 'test_prior_yield.csv'
+    generate_prior_yield_file(output, 50, True)
     assert os.path.exists(output)
     df_output = read_prior_stats(output)
     os.remove(output)

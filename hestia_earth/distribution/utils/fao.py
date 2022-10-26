@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.api import download_hestia
 
 from . import is_nonempty_str
 
@@ -61,37 +62,27 @@ def get_FAO_fert_name(fert_id: str):
     Parameters
     ----------
     fert_id: str
-        Inorganic or organic fertliser term ID from HESTIA glossary, e.g. ''.
+        Inorganic or organic fertiliser term ID from HESTIA glossary, e.g. 'ammoniumNitrateKgN'.
 
     Returns
     -------
     str
-        FAO fertiliser group, e.g. 'N', 'P' or 'K'.
+        FAO fertiliser group, e.g. 'N', 'P2O5' or 'K2O'.
     """
-    # inorganic
-    lookup = download_lookup('inorganicFertiliser.csv')
-    val_str = get_table_value(lookup, 'termid', fert_id, column_name('ecoinventMapping'))
-
-    if is_nonempty_str(val_str):
-        group_str = val_str.split(',')[1]
-        return group_str[4:] if group_str.find('as ') == 1 else None
-    else:  # organic
-        lookup_o = download_lookup('organicFertiliser.csv')
-        name_str = get_table_value(lookup_o, 'termid', fert_id, column_name('termid'))
-
-        if is_nonempty_str(name_str):
-            unit = name_str.split('Kg')[1]
-            return unit if unit in FERT_GROUPS.keys() else None
+    units = download_hestia(fert_id).get('units')
+    return units.replace('kg ', '') if units else None
 
 
 def get_FAO_name(product_id: str):
-    list_str = [get_FAO_crop_name(product_id), get_FAO_fert_name(product_id)]
-    return [s for s in list_str if s][0]
+    """
+    returns the FAO name of any HESTIA term ID, can be fertiliser or product at the moment.
+    """
+    return get_FAO_crop_name(product_id) or get_FAO_fert_name(product_id)
 
 
 def fao_str_record_to_array(fao_str: str, output_type=np.int32, n_years: int = 10, scaler: int = 1):
     """
-    convert FAO string records to np.array, and rescale if needed.
+    converts FAO string records to np.array, and rescale if needed.
 
     Parameters
     ----------
@@ -184,8 +175,8 @@ def get_mean_std_per_country_per_product(term_id: str, gadm_code: str, func1):
         Fert term ID or crop product term ID from HESTIA glossary, e.g. 'ammoniumNitrateKgN', 'wheatGrain'.
     gadm_code : str
         GADM country code, e.g. 'GADM-GBR', or a region name, e.g. 'region-south-america'.
-    func1: function
-        Name of the functions being used to get FAO time-series values, e.g. get_fao_yield, get_fao_fertuse
+    func1: Function
+        function being used to get FAO time-series values, e.g. get_fao_yield, get_fao_fertuse
     Returns
     -------
     list or None

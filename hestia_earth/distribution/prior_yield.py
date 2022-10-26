@@ -34,16 +34,18 @@ def calculate_worldwide_mean_sigma(product_id: str):
     return [world_means.mean(), world_means.std(), world_sigmas.mean(), world_sigmas.std()]
 
 
-def get_yield_priors():
+def get_yield_priors(n_rows=10000):
     """
     Returns FAO yield priors as a DataFrame for all products for all countries and regions.
-
+    n_rows: int
+        number of rows to return, default 10,000 rows
     Returns
     -------
     pd.DataFrame
         a dataframe stores all prior information (mu, sigma, and n_years)
     """
     term_lookup = download_lookup('crop.csv')
+    term_lookup = term_lookup[:min(term_lookup.size, n_rows)]
     yield_lookup = download_lookup(LOOKUP_YIELD)
 
     df_stats = pd.DataFrame(columns=yield_lookup['termid'], index=term_lookup['termid'])
@@ -59,7 +61,7 @@ def get_yield_priors():
     return df_stats
 
 
-def generate_prior_yield_file(prior_file: str, overwrite=False):
+def generate_prior_yield_file(prior_file: str, n: int, overwrite=False):
     """
     Return all prior statistics (means, std and n_years) of FAO yield from a CSV file.
     If prior file exisits, prior data will be read in; otherwise, generate priors and store into prior_file path.
@@ -68,6 +70,8 @@ def generate_prior_yield_file(prior_file: str, overwrite=False):
     ----------
     prior_file: str
         Output csv file of FAO prior data, if it doesn't exist yet. Otherwise, read in from it.
+    n: int
+        number of rows to return.
     overwrite: bool
         Optional - whether to overwrite existing prior file or not.
 
@@ -78,4 +82,4 @@ def generate_prior_yield_file(prior_file: str, overwrite=False):
     """
 
     read_existing = os.path.exists(prior_file) and not overwrite
-    return read_prior_stats(prior_file) if read_existing else generate_and_save_priors(prior_file, get_yield_priors)
+    return read_prior_stats(prior_file) if read_existing else generate_and_save_priors(prior_file, get_yield_priors, n)

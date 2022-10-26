@@ -24,7 +24,7 @@ def read_prior_stats(prior_filename: str):
     return READ_BY_TYPE.get(file_ext)(prior_filename)
 
 
-def generate_and_save_priors(prior_filename: str, func):
+def generate_and_save_priors(prior_filename: str, func, n_rows=10000):
     """
     Return all prior statistics (means, std and n_years) of FAO fertiliser use from a CSV file.
     If prior file exisits, prior data will be read in; otherwise, generate priors and store into prior_filename path.
@@ -34,8 +34,9 @@ def generate_and_save_priors(prior_filename: str, func):
     prior_filename: str
         Output csv file of FAO prior data, if it doesn't exist yet. Otherwise, read in from it.
     func: function
-        prior function to use, e.g. get_yield_priors, get_fert_priors_NKP
-
+        prior function to use, e.g. get_yield_priors, get_fert_priors_NPK
+    n_rows: int
+        number of rows to return, default 10,000 rows
     Returns
     -------
     pd.DataFrame
@@ -43,7 +44,7 @@ def generate_and_save_priors(prior_filename: str, func):
     """
     logger.info(f'Generating prior file to {prior_filename}.')
     filename, file_ext = os.path.splitext(prior_filename)
-    df_stats = func()
+    df_stats = func(n_rows)
     WRITE_BY_TYPE.get(file_ext)(df_stats, prior_filename)
     return df_stats
 
