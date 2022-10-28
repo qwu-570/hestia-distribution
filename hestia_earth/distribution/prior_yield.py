@@ -37,6 +37,9 @@ def calculate_worldwide_mean_sigma(product_id: str):
 def get_yield_priors(n_rows=10000):
     """
     Returns FAO yield priors as a DataFrame for all products for all countries and regions.
+
+    Parameters
+    ----------
     n_rows: int
         number of rows to return, default 10,000 rows
     Returns
@@ -44,8 +47,7 @@ def get_yield_priors(n_rows=10000):
     pd.DataFrame
         a dataframe stores all prior information (mu, sigma, and n_years)
     """
-    term_lookup = download_lookup('crop.csv')
-    term_lookup = term_lookup[:min(term_lookup.size, n_rows)]
+    term_lookup = download_lookup('crop.csv')[:n_rows]
     yield_lookup = download_lookup(LOOKUP_YIELD)
 
     df_stats = pd.DataFrame(columns=yield_lookup['termid'], index=term_lookup['termid'])

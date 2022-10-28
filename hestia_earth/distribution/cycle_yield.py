@@ -2,13 +2,15 @@ import pandas as pd
 from hestia_earth.utils.model import find_primary_product
 from hestia_earth.utils.tools import list_sum, list_average
 
+# Yield = f(N,K,P, temp, rainfall, irrigation, seed, soil, pesticide, )
 
 YIELD_COLUMN = 'Grain yield (kg/ha)'
 FERTILISER_COLUMNS = [
     'Nitrogen (kg N)',
     'Phosphorus (kg P2O5)',
-    'Sulphur (kg K2O)',
+    'Potash (kg K2O)',
     'Magnesium (kg Mg)',
+    # 'Sulphur (kg S)',
     'FertCompleteness'
 ]
 FERTILISER_UNITS = [
@@ -16,6 +18,7 @@ FERTILISER_UNITS = [
     'kg P2O5',
     'kg K2O',
     'kg Mg'
+    # 'kg S'
 ]
 
 

@@ -22,22 +22,12 @@ def test_get_fao_fert():
 def test_get_fertuse_priors():
     df_expected = pd.read_pickle(product_per_country_pkl_file)
     df_stats = get_fert_priors_NPK()
-    assert df_stats.to_string() == df_expected.to_string()
+    assert df_stats.equals(df_expected)
 
 
 def test_generate_prior_fert_npk_pkl():
     output = 'test_prior_fert_npk.pkl'
-    df_stats = generate_prior_fert_file(output, overwrite=True, NPK_only=True)
-    assert os.path.exists(output)
-    os.remove(output)
-
-    df_expected = read_prior_stats(product_per_country_pkl_file)
-    assert df_stats.to_string() == df_expected.to_string()
-
-
-def test_generate_prior_fert_all_pkl():
-    output = 'test_prior_fert_all.pkl'
-    df_stats = generate_prior_fert_file(output, overwrite=True, NPK_only=False)
+    df_stats = generate_prior_fert_file(output, overwrite=True)
     assert os.path.exists(output)
     os.remove(output)
 
@@ -47,7 +37,7 @@ def test_generate_prior_fert_all_pkl():
 
 def test_generate_prior_fert_file_csv():
     output = 'test_prior_fert.csv'
-    generate_prior_fert_file(output, True)
+    generate_prior_fert_file(output, overwrite=True)
     assert os.path.exists(output)
     df_output = read_prior_stats(output)
     os.remove(output)

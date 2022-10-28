@@ -1,9 +1,8 @@
 import pandas as pd
 import numpy as np
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
-from hestia_earth.utils.api import download_hestia
 
-from . import is_nonempty_str
+from . import is_nonempty_str, get_fert_group_name
 
 LOOKUP_YIELD = 'region-crop-cropGroupingFaostatProduction-yield.csv'
 LOOKUP_FERTUSE = 'region-inorganicFertiliser-usePerAreaOfCropland.csv'
@@ -55,29 +54,11 @@ def get_FAO_crop_name(product_id: str):
     return get_table_value(lookup, 'termid', product_id, column_name('cropGroupingFaostatProduction'))
 
 
-def get_FAO_fert_name(fert_id: str):
-    """
-    Look up the FAO term (N, P, K) from HESTIA crop term
-
-    Parameters
-    ----------
-    fert_id: str
-        Inorganic or organic fertiliser term ID from HESTIA glossary, e.g. 'ammoniumNitrateKgN'.
-
-    Returns
-    -------
-    str
-        FAO fertiliser group, e.g. 'N', 'P2O5' or 'K2O'.
-    """
-    units = download_hestia(fert_id).get('units')
-    return units.replace('kg ', '') if units else None
-
-
 def get_FAO_name(product_id: str):
     """
     returns the FAO name of any HESTIA term ID, can be fertiliser or product at the moment.
     """
-    return get_FAO_crop_name(product_id) or get_FAO_fert_name(product_id)
+    return get_FAO_crop_name(product_id) or get_fert_group_name(product_id)
 
 
 def fao_str_record_to_array(fao_str: str, output_type=np.int32, n_years: int = 10, scaler: int = 1):
