@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 from hestia_earth.utils.lookup import download_lookup
 from .log import logger
+from .utils import SIGMA_DUMMY
 from .utils.fao import LOOKUP_YIELD, get_fao_yield, create_df_fao, get_mean_std_per_country_per_product
 from .utils.priors import read_prior_stats, generate_and_save_priors
 
@@ -57,7 +58,7 @@ def get_yield_priors(n_rows=10000):
         for gadm_code in yield_lookup['termid']:
             stats = get_mean_std_per_country_per_product(product_id, gadm_code, get_fao_yield)
             if None not in stats:
-                df_stats.loc[product_id, gadm_code] = stats[0], stats[1], stats[2], -999
+                df_stats.loc[product_id, gadm_code] = stats[0], stats[1], stats[2], SIGMA_DUMMY
     df_stats.index.rename('term.id', inplace=True)
     logger.info('Processing finished.')
     return df_stats

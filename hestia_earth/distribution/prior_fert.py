@@ -1,14 +1,13 @@
 import os
 import pandas as pd
+from hestia_earth.distribution.log import logger
+from hestia_earth.utils.lookup import download_lookup
+
 from .utils.fao import (
     LOOKUP_FERTUSE, FERT_GROUPS, get_fao_fertuse, get_mean_std_per_country_per_product
 )
-from .utils import get_fert_group_name
-from hestia_earth.distribution.log import logger
+from .utils import get_fert_group_name, SIGMA_DUMMY
 from .utils.priors import read_prior_stats, generate_and_save_priors
-from hestia_earth.utils.lookup import download_lookup
-
-STDEV_DUMMY = -999
 
 
 def get_fao_fert(country_code: str, fert_id: str, n_years: int = 10):
@@ -44,7 +43,7 @@ def get_fert_priors_NPK(n_rows: int = 3):
     Returns
     -------
     pd.DataFrame
-        a dataframe stores all prior information (mu, sigma, and n_years)
+        a dataframe stores all prior information (mu, sigma_of_mu, and n_years, sigma)
     """
     fert_lookup = download_lookup(LOOKUP_FERTUSE)
     countries = pd.Series(fert_lookup['termid']).drop_duplicates()
@@ -57,7 +56,7 @@ def get_fert_priors_NPK(n_rows: int = 3):
         for gadm_code in fert_lookup['termid']:
             stats = get_mean_std_per_country_per_product(fert_id, gadm_code, get_fao_fertuse)
             if None not in stats:
-                df_stats.loc[fert_id, gadm_code] = stats[0], stats[1], stats[2], STDEV_DUMMY
+                df_stats.loc[fert_id, gadm_code] = stats[0], stats[1], stats[2], SIGMA_DUMMY
 
     logger.info('Processing finished.')
     return df_stats

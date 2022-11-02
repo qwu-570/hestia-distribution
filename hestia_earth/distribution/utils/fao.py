@@ -38,7 +38,7 @@ def create_df_fao():
 
 def get_FAO_crop_name(product_id: str):
     """
-    Look up the FAO term from HESTIA crop term
+    Look up the FAO term from HESTIA crop term.
 
     Parameters
     ----------
@@ -56,14 +56,14 @@ def get_FAO_crop_name(product_id: str):
 
 def get_FAO_name(product_id: str):
     """
-    returns the FAO name of any HESTIA term ID, can be fertiliser or product at the moment.
+    Returns the FAO name of any HESTIA term ID, can be fertiliser or product at the moment.
     """
     return get_FAO_crop_name(product_id) or get_fert_group_name(product_id)
 
 
 def fao_str_record_to_array(fao_str: str, output_type=np.int32, n_years: int = 10, scaler: int = 1):
     """
-    converts FAO string records to np.array, and rescale if needed.
+    Converts FAO string records to np.array, and rescale if needed.
 
     Parameters
     ----------
