@@ -1,5 +1,6 @@
-import pandas as pd
 import os
+import pandas as pd
+import numpy as np
 from tests.utils import fixtures_path
 from hestia_earth.distribution.utils.priors import read_prior_stats
 
@@ -16,7 +17,7 @@ product_per_country_csv_file = os.path.join(fixtures_folder, 'FAO_fert_prior_per
 def test_get_fao_fert():
     val1 = get_fao_fert('GADM-GBR', 'inorganicNitrogenFertiliserUnspecifiedKgN')
     val2 = get_fao_fert('GADM-GBR', 'manureDryKgN')
-    assert (val1 == val2).all()
+    assert (val1 == val2).all() == np.True_
 
 
 def test_get_fertuse_priors():

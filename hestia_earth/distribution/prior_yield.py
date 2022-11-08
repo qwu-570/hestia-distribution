@@ -2,6 +2,7 @@ import os
 import pandas as pd
 import numpy as np
 from hestia_earth.utils.lookup import download_lookup
+
 from .log import logger
 from .utils import SIGMA_DUMMY
 from .utils.fao import LOOKUP_YIELD, get_fao_yield, create_df_fao, get_mean_std_per_country_per_product

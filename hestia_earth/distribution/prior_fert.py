@@ -1,12 +1,12 @@
 import os
 import pandas as pd
-from hestia_earth.distribution.log import logger
 from hestia_earth.utils.lookup import download_lookup
 
+from .log import logger
+from .utils import get_fert_group_name, SIGMA_DUMMY
 from .utils.fao import (
     LOOKUP_FERTUSE, FERT_GROUPS, get_fao_fertuse, get_mean_std_per_country_per_product
 )
-from .utils import get_fert_group_name, SIGMA_DUMMY
 from .utils.priors import read_prior_stats, generate_and_save_priors
 
 
@@ -21,15 +21,14 @@ def get_fao_fert(country_code: str, fert_id: str, n_years: int = 10):
     fert_id: str
         Inorganic or organic fertiliser term ID from HESTIA glossary, e.g. 'ammoniumNitrateKgN'.
     n_years: int
-        number of years (in reverse chronological order) of FAO data record to get, default 10 years.
+        Number of years (in reverse chronological order) of FAO data record to get, default 10 years.
     Returns
     -------
     nunpy.array or None
         A 2-D array with years and yield values from FAO yield record, if successful.
     """
-
     fert_group = get_fert_group_name(fert_id)
-    return get_fao_fertuse(country_code, FERT_GROUPS[fert_group], n_years=n_years)
+    return get_fao_fertuse(country_code, FERT_GROUPS.get(fert_group), n_years=n_years)
 
 
 def get_fert_priors_NPK(n_rows: int = 3):
@@ -39,11 +38,11 @@ def get_fert_priors_NPK(n_rows: int = 3):
     Parameters
     ----------
     n_rows: int
-        max number of rows to return
+        Max number of rows to return
     Returns
     -------
     pd.DataFrame
-        a dataframe stores all prior information (mu, sigma_of_mu, and n_years, sigma)
+        A dataframe of all prior information (mu, sigma_of_mu, and n_years, sigma)
     """
     fert_lookup = download_lookup(LOOKUP_FERTUSE)
     countries = pd.Series(fert_lookup['termid']).drop_duplicates()
@@ -77,8 +76,7 @@ def generate_prior_fert_file(prior_file: str, overwrite=False):
     Returns
     -------
     pd.DataFrame
-        df_stats stores the prior of the means
+        The prior of the means.
     """
-
     read_existing = os.path.exists(prior_file) and not overwrite
     return read_prior_stats(prior_file) if read_existing else generate_and_save_priors(prior_file, get_fert_priors_NPK)
