@@ -1,3 +1,5 @@
+### Usage
+### pip install arviz
 import argparse
 import arviz as az
 import matplotlib.pyplot as plt

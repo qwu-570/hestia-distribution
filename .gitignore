@@ -7,6 +7,8 @@
 .pytest_cache
 coverage/
 .coverage
+layer/python/
+layer/requirements.txt*
 *.zip
 .env
 samples/

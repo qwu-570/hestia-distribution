@@ -1,7 +1,4 @@
 hestia_earth.utils>=0.10.0
 numpy
 pandas>=1.2.0
-scipy
-matplotlib
-pymc>=4.0, <5.0
-arviz>=0.12
+pymc==4.4.0

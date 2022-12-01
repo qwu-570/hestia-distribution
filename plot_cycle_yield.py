@@ -1,3 +1,5 @@
+### Usage
+### pip install seaborn
 import argparse
 import seaborn as sns
 from dotenv import load_dotenv

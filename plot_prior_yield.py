@@ -1,3 +1,5 @@
+### Usage
+### pip install seaborn
 import argparse
 from enum import Enum
 import pandas as pd

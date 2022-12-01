@@ -6,6 +6,9 @@ default:
 stages:
   - test
   - deploy
+  # needs to happen after deploy version
+  - post-deploy
+  - deploy-layer
 
 lint-commit:
   image: node:12
@@ -66,3 +69,32 @@ deploy:
     - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --skip-existing dist/*
   only:
     - tags
+
+build-layer:
+  image: docker:stable
+  stage: post-deploy
+  services:
+    - docker:dind
+  artifacts:
+    paths:
+      - layer/python
+  before_script:
+    - chmod +x layer/build.sh
+  script:
+    - ./layer/build.sh
+  only:
+    - develop
+    - master
+
+deploy-layer:
+  stage: deploy-layer
+  before_script:
+    - source envs/.${CI_COMMIT_REF_NAME}.env
+    - pip install awscli
+    - apt-get update && apt-get install -y zip
+    - chmod +x layer/deploy.sh
+  script:
+    - ./layer/deploy.sh $STAGE
+  only:
+    - develop
+    - master
