@@ -1,19 +1,22 @@
-import os
+from io import BytesIO
 import pandas as pd
 
-from .utils import DATA_PATH
+from .utils import df_to_csv_buffer
+from .utils.storage import file_exists, load_from_storage, write_to_storage
 from .utils.cycle import find_cycles
 from .cycle_yield import cycle_yield_distribution
 
 
-def _read_likl_file(likl_filename: str): return pd.read_csv(likl_filename).set_index('cycle.id')
+def _read_likl_file(likl_filename: str):
+    data = load_from_storage(likl_filename)
+    return pd.read_csv(BytesIO(data)).set_index('cycle.id')
 
 
 def _generate_likl_file(country_id: str, product_id: str, filepath: str, limit: int):
     cycles = find_cycles(country_id, product_id, limit=limit)
     df_yield = cycle_yield_distribution(cycles)
     if len(df_yield) > 0:
-        df_yield.to_csv(filepath)
+        write_to_storage(filepath, df_to_csv_buffer(df_yield))
     return df_yield
 
 
@@ -42,6 +45,6 @@ def generate_likl_yield_file(country_id: str, product_id: str, limit: int = 1000
     pd.DataFrame
         A dataframe storing the likelihood data.
     """
-    filepath = os.path.join(DATA_PATH, likl_filename(country_id, product_id))
-    read_existing = os.path.exists(filepath) and not overwrite
+    filepath = likl_filename(country_id, product_id)
+    read_existing = file_exists(filepath) and not overwrite
     return _read_likl_file(filepath) if read_existing else _generate_likl_file(country_id, product_id, filepath, limit)

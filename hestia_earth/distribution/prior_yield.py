@@ -1,10 +1,10 @@
-import os
 import pandas as pd
 import numpy as np
 from hestia_earth.utils.lookup import download_lookup
 
 from .log import logger
-from .utils import SIGMA_DUMMY, DATA_PATH
+from .utils import SIGMA_DUMMY
+from .utils.storage import file_exists
 from .utils.fao import LOOKUP_YIELD, get_fao_yield, create_df_fao, get_mean_std_per_country_per_product
 from .utils.priors import read_prior_stats, generate_and_save_priors
 
@@ -72,6 +72,6 @@ def generate_prior_yield_file(n: int = 2000, overwrite=False):
     pd.DataFrame
         DataFrame storing the prior of the means.
     """
-    filepath = os.path.join(DATA_PATH, PRIOR_YIELD_FILENAME)
-    read_existing = os.path.exists(filepath) and not overwrite
-    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, _get_yield_priors, n)
+    read_existing = file_exists(PRIOR_YIELD_FILENAME) and not overwrite
+    return read_prior_stats(PRIOR_YIELD_FILENAME) if read_existing \
+        else generate_and_save_priors(PRIOR_YIELD_FILENAME, _get_yield_priors, n)

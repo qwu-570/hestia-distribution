@@ -1,9 +1,9 @@
-import os
 import pandas as pd
 from hestia_earth.utils.lookup import download_lookup
 
 from .log import logger
-from .utils import DATA_PATH, get_fert_group_name, SIGMA_DUMMY
+from .utils import get_fert_group_name, SIGMA_DUMMY
+from .utils.storage import file_exists
 from .utils.fao import (
     LOOKUP_FERTUSE, FERT_GROUPS, get_fao_fertuse, get_mean_std_per_country_per_product
 )
@@ -80,6 +80,6 @@ def generate_prior_fert_file(overwrite=False):
     pd.DataFrame
         The prior of the means.
     """
-    filepath = os.path.join(DATA_PATH, PRIOR_FERT_FILENAME)
-    read_existing = os.path.exists(filepath) and not overwrite
-    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, get_fert_priors_NPK)
+    read_existing = file_exists(PRIOR_FERT_FILENAME) and not overwrite
+    return read_prior_stats(PRIOR_FERT_FILENAME) if read_existing \
+        else generate_and_save_priors(PRIOR_FERT_FILENAME, get_fert_priors_NPK)

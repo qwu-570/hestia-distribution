@@ -1,38 +1,41 @@
 import os
+from io import BytesIO
 import pandas as pd
 
 from hestia_earth.distribution.log import logger
 from . import is_nonempty_str
+from .storage import load_from_storage, write_to_storage
 
 
 READ_BY_TYPE = {
     '.pkl': lambda x: pd.read_pickle(x),
     '.csv': lambda x: pd.read_csv(x, na_values='-', index_col=['term.id']),
-    None: lambda x: logger.error('Unsupported file type.')
+    None: lambda *args: logger.error('Unsupported file type.')
 }
 
 
 WRITE_BY_TYPE = {
-    '.pkl': lambda df, filename: df.to_pickle(filename),
-    '.csv': lambda df, filename: df.to_csv(filename, na_rep='-', index=True, index_label='term.id'),
-    None: lambda df, filename: logger.error('Unsupported file type.')
+    '.pkl': lambda df, buffer: df.to_pickle(buffer),
+    '.csv': lambda df, buffer: df.to_csv(buffer, na_rep='-', index=True, index_label='term.id'),
+    None: lambda *args: logger.error('Unsupported file type.')
 }
 
 
-def read_prior_stats(prior_filename: str):
-    logger.info(f'Reading existing file {prior_filename}')
-    filename, file_ext = os.path.splitext(prior_filename)
-    return READ_BY_TYPE.get(file_ext)(prior_filename)
+def read_prior_stats(filepath: str):
+    logger.info(f'Reading existing file {filepath}')
+    filename, file_ext = os.path.splitext(filepath)
+    data = load_from_storage(filepath)
+    return READ_BY_TYPE.get(file_ext)(BytesIO(data))
 
 
-def generate_and_save_priors(prior_filename: str, func, n_rows=10000):
+def generate_and_save_priors(filepath: str, func, n_rows=10000):
     """
     Return all prior statistics (means, std and n_years) of FAO fertiliser use from a CSV file.
-    If prior file exisits, prior data will be read in; otherwise, generate priors and store into prior_filename path.
+    If prior file exisits, prior data will be read in; otherwise, generate priors and store into filepath path.
 
     Parameters
     ----------
-    prior_filename: str
+    filepath: str
         Output csv file of FAO prior data, if it doesn't exist yet. Otherwise, read in from it.
     func: function
         Prior function to use.
@@ -44,20 +47,22 @@ def generate_and_save_priors(prior_filename: str, func, n_rows=10000):
     pd.DataFrame
         DataFrame storing the prior of the means.
     """
-    logger.info(f'Generating prior file to {prior_filename}.')
-    filename, file_ext = os.path.splitext(prior_filename)
-    df_stats = func(n_rows)
-    WRITE_BY_TYPE.get(file_ext)(df_stats, prior_filename)
-    return df_stats
+    logger.info(f'Generating prior file to {filepath}.')
+    filename, file_ext = os.path.splitext(filepath)
+    result = func(n_rows)
+    buffer = BytesIO()
+    WRITE_BY_TYPE.get(file_ext)(result, buffer)
+    write_to_storage(filepath, buffer.getvalue())
+    return result
 
 
-def get_prior_by_country_by_product(prior_filename: str, country_id: str, product_id: str):
+def get_prior_by_country_by_product(filepath: str, country_id: str, product_id: str):
     """
     Return prior statistics (means, std and n_years) of FAO yield for one product for one country.
 
     Parameters
     ----------
-    prior_filename: str
+    filepath: str
         Existing .pkl or .csv file of yield prior data.
     country_id: str
         Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
@@ -69,7 +74,7 @@ def get_prior_by_country_by_product(prior_filename: str, country_id: str, produc
     list or None
         list of four values: mu, sigma, n_years and -999 (placeholder for sigma_of_mu)), or None if unsuccssful.
     """
-    df_stats = read_prior_stats(prior_filename)
+    df_stats = read_prior_stats(filepath)
 
     country_name = ' '.join(country_id.split('-')[1:])
     vals = df_stats.loc[product_id, country_id]

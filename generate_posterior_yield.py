@@ -1,12 +1,14 @@
 import argparse
 import time
-import os
 from dotenv import load_dotenv
-from hestia_earth.distribution.posterior_yield import update_all_post
-from hestia_earth.distribution.prior_yield import generate_prior_yield_file
 
 
 load_dotenv()
+
+
+from hestia_earth.distribution.posterior_yield import update_all_post
+from hestia_earth.distribution.prior_yield import generate_prior_yield_file
+
 
 parser = argparse.ArgumentParser(description='Generating Yield Posterior Files')
 parser.add_argument('--overwrite', type=bool,

@@ -1,11 +1,11 @@
-import os
 import json
 import pandas as pd
 import numpy as np
 import pymc as pm
 
 from .log import logger
-from .utils import DATA_PATH
+from .utils import df_to_csv_buffer
+from .utils.storage import file_exists, load_from_storage, write_to_storage
 from .prior_yield import generate_prior_yield_file
 from .likelihood import generate_likl_yield_file
 from .cycle_yield import YIELD_COLUMN
@@ -36,32 +36,33 @@ def _posterior_by_country(df_prior, df_likl, country_id: str, product_id: str):
         pm.Normal("obs", mu=mu, sigma=sd, observed=data)
 
         idata = pm.sample(2000, tune=1000, cores=4)
-        # print(f"Posterior mu ={trace.get_values('mu').mean()}, sigma ={trace.get_values('mu').std()}")
         idata.extend(pm.sample_posterior_predictive(idata))
-
-        # plot_posterior(idata, f'posterior_{country_id}_{product_id}.png', mu_country, data.mean())
 
         mu, sd = pm.summary(idata)['mean']
         return idata, model, mu, sd
 
 
-def _write_post_to_json(country_id: str, product_id: str, post_file: str):
+def _write_post(country_id: str, product_id: str, post_file: str):
     df_prior = generate_prior_yield_file()
     df_likl = generate_likl_yield_file(country_id, product_id)
 
     if df_likl.size > 0:
         idata, model, mu, sd = _posterior_by_country(df_prior, df_likl, country_id, product_id)
-        idata.to_json(post_file)
+        data = {
+            'posterior': {
+                'mu': idata['posterior']['mu'].to_dict()['data'],
+                'sd': idata['posterior']['sd'].to_dict()['data']
+            }
+
+        }
+        write_to_storage(post_file, json.dumps(data).encode('utf-8'))
         return idata['posterior']['mu'], idata['posterior']['sd']
 
     return None, None
 
 
-def _read_post_from_json(filename: str):
-    with open(filename, 'rb') as f:
-        data = json.load(f)
-    # mu = np.array(data['posterior']['mu']).mean()
-    # sigma = np.array(data['posterior']['sd']).mean()
+def _read_post(filename: str):
+    data = json.loads(load_from_storage(filename))
     return data['posterior']['mu'], data['posterior']['sd']
 
 
@@ -90,9 +91,9 @@ def get_post(country_id: str, product_id: str, overwrite=False):
     sd_list: list
         List of list of float storing the posterior sd ensembles.
     """
-    filepath = os.path.join(DATA_PATH, post_filename(country_id, product_id))
-    read_existing = os.path.exists(filepath) and not overwrite
-    return _read_post_from_json(filepath) if read_existing else _write_post_to_json(country_id, product_id, filepath)
+    filepath = post_filename(country_id, product_id)
+    read_existing = file_exists(filepath) and not overwrite
+    return _read_post(filepath) if read_existing else _write_post(country_id, product_id, filepath)
 
 
 def get_esemble_means(mu_ensemble: list, sd_ensemble: list):
@@ -147,5 +148,5 @@ def update_all_post(rows: list = None, cols: list = None, overwrite=True):
                     df_post.loc[product_id, country_id] = get_esemble_means(mu_ensemble, sd_ensemble)
 
     df_post.index.rename('cycle.id', inplace=True)
-    df_post.to_csv(os.path.join(DATA_PATH, POSTERIOR_YIELD_FILENAME))
+    write_to_storage(POSTERIOR_YIELD_FILENAME, df_to_csv_buffer(df_post))
     return df_post

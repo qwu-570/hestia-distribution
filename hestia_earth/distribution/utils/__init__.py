@@ -1,12 +1,9 @@
-import os
+from io import BytesIO
+import pandas as pd
 import numpy as np
 from hestia_earth.utils.api import download_hestia
 
 SIGMA_DUMMY = -999  # Dummy sigma (standard deviation) value of the prior
-DATA_PATH = os.getenv('DISTRIBUTION_DATA_FOLDER', './data')
-
-
-os.makedirs(DATA_PATH, exist_ok=True)
 
 
 def is_nonempty_str(value): return (type(value) in [str, np.str_, np.string_]) and value != ''
@@ -28,3 +25,9 @@ def get_fert_group_name(fert_id: str):
     """
     units = download_hestia(fert_id).get('units')
     return units.replace('kg ', '') if units else None
+
+
+def df_to_csv_buffer(df: pd.DataFrame):
+    buffer = BytesIO()
+    df.to_csv(buffer)
+    return buffer.getvalue()

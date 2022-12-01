@@ -34,5 +34,5 @@ def find_cycles(country_id: str, product_id: str, limit: int, recalculated: bool
             'must_not': [{'match': {'aggregated': True}}]
         }
     }, limit=limit)
-    logger.info(f"Found {len(cycles)} non-aggregated cycles with primary product '{product_name}'.")
+    logger.info(f"Found {len(cycles)} non-aggregated cycles with primary product '{product_name}' in '{country_name}'.")
     return [download_hestia(c['@id'], 'Cycle', 'recalculated' if recalculated else None) for c in cycles]
