@@ -15,10 +15,10 @@ REQUIRES = (HERE / 'requirements.txt').read_text().splitlines()
 setup(
     name='hestia-earth-distribution',
     version=VERSION,
-    description="Hestia's Data utils library",
+    description="Hestia's Distribution library",
     long_description=README,
     long_description_content_type='text/markdown',
-    url='https://gitlab.com/hestia-earth/hestia-data-utils',
+    url='https://gitlab.com/hestia-earth/hestia-distribution',
     author='Hestia Team',
     author_email='guillaume@hestia.earth',
     license='GPL-3.0-or-later',

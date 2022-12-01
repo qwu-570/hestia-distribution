@@ -47,7 +47,7 @@ today! As a contributor, here are the guidelines we would like you to follow:
 
 ## <a name="issue"></a> Found a Bug?
 If you find a bug in the source code, you can help us by
-[submitting an issue](#submit-issue) to our [GitLab Repository](https://gitlab.com/hestia-earth/hestia-data-validation). Even better, you can [submit a Merge Request](#submit-mr) with a fix.
+[submitting an issue](#submit-issue) to our [GitLab Repository](https://gitlab.com/hestia-earth/hestia-distribution). Even better, you can [submit a Merge Request](#submit-mr) with a fix.
 
 ## <a name="feature"></a> Missing a Feature?
 You can *request* a new feature by [submitting an issue](#submit-issue) to our GitLab
@@ -77,11 +77,11 @@ Unfortunately, we are not able to investigate / fix bugs without a minimal repro
 ### <a name="submit-mr"></a> Submitting a Merge Request (MR)
 Before you submit your Merge Request (MR) consider the following guidelines:
 
-1. Search [GitLab](https://gitlab.com/hestia-earth/hestia-data-validation/-/merge_requests) for an open or closed MR
+1. Search [GitLab](https://gitlab.com/hestia-earth/hestia-distribution/-/merge_requests) for an open or closed MR
   that relates to your submission. You don't want to duplicate effort.
 1. Be sure that an issue describes the problem you're fixing, or documents the design for the feature you'd like to add.
   Discussing the design up front helps to ensure that we're ready to accept your work.
-1. Fork the hestia-earth/hestia-data-validation repo.
+1. Fork the hestia-earth/hestia-distribution repo.
 1. Make your changes in a new git branch:
 
      ```shell
@@ -105,7 +105,7 @@ Before you submit your Merge Request (MR) consider the following guidelines:
     git push origin my-fix-branch
     ```
 
-1. In GitLab, send a pull request to the `hestia-data-validation:master` branch.
+1. In GitLab, send a pull request to the `hestia-distribution:master` branch.
 * If we suggest changes then:
   * Make the required updates.
   * Re-run the Hestia test suites to ensure tests are still passing.
@@ -179,7 +179,7 @@ to read on GitLab as well as in various git tools.
 
 The footer should contain a [closing reference to an issue](https://docs.gitlab.com/ee/user/project/issues/crosslinking_issues.html) if any.
 
-Samples: (even more [samples](https://gitlab.com/hestia-earth/hestia-data-validation/-/commits/develop))
+Samples: (even more [samples](https://gitlab.com/hestia-earth/hestia-distribution/-/commits/develop))
 
 ```
 docs(changelog): update changelog to beta.5
