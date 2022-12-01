@@ -1,18 +1,21 @@
 import argparse
-from dotenv import load_dotenv
 from enum import Enum
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+from dotenv import load_dotenv
+
+
+load_dotenv()
+
+
 from hestia_earth.distribution.log import logger
 from hestia_earth.distribution.utils.fao import (
     create_df_fao, get_FAO_crop_name, is_nonempty_str, get_mean_std_per_country_per_product,
     get_fao_yield, get_fao_fertuse, get_FAO_name
 )
 from hestia_earth.distribution.prior_yield import calculate_worldwide_mean_sigma
-
-load_dotenv()
 
 
 class PlotType(Enum):
@@ -26,21 +29,18 @@ class PlotType(Enum):
 
 
 parser = argparse.ArgumentParser(description='Plot Yield Priors figures')
-parser.add_argument('--country', type=str,
-                    default='GADM-GBR',
-                    help='Country code or region name to be plotted')
-parser.add_argument('--product', type=str,
-                    default='wheatGrain',
-                    help='Product code in HESTIA format to be plotted')
-parser.add_argument('--nsamples', type=int,
-                    default=1000,
-                    help='Number of samples to generate in the distribution plot')
-parser.add_argument('--figname', type=str,
-                    default='tmp_hestia.png',
-                    help='Output figure file name, e.g. prior.png')
+parser.add_argument('--output-file', type=str, default='prior.png',
+                    help='Filepath to save the result to as PNG')
 parser.add_argument('--type', type=str,
                     default='prior_per_country_per_product',
                     choices=PlotType.__members__)
+parser.add_argument('--nsamples', type=int,
+                    default=1000,
+                    help='Number of samples to generate in the distribution plot')
+parser.add_argument('--country-id', type=str, required=True,
+                    help='Region `@id` from Hestia glossary')
+parser.add_argument('--product-id', type=str,
+                    help='Product term `@id` from Hestia glossary')
 args = parser.parse_args()
 
 
@@ -240,27 +240,27 @@ def plot_prior_by_country_by_product(output_file: str, country_code: str, produc
 
 PLOT_BY_TYPE = {
     PlotType.prior_per_country_per_product.value: lambda args: plot_prior_by_country_by_product(
-        args.figname, args.country, args.product, get_fao_yield, args.nsamples
+        args.output_file, args.country_id, args.product_id, get_fao_yield, args.nsamples
     ),
     PlotType.prior_per_country_per_fert.value: lambda args: plot_prior_by_country_by_product(
-        args.figname, args.country, args.product, get_fao_fertuse, args.nsamples
+        args.output_file, args.country_id, args.product_id, get_fao_fertuse, args.nsamples
     ),
-    PlotType.fao_per_country.value: lambda args: plot_fao_products_by_country_code(args.figname, args.country),
-    PlotType.fao_per_product.value: lambda args: plot_fao_products_by_product_id(args.figname, args.product),
+    PlotType.fao_per_country.value: lambda args: plot_fao_products_by_country_code(args.output_file, args.country_id),
+    PlotType.fao_per_product.value: lambda args: plot_fao_products_by_product_id(args.output_file, args.product_id),
     PlotType.fao_per_country_per_product.value: lambda args: plot_fao_10yr_by_product(
-        args.figname, args.product, args.country, get_fao_yield
+        args.output_file, args.product_id, args.country_id, get_fao_yield
     ),
     PlotType.fao_per_country_per_fert.value: lambda args: plot_fao_10yr_by_product(
-        args.figname, args.product, args.country, get_fao_fertuse
+        args.output_file, args.product_id, args.country_id, get_fao_fertuse
     ),
-    PlotType.world_mu_signma.value: lambda args: plot_mu_and_sigma_all_country(args.figname, args.product),
+    PlotType.world_mu_signma.value: lambda args: plot_mu_and_sigma_all_country(args.output_file, args.product_id),
     None: lambda args: logger.error('Unsupported plotting option.')
 }
 
 
 def main():
     PLOT_BY_TYPE.get(args.type)(args)
-    logger.info(f'Figure saved as {args.figname}')
+    logger.info(f'Figure saved as {args.output_file}')
 
 
 if __name__ == "__main__":

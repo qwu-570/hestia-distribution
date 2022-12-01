@@ -3,6 +3,7 @@
 **/*.pyc
 *.DS_Store
 
+*.ipynb
 .pytest_cache
 coverage/
 .coverage
@@ -15,6 +16,8 @@ samples/
 !tests/fixtures/**/*.pkl
 *.csv
 !tests/fixtures/**/*.csv
+data/
+*.log
 
 # distribution
 build/

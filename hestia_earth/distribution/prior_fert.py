@@ -3,46 +3,50 @@ import pandas as pd
 from hestia_earth.utils.lookup import download_lookup
 
 from .log import logger
-from .utils import get_fert_group_name, SIGMA_DUMMY
+from .utils import DATA_PATH, get_fert_group_name, SIGMA_DUMMY
 from .utils.fao import (
     LOOKUP_FERTUSE, FERT_GROUPS, get_fao_fertuse, get_mean_std_per_country_per_product
 )
 from .utils.priors import read_prior_stats, generate_and_save_priors
 
+PRIOR_FERT_FILENAME = 'FAO_fert_prior_per_country.pkl'
 
-def get_fao_fert(country_code: str, fert_id: str, n_years: int = 10):
+
+def get_fao_fert(country_id: str, fert_id: str, n_years: int = 10):
     """
     Look up the FAO yield per country per product from the glossary.
 
     Parameters
     ----------
-    country_code : str
-        GADM country code, e.g. 'GADM-GBR', or a region name, e.g. 'region-south-america'.
+    country_id: str
+        Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
     fert_id: str
-        Inorganic or organic fertiliser term ID from HESTIA glossary, e.g. 'ammoniumNitrateKgN'.
+        Inorganic or organic fertiliser term ID from Hestia glossary, e.g. 'ammoniumNitrateKgN'.
     n_years: int
-        Number of years (in reverse chronological order) of FAO data record to get, default 10 years.
+        Number of years (in reverse chronological order) of FAO data record to get. Defaults to `10` years.
+
     Returns
     -------
     nunpy.array or None
         A 2-D array with years and yield values from FAO yield record, if successful.
     """
     fert_group = get_fert_group_name(fert_id)
-    return get_fao_fertuse(country_code, FERT_GROUPS.get(fert_group), n_years=n_years)
+    return get_fao_fertuse(country_id, FERT_GROUPS.get(fert_group), n_years=n_years)
 
 
 def get_fert_priors_NPK(n_rows: int = 3):
     """
-    Returns FAO fert use priors as a DataFrame for all products for all countries and regions.
+    Get FAO fert use priors as a DataFrame for all products for all countries and regions.
 
     Parameters
     ----------
     n_rows: int
-        Max number of rows to return
+        Max number of rows to return.
+
     Returns
     -------
     pd.DataFrame
-        A dataframe of all prior information (mu, sigma_of_mu, and n_years, sigma)
+        A dataframe of all prior information (mu, sigma_of_mu, and n_years, sigma).
     """
     fert_lookup = download_lookup(LOOKUP_FERTUSE)
     countries = pd.Series(fert_lookup['termid']).drop_duplicates()
@@ -61,15 +65,13 @@ def get_fert_priors_NPK(n_rows: int = 3):
     return df_stats
 
 
-def generate_prior_fert_file(prior_file: str, overwrite=False):
+def generate_prior_fert_file(overwrite=False):
     """
     Return all prior statistics (means, std and n_years) of FAO fertiliser use from a CSV file.
-    If prior file exisits, prior data will be read in; otherwise, generate priors and store into prior_filename path.
+    If prior file exisits, prior data will be read in; otherwise, generate priors and stores it on disk.
 
     Parameters
     ----------
-    prior_file: str
-        Output csv file of FAO prior data, if it doesn't exist yet. Otherwise, read in from it.
     overwrite: bool
         Optional - whether to overwrite existing prior file or not.
 
@@ -78,5 +80,6 @@ def generate_prior_fert_file(prior_file: str, overwrite=False):
     pd.DataFrame
         The prior of the means.
     """
-    read_existing = os.path.exists(prior_file) and not overwrite
-    return read_prior_stats(prior_file) if read_existing else generate_and_save_priors(prior_file, get_fert_priors_NPK)
+    filepath = os.path.join(DATA_PATH, PRIOR_FERT_FILENAME)
+    read_existing = os.path.exists(filepath) and not overwrite
+    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, get_fert_priors_NPK)

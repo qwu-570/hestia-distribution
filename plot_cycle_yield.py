@@ -1,66 +1,29 @@
 import argparse
-from dotenv import load_dotenv
 import seaborn as sns
-from hestia_earth.utils.api import search, download_hestia
-from hestia_earth.utils.model import find_primary_product
-from hestia_earth.utils.tools import list_average
-from hestia_earth.distribution.cycle_yield import YIELD_COLUMN, FERTILISER_COLUMNS, cycle_yield_distribution
+from dotenv import load_dotenv
+
 
 load_dotenv()
 
+
+from hestia_earth.distribution.utils.cycle import find_cycles
+from hestia_earth.distribution.cycle_yield import YIELD_COLUMN, FERTILISER_COLUMNS, cycle_yield_distribution
+
+
 parser = argparse.ArgumentParser()
-parser.add_argument('--output-file', type=str, default='result.png',
-                    help='Filepath to save the result to as PNG. Defaults to "result.png"')
+parser.add_argument('--output-file', type=str, default='yield.png',
+                    help='Filepath to save the result to as PNG.')
 parser.add_argument('--limit', type=int, default=100,
                     help='Set the sample limit. Defaults to 100.')
-parser.add_argument('--product-name', type=str,
-                    help='Name of the product following Hestia Glossary.')
-parser.add_argument('--country-name', type=str,
-                    help='Name of the country where the product was grown, following Hestia Glossary.')
+parser.add_argument('--country-id', type=str, required=True,
+                    help='Region `@id` from Hestia glossary')
+parser.add_argument('--product-id', type=str, required=True,
+                    help='Product term `@id` from Hestia glossary')
 args = parser.parse_args()
 
 
-def _filter_primary_product(product_name: str):
-    def run_filter(cycle: dict):
-        primary_product = find_primary_product(cycle) or {}
-        product_value = list_average(primary_product.get('value', [0]))
-        return primary_product.get('term', {}).get('name') == product_name and product_value > 0
-    return run_filter
-
-
 def main():
-    cycles = search({
-        "bool": {
-            "must": [
-                {
-                    "match": {"@type": "Cycle"}
-                },
-                {
-                    "nested": {
-                        "path": "products",
-                        "query": {
-                            "match": {
-                                "products.term.name": args.product_name
-                            }
-                        }
-                    }
-                },
-                {
-                    "match": {
-                        "site.country.name": args.country_name
-                    }
-                }
-            ],
-            "must_not": [{"match": {"aggregated": True}}]
-        }
-    }, limit=args.limit)
-    print('Found', len(cycles), 'cycles in total, restricting by product with yield...')
-
-    cycle_ids = [c['@id'] for c in cycles]
-    # make sure we only select where the product is the primary product
-    cycles = [download_hestia(id, 'Cycle') for id in cycle_ids]
-    cycles = list(filter(_filter_primary_product(args.product_name), cycles))
-    print('Found', len(cycles), 'cycles')
+    cycles = find_cycles(args.country_id, args.product_id, limit=args.limit)
 
     sns.set()
     print('Computing yield distribution...')

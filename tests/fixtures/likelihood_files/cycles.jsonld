@@ -1,0 +1,1449 @@
+[
+  {
+    "@context": "https://www-staging.hestia.earth/schema/Cycle.jsonld",
+    "@id": "myssd_w9zmyv",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "No N (Plot 5)",
+    "site": {
+      "@id": "zkrdjnvf9qzf",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "4jaxjqgd3j2e",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          1082.5
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "bgojh3do0wba",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          16.1
+        ],
+        "@type": "Product"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          47
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - No N (Plot 5)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.0.0",
+    "originalId": "536"
+  },
+  {
+    "@context": "https://www-staging.hestia.earth/schema/Cycle.jsonld",
+    "@id": "yyynddii7ims",
+    "@type": "Cycle",
+    "functionalUnit": "1 ha",
+    "description": "240N (Plot 15)",
+    "site": {
+      "@id": "zkrdjnvf9qzf",
+      "@type": "Site"
+    },
+    "defaultSource": {
+      "@id": "4jaxjqgd3j2e",
+      "@type": "Source"
+    },
+    "endDate": "1998",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": true,
+      "electricityFuel": false,
+      "products": false,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "animalFeed": true,
+      "other": false,
+      "material": false,
+      "@type": "Completeness"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "description": "Winter Wheat, grain",
+        "value": [
+          7709.999999999999
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 100,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Rooting depth",
+              "termType": "property",
+              "@id": "rootingDepth",
+              "units": "meters"
+            },
+            "max": 1.7,
+            "source": {
+              "@id": "bgojh3do0wba",
+              "@type": "Source"
+            },
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Nitrogen uptake (edible part)",
+          "termType": "crop",
+          "@id": "nitrogenUptakeEdiblePart",
+          "units": "kg N"
+        },
+        "value": [
+          175.6
+        ],
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          240
+        ],
+        "@type": "Input"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "value": [
+          197.5
+        ],
+        "depth": 75,
+        "methodModel": {
+          "@type": "Term",
+          "name": "Tile drainage water measurement",
+          "termType": "methodEmissionResourceUse",
+          "@id": "tileDrainageWaterMeasurement"
+        },
+        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
+        "methodTier": "measured",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - United Kingdom - 1998 - 240N (Plot 15)",
+    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.0.0",
+    "originalId": "541"
+  },
+  {
+    "@context": "https://www-staging.hestia.earth/schema/Cycle.jsonld",
+    "@id": "sqtjr1okpabo",
+    "@type": "Cycle",
+    "endDate": "2011",
+    "functionalUnit": "1 ha",
+    "dataCompleteness": {
+      "fertilizer": false,
+      "soilAmendments": false,
+      "pesticidesAntibiotics": false,
+      "water": false,
+      "electricityFuel": false,
+      "products": true,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "other": false,
+      "material": false,
+      "animalFeed": true,
+      "@type": "Completeness"
+    },
+    "defaultSource": {
+      "@id": "8qbtgg6ukhmv",
+      "@type": "Source"
+    },
+    "site": {
+      "@id": "foodp2tyny9l",
+      "@type": "Site"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          7790,
+          6590,
+          5830
+        ],
+        "statsDefinition": "replications",
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 85,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Nitrogen content",
+              "termType": "property",
+              "@id": "nitrogenContent",
+              "units": "%"
+            },
+            "value": 1.43,
+            "@type": "Property"
+          }
+        ],
+        "primary": true,
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "organicFertilizer",
+          "name": "Chicken (layers), solid manure, fresh (kg N)",
+          "units": "kg N",
+          "@id": "chickenLayersSolidManureFreshKgN"
+        },
+        "value": [
+          235
+        ],
+        "reliability": 1,
+        "description": "Layer Manure",
+        "dates": [
+          "2011-08-31"
+        ],
+        "properties": [
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Dry matter",
+              "termType": "property",
+              "@id": "dryMatter",
+              "units": "%"
+            },
+            "value": 59.2,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "pH",
+              "termType": "property",
+              "@id": "ph",
+              "units": "unitless"
+            },
+            "value": 8.8,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Total ammoniacal nitrogen content (as N)",
+              "termType": "property",
+              "@id": "totalAmmoniacalNitrogenContentAsN",
+              "units": "%"
+            },
+            "value": 10,
+            "@type": "Property"
+          },
+          {
+            "term": {
+              "@type": "Term",
+              "name": "Organic carbon content",
+              "termType": "property",
+              "@id": "organicCarbonContent",
+              "units": "%"
+            },
+            "value": 29.2,
+            "@type": "Property"
+          }
+        ],
+        "@type": "Input"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "N2O, to air, soil flux",
+          "termType": "emission",
+          "@id": "n2OToAirSoilFlux",
+          "units": "kg N2O"
+        },
+        "methodTier": "measured",
+        "methodModel": {
+          "@type": "Term",
+          "name": "Closed chamber, static",
+          "termType": "methodEmissionResourceUse",
+          "@id": "closedChamberStatic"
+        },
+        "value": [
+          4.81
+        ],
+        "startDate": "2011-08-31",
+        "endDate": "2012-09-03",
+        "@type": "Emission"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NO3, to groundwater, soil flux",
+          "termType": "emission",
+          "@id": "no3ToGroundwaterSoilFlux",
+          "units": "kg NO3"
+        },
+        "methodTier": "measured",
+        "methodModel": {
+          "@type": "Term",
+          "name": "Percolation lysimeter",
+          "termType": "methodEmissionResourceUse",
+          "@id": "percolationLysimeter"
+        },
+        "value": [
+          389.65,
+          405.01,
+          487.39
+        ],
+        "statsDefinition": "replications",
+        "description": "88.02; 91.49; 110.1 kg N /ha",
+        "startDate": "2011-08-31",
+        "endDate": "2012-09-03",
+        "@type": "Emission"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "NH3, to air, soil flux",
+          "termType": "emission",
+          "@id": "nh3ToAirSoilFlux",
+          "units": "kg NH3"
+        },
+        "methodTier": "measured",
+        "methodModel": {
+          "@type": "Term",
+          "name": "Closed chamber, dynamic",
+          "termType": "methodEmissionResourceUse",
+          "@id": "closedChamberDynamic"
+        },
+        "value": [
+          16.13
+        ],
+        "startDate": "2011-08-31",
+        "endDate": "2012-09-03",
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - Norfolk (Administrative County), England, United Kingdom - 2011",
+    "schemaVersion": "8.2.0",
+    "originalId": "nicholson_wensum_autumn_layermanure"
+  },
+  {
+    "@context": "https://www-staging.hestia.earth/schema/Cycle.jsonld",
+    "@id": "u26m_6vozv60",
+    "@type": "Cycle",
+    "endDate": "2011",
+    "functionalUnit": "1 ha",
+    "description": "experiment Urea",
+    "dataCompleteness": {
+      "fertilizer": true,
+      "soilAmendments": true,
+      "pesticidesAntibiotics": true,
+      "water": true,
+      "electricityFuel": true,
+      "products": true,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "other": false,
+      "material": true,
+      "animalFeed": true,
+      "@type": "Completeness"
+    },
+    "defaultSource": {
+      "@id": "br-lergd0lgh",
+      "@type": "Source"
+    },
+    "site": {
+      "@id": "pj9lo5bjzw6g",
+      "@type": "Site"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          4690
+        ],
+        "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "primary": true,
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          0
+        ],
+        "reliability": 2,
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Urea (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ureaKgN",
+          "units": "kg N"
+        },
+        "value": [
+          40,
+          70,
+          70
+        ],
+        "reliability": 2,
+        "dates": [
+          "2011-03-14",
+          "2011-04-11",
+          "2011-05-09"
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cyanoguanidine",
+          "termType": "pesticideAI",
+          "@id": "CAS-461-58-5",
+          "units": "kg active ingredient"
+        },
+        "value": [
+          0
+        ],
+        "reliability": 2,
+        "@type": "Input"
+      }
+    ],
+    "practices": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Previous Product",
+          "termType": "landUseManagement",
+          "@id": "previousProduct"
+        },
+        "value": [
+          "Common bean, dry"
+        ],
+        "description": "Winter beans",
+        "@type": "Practice"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cropping Duration",
+          "termType": "landUseManagement",
+          "@id": "croppingDuration",
+          "units": "Days"
+        },
+        "value": [
+          318
+        ],
+        "@type": "Practice"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "@id": "n2OToAirInorganicFertiliserDirect",
+          "name": "N2O, to air, inorganic fertiliser, direct",
+          "termType": "emission",
+          "units": "kg N2O"
+        },
+        "methodTier": "measured",
+        "methodModel": {
+          "@type": "Term",
+          "name": "Closed chamber, static",
+          "termType": "methodEmissionResourceUse",
+          "@id": "closedChamberStatic"
+        },
+        "value": [
+          1.07
+        ],
+        "statsDefinition": "cycles",
+        "description": "mean N2O emissions are transformed to normalise the data; however, sd are from raw data",
+        "sd": [
+          0.239
+        ],
+        "startDate": "2011-03-11",
+        "endDate": "2012-03-10",
+        "emissionDuration": 365,
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - Herefordshire (Unitary Authority (County)), England, United Kingdom - 2011 - experiment Urea",
+    "schemaVersion": "8.0.0",
+    "originalId": "bell_w_urea"
+  },
+  {
+    "@context": "https://www-staging.hestia.earth/schema/Cycle.jsonld",
+    "@id": "zgtqhcjiwjf1",
+    "@type": "Cycle",
+    "endDate": "2011",
+    "functionalUnit": "1 ha",
+    "description": "experiment Urea+DCD",
+    "dataCompleteness": {
+      "fertilizer": true,
+      "soilAmendments": true,
+      "pesticidesAntibiotics": true,
+      "water": true,
+      "electricityFuel": true,
+      "products": true,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "other": false,
+      "material": true,
+      "animalFeed": true,
+      "@type": "Completeness"
+    },
+    "defaultSource": {
+      "@id": "br-lergd0lgh",
+      "@type": "Source"
+    },
+    "site": {
+      "@id": "pj9lo5bjzw6g",
+      "@type": "Site"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          4350
+        ],
+        "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "primary": true,
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          0
+        ],
+        "reliability": 2,
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Urea (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ureaKgN",
+          "units": "kg N"
+        },
+        "value": [
+          33.5,
+          63.5,
+          63.5
+        ],
+        "reliability": 2,
+        "description": "180 (40, 70, 70) minus 6.5 kg N from DCD",
+        "dates": [
+          "2011-03-14",
+          "2011-04-11",
+          "2011-05-09"
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cyanoguanidine",
+          "termType": "pesticideAI",
+          "@id": "CAS-461-58-5",
+          "units": "kg active ingredient"
+        },
+        "value": [
+          10,
+          10,
+          10
+        ],
+        "reliability": 2,
+        "description": "DCD was applied at 10 kg DCD / ha (65% N), using a knap-sack sprayer",
+        "dates": [
+          "2011-03-14",
+          "2011-04-11",
+          "2011-05-09"
+        ],
+        "@type": "Input"
+      }
+    ],
+    "practices": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Previous Product",
+          "termType": "landUseManagement",
+          "@id": "previousProduct"
+        },
+        "value": [
+          "Common bean, dry"
+        ],
+        "description": "Winter beans",
+        "@type": "Practice"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cropping Duration",
+          "termType": "landUseManagement",
+          "@id": "croppingDuration",
+          "units": "Days"
+        },
+        "value": [
+          318
+        ],
+        "@type": "Practice"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "@id": "n2OToAirInorganicFertiliserDirect",
+          "name": "N2O, to air, inorganic fertiliser, direct",
+          "termType": "emission",
+          "units": "kg N2O"
+        },
+        "methodTier": "measured",
+        "methodModel": {
+          "@type": "Term",
+          "name": "Closed chamber, static",
+          "termType": "methodEmissionResourceUse",
+          "@id": "closedChamberStatic"
+        },
+        "value": [
+          0.99
+        ],
+        "statsDefinition": "cycles",
+        "description": "mean N2O emissions are transformed to normalise the data; however, sd are from raw data",
+        "sd": [
+          0.242
+        ],
+        "startDate": "2011-03-11",
+        "endDate": "2012-03-10",
+        "emissionDuration": 365,
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - Herefordshire (Unitary Authority (County)), England, United Kingdom - 2011 - experiment Urea+DCD",
+    "dataDescription": "Measured N2O emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.8.0",
+    "originalId": "bell_w_urea+dcd"
+  },
+  {
+    "@context": "https://www-staging.hestia.earth/schema/Cycle.jsonld",
+    "@id": "6-j9sipsekrg",
+    "@type": "Cycle",
+    "endDate": "2011",
+    "functionalUnit": "1 ha",
+    "description": "experiment AN4",
+    "dataCompleteness": {
+      "fertilizer": true,
+      "soilAmendments": true,
+      "pesticidesAntibiotics": true,
+      "water": true,
+      "electricityFuel": true,
+      "products": true,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "other": false,
+      "material": true,
+      "animalFeed": true,
+      "@type": "Completeness"
+    },
+    "defaultSource": {
+      "@id": "br-lergd0lgh",
+      "@type": "Source"
+    },
+    "site": {
+      "@id": "pj9lo5bjzw6g",
+      "@type": "Site"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          4790
+        ],
+        "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "primary": true,
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          40,
+          100,
+          100
+        ],
+        "reliability": 2,
+        "dates": [
+          "2011-03-14",
+          "2011-04-11",
+          "2011-05-09"
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Urea (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ureaKgN",
+          "units": "kg N"
+        },
+        "value": [
+          0
+        ],
+        "reliability": 2,
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cyanoguanidine",
+          "termType": "pesticideAI",
+          "@id": "CAS-461-58-5",
+          "units": "kg active ingredient"
+        },
+        "value": [
+          0
+        ],
+        "reliability": 2,
+        "@type": "Input"
+      }
+    ],
+    "practices": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Previous Product",
+          "termType": "landUseManagement",
+          "@id": "previousProduct"
+        },
+        "value": [
+          "Common bean, dry"
+        ],
+        "description": "Winter beans",
+        "@type": "Practice"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cropping Duration",
+          "termType": "landUseManagement",
+          "@id": "croppingDuration",
+          "units": "Days"
+        },
+        "value": [
+          318
+        ],
+        "@type": "Practice"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "@id": "n2OToAirInorganicFertiliserDirect",
+          "name": "N2O, to air, inorganic fertiliser, direct",
+          "termType": "emission",
+          "units": "kg N2O"
+        },
+        "methodTier": "measured",
+        "methodModel": {
+          "@type": "Term",
+          "name": "Closed chamber, static",
+          "termType": "methodEmissionResourceUse",
+          "@id": "closedChamberStatic"
+        },
+        "value": [
+          1.2
+        ],
+        "statsDefinition": "cycles",
+        "description": "mean N2O emissions are transformed to normalise the data; however, sd are from raw data",
+        "sd": [
+          0.277
+        ],
+        "startDate": "2011-03-11",
+        "endDate": "2012-03-10",
+        "emissionDuration": 365,
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - Herefordshire (Unitary Authority (County)), England, United Kingdom - 2011 - experiment AN4",
+    "schemaVersion": "8.0.0",
+    "originalId": "bell_w_an4"
+  },
+  {
+    "@context": "https://www-staging.hestia.earth/schema/Cycle.jsonld",
+    "@id": "mpbh6rfhskjn",
+    "@type": "Cycle",
+    "endDate": "2011",
+    "functionalUnit": "1 ha",
+    "description": "experiment AN3",
+    "dataCompleteness": {
+      "fertilizer": true,
+      "soilAmendments": true,
+      "pesticidesAntibiotics": true,
+      "water": true,
+      "electricityFuel": true,
+      "products": true,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "other": false,
+      "material": true,
+      "animalFeed": true,
+      "@type": "Completeness"
+    },
+    "defaultSource": {
+      "@id": "br-lergd0lgh",
+      "@type": "Source"
+    },
+    "site": {
+      "@id": "pj9lo5bjzw6g",
+      "@type": "Site"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          10280
+        ],
+        "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "primary": true,
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          40,
+          70,
+          70
+        ],
+        "reliability": 2,
+        "dates": [
+          "2011-03-09",
+          "2011-04-04",
+          "2011-05-03"
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Urea (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ureaKgN",
+          "units": "kg N"
+        },
+        "value": [
+          0
+        ],
+        "reliability": 2,
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cyanoguanidine",
+          "termType": "pesticideAI",
+          "@id": "CAS-461-58-5",
+          "units": "kg active ingredient"
+        },
+        "value": [
+          0
+        ],
+        "reliability": 2,
+        "@type": "Input"
+      }
+    ],
+    "practices": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Previous Product",
+          "termType": "landUseManagement",
+          "@id": "previousProduct"
+        },
+        "value": [
+          "Oats, grain"
+        ],
+        "description": "Winter oats",
+        "@type": "Practice"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cropping Duration",
+          "termType": "landUseManagement",
+          "@id": "croppingDuration",
+          "units": "Days"
+        },
+        "value": [
+          311
+        ],
+        "@type": "Practice"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "@id": "n2OToAirInorganicFertiliserDirect",
+          "name": "N2O, to air, inorganic fertiliser, direct",
+          "termType": "emission",
+          "units": "kg N2O"
+        },
+        "methodTier": "measured",
+        "methodModel": {
+          "@type": "Term",
+          "name": "Closed chamber, static",
+          "termType": "methodEmissionResourceUse",
+          "@id": "closedChamberStatic"
+        },
+        "value": [
+          1.02
+        ],
+        "statsDefinition": "cycles",
+        "description": "mean N2O emissions are transformed to normalise the data; however, sd are from raw data",
+        "sd": [
+          0.12
+        ],
+        "startDate": "2011-03-08",
+        "endDate": "2012-03-07",
+        "emissionDuration": 365,
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - Herefordshire (Unitary Authority (County)), England, United Kingdom - 2011 - experiment AN3",
+    "schemaVersion": "8.0.0",
+    "originalId": "bell_r_an3"
+  },
+  {
+    "@context": "https://www-staging.hestia.earth/schema/Cycle.jsonld",
+    "@id": "tjcchpb3b01s",
+    "@type": "Cycle",
+    "endDate": "2011",
+    "functionalUnit": "1 ha",
+    "description": "experiment AN+DCD",
+    "dataCompleteness": {
+      "fertilizer": true,
+      "soilAmendments": true,
+      "pesticidesAntibiotics": true,
+      "water": true,
+      "electricityFuel": true,
+      "products": true,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "other": false,
+      "material": true,
+      "animalFeed": true,
+      "@type": "Completeness"
+    },
+    "defaultSource": {
+      "@id": "br-lergd0lgh",
+      "@type": "Source"
+    },
+    "site": {
+      "@id": "pj9lo5bjzw6g",
+      "@type": "Site"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          10360
+        ],
+        "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "primary": true,
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          33.5,
+          93.5,
+          93.5
+        ],
+        "reliability": 2,
+        "description": "240 (40, 100, 100 minus 6.5 kg N from DCD)",
+        "dates": [
+          "2011-03-09",
+          "2011-04-04",
+          "2011-05-03"
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Urea (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ureaKgN",
+          "units": "kg N"
+        },
+        "value": [
+          0
+        ],
+        "reliability": 2,
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cyanoguanidine",
+          "termType": "pesticideAI",
+          "@id": "CAS-461-58-5",
+          "units": "kg active ingredient"
+        },
+        "value": [
+          10,
+          10,
+          10
+        ],
+        "reliability": 2,
+        "description": "DCD was applied at 10 kg DCD / ha (65% N), using a knap-sack sprayer",
+        "dates": [
+          "2011-03-09",
+          "2011-04-04",
+          "2011-05-03"
+        ],
+        "@type": "Input"
+      }
+    ],
+    "practices": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Previous Product",
+          "termType": "landUseManagement",
+          "@id": "previousProduct"
+        },
+        "value": [
+          "Oats, grain"
+        ],
+        "description": "Winter oats",
+        "@type": "Practice"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cropping Duration",
+          "termType": "landUseManagement",
+          "@id": "croppingDuration",
+          "units": "Days"
+        },
+        "value": [
+          311
+        ],
+        "@type": "Practice"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "@id": "n2OToAirInorganicFertiliserDirect",
+          "name": "N2O, to air, inorganic fertiliser, direct",
+          "termType": "emission",
+          "units": "kg N2O"
+        },
+        "methodTier": "measured",
+        "methodModel": {
+          "@type": "Term",
+          "name": "Closed chamber, static",
+          "termType": "methodEmissionResourceUse",
+          "@id": "closedChamberStatic"
+        },
+        "value": [
+          0.78
+        ],
+        "statsDefinition": "cycles",
+        "description": "mean N2O emissions are transformed to normalise the data; however, sd are from raw data",
+        "sd": [
+          0.134
+        ],
+        "startDate": "2011-03-08",
+        "endDate": "2012-03-07",
+        "emissionDuration": 365,
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - Herefordshire (Unitary Authority (County)), England, United Kingdom - 2011 - experiment AN+DCD",
+    "dataDescription": "Measured N2O emissions. Partial data on inputs and products. Site measurements available.",
+    "schemaVersion": "7.8.0",
+    "originalId": "bell_r_an+dcd"
+  },
+  {
+    "@context": "https://www-staging.hestia.earth/schema/Cycle.jsonld",
+    "@id": "fgnwljnehwrw",
+    "@type": "Cycle",
+    "endDate": "2011",
+    "functionalUnit": "1 ha",
+    "description": "experiment AN split",
+    "dataCompleteness": {
+      "fertilizer": true,
+      "soilAmendments": true,
+      "pesticidesAntibiotics": true,
+      "water": true,
+      "electricityFuel": true,
+      "products": true,
+      "cropResidue": false,
+      "excretaManagement": true,
+      "other": false,
+      "material": true,
+      "animalFeed": true,
+      "@type": "Completeness"
+    },
+    "defaultSource": {
+      "@id": "br-lergd0lgh",
+      "@type": "Source"
+    },
+    "site": {
+      "@id": "pj9lo5bjzw6g",
+      "@type": "Site"
+    },
+    "products": [
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          5700
+        ],
+        "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "primary": true,
+        "@type": "Product"
+      }
+    ],
+    "inputs": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Ammonium Nitrate (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ammoniumNitrateKgN",
+          "units": "kg N"
+        },
+        "value": [
+          40,
+          40,
+          40,
+          30,
+          30
+        ],
+        "reliability": 2,
+        "dates": [
+          "2011-03-14",
+          "2011-04-11",
+          "2011-04-26",
+          "2011-05-09",
+          "2011-05-23"
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Urea (kg N)",
+          "termType": "inorganicFertilizer",
+          "@id": "ureaKgN",
+          "units": "kg N"
+        },
+        "value": [
+          0
+        ],
+        "reliability": 2,
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cyanoguanidine",
+          "termType": "pesticideAI",
+          "@id": "CAS-461-58-5",
+          "units": "kg active ingredient"
+        },
+        "value": [
+          0
+        ],
+        "reliability": 2,
+        "@type": "Input"
+      }
+    ],
+    "practices": [
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Previous Product",
+          "termType": "landUseManagement",
+          "@id": "previousProduct"
+        },
+        "value": [
+          "Common bean, dry"
+        ],
+        "description": "Winter beans",
+        "@type": "Practice"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Cropping Duration",
+          "termType": "landUseManagement",
+          "@id": "croppingDuration",
+          "units": "Days"
+        },
+        "value": [
+          318
+        ],
+        "@type": "Practice"
+      }
+    ],
+    "emissions": [
+      {
+        "term": {
+          "@type": "Term",
+          "@id": "n2OToAirInorganicFertiliserDirect",
+          "name": "N2O, to air, inorganic fertiliser, direct",
+          "termType": "emission",
+          "units": "kg N2O"
+        },
+        "methodTier": "measured",
+        "methodModel": {
+          "@type": "Term",
+          "name": "Closed chamber, static",
+          "termType": "methodEmissionResourceUse",
+          "@id": "closedChamberStatic"
+        },
+        "value": [
+          1.29
+        ],
+        "statsDefinition": "cycles",
+        "description": "mean N2O emissions are transformed to normalise the data; however, sd are from raw data",
+        "sd": [
+          0.232
+        ],
+        "startDate": "2011-03-11",
+        "endDate": "2012-03-10",
+        "emissionDuration": 365,
+        "@type": "Emission"
+      }
+    ],
+    "cycleDuration": 365,
+    "name": "Wheat, grain - Herefordshire (Unitary Authority (County)), England, United Kingdom - 2011 - experiment AN split",
+    "schemaVersion": "8.0.0",
+    "originalId": "bell_w_an_split"
+  }
+]

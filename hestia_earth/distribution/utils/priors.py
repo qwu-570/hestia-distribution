@@ -35,13 +35,14 @@ def generate_and_save_priors(prior_filename: str, func, n_rows=10000):
     prior_filename: str
         Output csv file of FAO prior data, if it doesn't exist yet. Otherwise, read in from it.
     func: function
-        prior function to use, e.g. get_yield_priors, get_fert_priors_NPK
+        Prior function to use.
     n_rows: int
-        number of rows to return, default 10,000 rows
+        Number of rows to return, defaults to `10000` rows.
+
     Returns
     -------
     pd.DataFrame
-        df_stats stores the prior of the means
+        DataFrame storing the prior of the means.
     """
     logger.info(f'Generating prior file to {prior_filename}.')
     filename, file_ext = os.path.splitext(prior_filename)
@@ -50,7 +51,7 @@ def generate_and_save_priors(prior_filename: str, func, n_rows=10000):
     return df_stats
 
 
-def get_prior_by_country_by_product(prior_filename: str, country_code: str, product_id: str):
+def get_prior_by_country_by_product(prior_filename: str, country_id: str, product_id: str):
     """
     Return prior statistics (means, std and n_years) of FAO yield for one product for one country.
 
@@ -58,10 +59,10 @@ def get_prior_by_country_by_product(prior_filename: str, country_code: str, prod
     ----------
     prior_filename: str
         Existing .pkl or .csv file of yield prior data.
-    country_code : str
-        GADM country code, e.g. 'GADM-GBR', or a region name, e.g. 'region-south-america'.
+    country_id: str
+        Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
     product_id: str
-        Crop product term ID from HESTIA glossary, e.g. 'wheatGrain'.
+        Crop product term `@id` from Hestia glossary, e.g. 'wheatGrain'.
 
     Returns
     -------
@@ -70,11 +71,11 @@ def get_prior_by_country_by_product(prior_filename: str, country_code: str, prod
     """
     df_stats = read_prior_stats(prior_filename)
 
-    country_name = ' '.join(country_code.split('-')[1:])
-    vals = df_stats.loc[product_id, country_code]
+    country_name = ' '.join(country_id.split('-')[1:])
+    vals = df_stats.loc[product_id, country_id]
 
     if type(vals) == float:
         logger.error(f'No result of {product_id} from {country_name}')
         return None
-    else:
-        return [float(v) for v in vals.strip('()').split(',')] if is_nonempty_str(vals) else vals
+
+    return [float(v) for v in vals.strip('()').split(',')] if is_nonempty_str(vals) else vals

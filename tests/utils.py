@@ -21,3 +21,13 @@ def compare_images(image_1: str, image_2: str):
     sum_sq_diff = np.sum((np.asarray(img1).astype('float') - np.asarray(img2).astype('float'))**2)
     normalized_sum_sq_diff = sum_sq_diff / np.sqrt(sum_sq_diff)
     return normalized_sum_sq_diff
+
+
+def remove_file(fixtures_file: str):
+    filepath = os.path.join(fixtures_path, fixtures_file)
+    return os.remove(filepath) if os.path.exists(filepath) else None
+
+
+def round_df_column(df, col):
+    df[col] = df[col].apply(lambda x: round(x, 0))
+    return df
