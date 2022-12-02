@@ -30,10 +30,8 @@ def _posterior_by_country(df_prior, df_likl, country_id: str, product_id: str):
     logger.info(f'Prior mu ={mu_country}, std = {sigma_country}; Obs mean ={data.mean()}, std ={data.std()}')
 
     with pm.Model() as model:
-        mu = pm.Normal("mu", mu=mu_country, sigma=sigma_country)
+        mu = pm.Normal('mu', mu=mu_country, sigma=sigma_country)
         sd = pm.HalfNormal('sd', sigma=sigma_country)
-        # obs = pm.Normal("obs", mu=data.mean(), sigma=data.std(), observed=data)
-        pm.Normal("obs", mu=mu, sigma=sd, observed=data)
 
         idata = pm.sample(2000, tune=1000, cores=4)
         idata.extend(pm.sample_posterior_predictive(idata))
@@ -141,12 +139,12 @@ def update_all_post(rows: list = None, cols: list = None, overwrite=True):
 
     for country_id in df_prior.columns[cols]:
         for product_id in df_prior.index[rows]:
-            if type(df_prior.loc[product_id, country_id]) == tuple:
+            if not pd.isnull(df_prior.loc[product_id, country_id]):
                 df = generate_likl_yield_file(country_id, product_id)
                 if len(df) > 0:
                     mu_ensemble, sd_ensemble = get_post(country_id, product_id, overwrite=overwrite)
                     df_post.loc[product_id, country_id] = get_esemble_means(mu_ensemble, sd_ensemble)
 
-    df_post.index.rename('cycle.id', inplace=True)
+    df_post.index.rename('term.id', inplace=True)
     write_to_storage(POSTERIOR_YIELD_FILENAME, df_to_csv_buffer(df_post))
     return df_post

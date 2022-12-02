@@ -10,11 +10,11 @@ fixtures_folder = os.path.join(fixtures_path, 'prior_files')
 
 
 def test_generate_prior_yield_file():
-    df_stats = generate_prior_yield_file(50)
+    result = generate_prior_yield_file(10, overwrite=True)
     remove_file(PRIOR_YIELD_FILENAME)
 
-    df_expected = read_prior_stats(os.path.join(fixtures_folder, 'FAO_Yield_prior_per_product_per_country_n50.pkl'))
-    assert df_stats.equals(df_expected)
+    expected = read_prior_stats(os.path.join(fixtures_folder, 'FAO_Yield_prior_per_product_per_country_n10.csv'))
+    assert result.to_csv() == expected.to_csv()
 
 
 def test_worldwide_mean_sigma():

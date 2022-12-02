@@ -9,7 +9,7 @@ from .utils.fao import (
 )
 from .utils.priors import read_prior_stats, generate_and_save_priors
 
-PRIOR_FERT_FILENAME = 'FAO_fert_prior_per_country.pkl'
+PRIOR_FERT_FILENAME = 'FAO_fert_prior_per_country.csv'
 
 
 def get_fao_fert(country_id: str, fert_id: str, n_years: int = 10):
@@ -61,6 +61,7 @@ def get_fert_priors_NPK(n_rows: int = 3):
             if None not in stats:
                 df_stats.loc[fert_id, gadm_code] = stats[0], stats[1], stats[2], SIGMA_DUMMY
 
+    df_stats.index.rename('term.id', inplace=True)
     logger.info('Processing finished.')
     return df_stats
 

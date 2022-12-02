@@ -8,7 +8,7 @@ from .utils.storage import file_exists
 from .utils.fao import LOOKUP_YIELD, get_fao_yield, create_df_fao, get_mean_std_per_country_per_product
 from .utils.priors import read_prior_stats, generate_and_save_priors
 
-PRIOR_YIELD_FILENAME = 'FAO_Yield_prior_per_product_per_country.pkl'
+PRIOR_YIELD_FILENAME = 'FAO_Yield_prior_per_product_per_country.csv'
 
 
 def calculate_worldwide_mean_sigma(product_id: str):
@@ -50,6 +50,7 @@ def _get_yield_priors(n_rows=10000):
             stats = get_mean_std_per_country_per_product(product_id, gadm_code, get_fao_yield)
             if None not in stats:
                 df_stats.loc[product_id, gadm_code] = stats[0], stats[1], stats[2], SIGMA_DUMMY
+
     df_stats.index.rename('term.id', inplace=True)
     logger.info('Processing finished.')
     return df_stats
