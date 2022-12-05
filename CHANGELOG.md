@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.1](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.0...v0.0.1) (2022-12-05)
+
+
+### Features
+
+* **prior:** save file as CSV ([789515b](https://gitlab.com/hestia-earth/hestia-distribution/commit/789515be2709086dd469a566b098994380613d86))
+
 ## 0.0.0 (2022-12-01)
 
 
