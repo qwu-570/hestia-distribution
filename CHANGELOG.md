@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.3](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.2...v0.0.3) (2022-12-05)
+
+
+### Bug Fixes
+
+* **prior:** scale sd by `2.5` ([a4ef7cf](https://gitlab.com/hestia-earth/hestia-distribution/commit/a4ef7cf2069b40c9912303d1670cf67a6e2643ff))
+
 ### [0.0.2](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.1...v0.0.2) (2022-12-05)
 
 
