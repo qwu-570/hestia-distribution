@@ -44,7 +44,7 @@ def _write_post(country_id: str, product_id: str, post_file: str):
     df_prior = generate_prior_yield_file()
     df_likl = generate_likl_yield_file(country_id, product_id)
 
-    if df_likl.size > 0:
+    if len(df_likl) > 0:
         idata, model, mu, sd = _posterior_by_country(df_prior, df_likl, country_id, product_id)
         data = {
             'posterior': {
@@ -56,7 +56,7 @@ def _write_post(country_id: str, product_id: str, post_file: str):
         write_to_storage(post_file, json.dumps(data).encode('utf-8'))
         return idata['posterior']['mu'], idata['posterior']['sd']
 
-    return None, None
+    return [], []
 
 
 def _read_post(filename: str):
@@ -110,11 +110,13 @@ def get_esemble_means(mu_ensemble: list, sd_ensemble: list):
     tuple(mu, sd)
         The mean of posterior mu and the mean of posterior sigma (sd)
     """
-    return np.array(mu_ensemble).mean(), np.array(sd_ensemble).mean()
+    return (np.array(mu_ensemble).mean(), np.array(sd_ensemble).mean()) if all([
+        len(mu_ensemble) > 0,
+        len(sd_ensemble) > 0
+    ]) else None
 
 
-def _get_full_rows_or_cols(rows: list, index: list):
-    return list(range(len(index))) if not rows else rows
+def _get_index_range(values: list, index: list): return values or list(range(len(index)))
 
 
 def update_all_post(rows: list = None, cols: list = None, overwrite=True):
@@ -133,18 +135,18 @@ def update_all_post(rows: list = None, cols: list = None, overwrite=True):
         Whether to overwrite the posterior json files. Defaults to `True`.
     """
     df_prior = generate_prior_yield_file()
-    rows = _get_full_rows_or_cols(rows, df_prior.index)
-    cols = _get_full_rows_or_cols(cols, df_prior.columns)
-    df_post = pd.DataFrame(index=df_prior.index[rows], columns=df_prior.columns[cols])
+    rows = _get_index_range(rows, df_prior.index)
+    product_ids = df_prior.index[rows]
+    cols = _get_index_range(cols, df_prior.columns)
+    country_ids = df_prior.columns[cols]
+    df = pd.DataFrame(index=product_ids, columns=country_ids)
 
-    for country_id in df_prior.columns[cols]:
-        for product_id in df_prior.index[rows]:
+    for country_id in country_ids:
+        for product_id in product_ids:
             if not pd.isnull(df_prior.loc[product_id, country_id]):
-                df = generate_likl_yield_file(country_id, product_id)
-                if len(df) > 0:
-                    mu_ensemble, sd_ensemble = get_post(country_id, product_id, overwrite=overwrite)
-                    df_post.loc[product_id, country_id] = get_esemble_means(mu_ensemble, sd_ensemble)
+                mu_ensemble, sd_ensemble = get_post(country_id, product_id, overwrite=overwrite)
+                df.loc[product_id, country_id] = get_esemble_means(mu_ensemble, sd_ensemble)
 
-    df_post.index.rename('term.id', inplace=True)
-    write_to_storage(POSTERIOR_YIELD_FILENAME, df_to_csv_buffer(df_post))
-    return df_post
+    df.index.rename('term.id', inplace=True)
+    write_to_storage(POSTERIOR_YIELD_FILENAME, df_to_csv_buffer(df))
+    return df.dropna(axis=1, how='all').dropna(axis=0, how='all')

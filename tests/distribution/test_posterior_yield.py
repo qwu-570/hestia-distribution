@@ -44,7 +44,4 @@ def test_update_all_post(*args):
     expected_file = os.path.join(fixtures_folder, POSTERIOR_YIELD_FILENAME)
     expected = pd.read_csv(expected_file, na_values='-', index_col=['term.id'])
 
-    result = result.dropna(axis=1, how='all').dropna(axis=0, how='all')
-    expected = expected.dropna(axis=1, how='all').dropna(axis=0, how='all')
-
     assert (result.columns == expected.columns).all() and (result.index == expected.index).all()
