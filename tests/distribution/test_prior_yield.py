@@ -1,19 +1,19 @@
+from unittest.mock import patch
 import os
-from tests.utils import fixtures_path, remove_file
+from tests.utils import fixtures_path
 from hestia_earth.distribution.utils.priors import read_prior_stats
 
 from hestia_earth.distribution.prior_yield import (
-    PRIOR_YIELD_FILENAME, generate_prior_yield_file, calculate_worldwide_mean_sigma
+    generate_prior_yield_file, calculate_worldwide_mean_sigma
 )
 
-fixtures_folder = os.path.join(fixtures_path, 'prior_files')
+fixtures_folder = os.path.join(fixtures_path, 'prior_yield')
 
 
-def test_generate_prior_yield_file():
+@patch('hestia_earth.distribution.utils.priors.write_to_storage')
+def test_generate_prior_yield_file(*args):
     result = generate_prior_yield_file(10, overwrite=True)
-    remove_file(PRIOR_YIELD_FILENAME)
-
-    expected = read_prior_stats(os.path.join(fixtures_folder, 'FAO_Yield_prior_per_product_per_country_n10.csv'))
+    expected = read_prior_stats(os.path.join(fixtures_folder, 'result.csv'))
     assert result.to_csv() == expected.to_csv()
 
 
