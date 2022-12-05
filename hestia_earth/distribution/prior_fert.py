@@ -2,7 +2,7 @@ import pandas as pd
 from hestia_earth.utils.lookup import download_lookup
 
 from .log import logger
-from .utils import get_fert_group_name, SIGMA_DUMMY
+from .utils import get_fert_group_name, SIGMA_SCALER
 from .utils.storage import file_exists
 from .utils.fao import (
     LOOKUP_FERTUSE, FERT_GROUPS, get_fao_fertuse, get_mean_std_per_country_per_product
@@ -60,7 +60,7 @@ def get_fert_priors_NPK(n_rows: int = 3):
         for gadm_code in fert_lookup['termid']:
             stats = get_mean_std_per_country_per_product(fert_id, gadm_code, get_fao_fertuse)
             if None not in stats:
-                df_stats.loc[fert_id, gadm_code] = stats[0], stats[1], stats[2], SIGMA_DUMMY
+                df_stats.loc[fert_id, gadm_code] = stats[0], stats[1], stats[2], stats[1]*SIGMA_SCALER
 
     df_stats.index.rename('term.id', inplace=True)
     logger.info('Processing finished.')

@@ -13,6 +13,7 @@ load_dotenv()
 
 
 from hestia_earth.distribution.log import logger
+from hestia_earth.distribution.utils import SIGMA_SCALER
 from hestia_earth.distribution.utils.fao import (
     create_df_fao, get_FAO_crop_name, is_nonempty_str, get_mean_std_per_country_per_product,
     get_fao_yield, get_fao_fertuse, get_FAO_name
@@ -232,7 +233,8 @@ def plot_prior_by_country_by_product(output_file: str, country_code: str, produc
 
         country_name = ' '.join(country_code.split('-')[1:])
 
-        prior_rand = np.random.normal(loc=vals[0], scale=vals[1], size=sample_size)
+        prior_rand = np.random.normal(loc=vals[0], scale=vals[1]*SIGMA_SCALER, size=sample_size)
+        prior_rand = [max(p, 0) for p in prior_rand]
         sns.histplot(prior_rand, kde=True).set(title=f'Prior of {product_code} from {country_name}')
 
         plt.savefig(output_file)

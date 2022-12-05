@@ -3,7 +3,7 @@ import pandas as pd
 import numpy as np
 from hestia_earth.utils.api import download_hestia
 
-SIGMA_DUMMY = -999  # Dummy sigma (standard deviation) value of the prior
+SIGMA_SCALER = 2.5  # Scaler (for standard deviation) value of the prior
 
 
 def is_nonempty_str(value): return (type(value) in [str, np.str_, np.string_]) and value != ''

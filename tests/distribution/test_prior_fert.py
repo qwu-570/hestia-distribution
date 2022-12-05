@@ -20,6 +20,5 @@ def test_get_fao_fert():
 @patch('hestia_earth.distribution.utils.priors.write_to_storage')
 def test_generate_prior_fert_file(*args):
     result = generate_prior_fert_file(overwrite=True)
-
     expected = read_prior_stats(os.path.join(fixtures_folder, 'result.csv'))
     assert result.to_csv() == expected.to_csv()
