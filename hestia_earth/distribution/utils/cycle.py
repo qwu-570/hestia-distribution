@@ -1,4 +1,5 @@
 from hestia_earth.utils.api import search, download_hestia
+from hestia_earth.utils.tools import non_empty_list
 
 from ..log import logger
 
@@ -35,4 +36,5 @@ def find_cycles(country_id: str, product_id: str, limit: int, recalculated: bool
         }
     }, limit=limit)
     logger.info(f"Found {len(cycles)} non-aggregated cycles with primary product '{product_name}' in '{country_name}'.")
-    return [download_hestia(c['@id'], 'Cycle', 'recalculated' if recalculated else None) for c in cycles]
+    cycles = [download_hestia(c['@id'], 'Cycle', 'recalculated' if recalculated else None) for c in cycles]
+    return non_empty_list(cycles)

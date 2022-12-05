@@ -20,7 +20,7 @@ def get_stats_from_df(df, country_id: str, product_id: str):
     return vals[0], vals[1]  # mu, sigma
 
 
-def _posterior_by_country(df_prior, df_likl, country_id: str, product_id: str):
+def _posterior_by_country(df_prior: pd.DataFrame, df_likl, country_id: str, product_id: str):
     # prior
     mu_country, sigma_country = get_stats_from_df(df_prior, country_id, product_id)
 
@@ -40,12 +40,13 @@ def _posterior_by_country(df_prior, df_likl, country_id: str, product_id: str):
         return idata, model, mu, sd
 
 
-def _write_post(country_id: str, product_id: str, post_file: str):
-    df_prior = generate_prior_yield_file()
+def _write_post(country_id: str, product_id: str, post_file: str, df_prior: pd.DataFrame = None):
     df_likl = generate_likl_yield_file(country_id, product_id)
 
     if len(df_likl) > 0:
-        idata, model, mu, sd = _posterior_by_country(df_prior, df_likl, country_id, product_id)
+        # make sure we don't load prior file muliple times when generating all posteriors
+        _df_prior = generate_prior_yield_file() if df_prior is None else df_prior
+        idata, model, mu, sd = _posterior_by_country(_df_prior, df_likl, country_id, product_id)
         data = {
             'posterior': {
                 'mu': idata['posterior']['mu'].to_dict()['data'],
@@ -67,7 +68,7 @@ def _read_post(filename: str):
 def post_filename(country_id: str, product_id: str): return f'posterior_{country_id}_{product_id}.json'
 
 
-def get_post(country_id: str, product_id: str, overwrite=False):
+def get_post(country_id: str, product_id: str, overwrite=False, df_prior: pd.DataFrame = None):
     """
     Return posterior data for a given country and a given product.
     If posterior file exisits, data will be read in; otherwise, generate posterior data and store
@@ -91,7 +92,7 @@ def get_post(country_id: str, product_id: str, overwrite=False):
     """
     filepath = post_filename(country_id, product_id)
     read_existing = file_exists(filepath) and not overwrite
-    return _read_post(filepath) if read_existing else _write_post(country_id, product_id, filepath)
+    return _read_post(filepath) if read_existing else _write_post(country_id, product_id, filepath, df_prior)
 
 
 def get_esemble_means(mu_ensemble: list, sd_ensemble: list):
@@ -144,7 +145,7 @@ def update_all_post(rows: list = None, cols: list = None, overwrite=True):
     for country_id in country_ids:
         for product_id in product_ids:
             if not pd.isnull(df_prior.loc[product_id, country_id]):
-                mu_ensemble, sd_ensemble = get_post(country_id, product_id, overwrite=overwrite)
+                mu_ensemble, sd_ensemble = get_post(country_id, product_id, overwrite=overwrite, df_prior=df_prior)
                 df.loc[product_id, country_id] = get_esemble_means(mu_ensemble, sd_ensemble)
 
     df.index.rename('term.id', inplace=True)
