@@ -10,9 +10,8 @@ from hestia_earth.distribution.likelihood import generate_likl_yield_file
 
 
 parser = argparse.ArgumentParser(description='Generating Yield Likelihood File')
-parser.add_argument('--overwrite', type=bool,
-                    default=True,
-                    help='Whether to overwrite existing likelihood file')
+parser.add_argument('--overwrite', action='store_true',
+                    help='Whether to overwrite existing file')
 parser.add_argument('--limit', type=int,
                     default=1000,
                     help='Limit of returned number of cycles')

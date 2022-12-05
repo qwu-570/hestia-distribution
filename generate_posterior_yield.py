@@ -11,9 +11,8 @@ from hestia_earth.distribution.prior_yield import generate_prior_yield_file
 
 
 parser = argparse.ArgumentParser(description='Generating Yield Posterior Files')
-parser.add_argument('--overwrite', type=bool,
-                    default=False,
-                    help='Whether to overwrite the existing prior, likelihood and posterior files.')
+parser.add_argument('--overwrite', action='store_true',
+                    help='Whether to overwrite existing file')
 parser.add_argument('--country-id', type=str,
                     help='Region `@id` from Hestia glossary. Skip to process all countries')
 parser.add_argument('--product-id', type=str,

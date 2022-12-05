@@ -10,9 +10,8 @@ from hestia_earth.distribution.prior_fert import generate_prior_fert_file
 
 
 parser = argparse.ArgumentParser(description='Generating Fertiliser Use Priors File')
-parser.add_argument('--overwrite', type=bool,
-                    default=True,
-                    help='Whether to overwrite existing prior file')
+parser.add_argument('--overwrite', action='store_true',
+                    help='Whether to overwrite existing file')
 args = parser.parse_args()
 
 
