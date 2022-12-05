@@ -6,6 +6,8 @@ from .utils.storage import file_exists, load_from_storage, write_to_storage
 from .utils.cycle import find_cycles
 from .cycle_yield import cycle_yield_distribution
 
+FOLDER = 'likelihood_files'
+
 
 def _read_likl_file(likl_filename: str):
     data = load_from_storage(likl_filename)
@@ -44,6 +46,6 @@ def generate_likl_yield_file(country_id: str, product_id: str, limit: int = 1000
     pd.DataFrame
         A dataframe storing the likelihood data.
     """
-    filepath = likl_filename(country_id, product_id)
+    filepath = f"{FOLDER}/{likl_filename(country_id, product_id)}"
     read_existing = file_exists(filepath) and not overwrite
     return _read_likl_file(filepath) if read_existing else _generate_likl_file(country_id, product_id, filepath, limit)

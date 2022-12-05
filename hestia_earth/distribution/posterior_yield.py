@@ -10,6 +10,7 @@ from .prior_yield import generate_prior_yield_file
 from .likelihood import generate_likl_yield_file
 from .cycle_yield import YIELD_COLUMN
 
+FOLDER = 'posterior_files'
 POSTERIOR_YIELD_FILENAME = 'posterior_crop_yield.csv'
 
 
@@ -90,7 +91,7 @@ def get_post(country_id: str, product_id: str, overwrite=False, df_prior: pd.Dat
     sd_list: list
         List of list of float storing the posterior sd ensembles.
     """
-    filepath = post_filename(country_id, product_id)
+    filepath = f"{FOLDER}/{post_filename(country_id, product_id)}"
     read_existing = file_exists(filepath) and not overwrite
     return _read_post(filepath) if read_existing else _write_post(country_id, product_id, filepath, df_prior)
 

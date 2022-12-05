@@ -8,6 +8,7 @@ from .utils.storage import file_exists
 from .utils.fao import LOOKUP_YIELD, get_fao_yield, create_df_fao, get_mean_std_per_country_per_product
 from .utils.priors import read_prior_stats, generate_and_save_priors
 
+FOLDER = 'prior_files'
 PRIOR_YIELD_FILENAME = 'FAO_Yield_prior_per_product_per_country.csv'
 
 
@@ -73,6 +74,6 @@ def generate_prior_yield_file(n: int = 2000, overwrite=False):
     pd.DataFrame
         DataFrame storing the prior of the means.
     """
-    read_existing = file_exists(PRIOR_YIELD_FILENAME) and not overwrite
-    return read_prior_stats(PRIOR_YIELD_FILENAME) if read_existing \
-        else generate_and_save_priors(PRIOR_YIELD_FILENAME, _get_yield_priors, n)
+    filepath = f"{FOLDER}/{PRIOR_YIELD_FILENAME}"
+    read_existing = file_exists(filepath) and not overwrite
+    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, _get_yield_priors, n)

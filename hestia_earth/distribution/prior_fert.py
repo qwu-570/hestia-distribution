@@ -9,6 +9,7 @@ from .utils.fao import (
 )
 from .utils.priors import read_prior_stats, generate_and_save_priors
 
+FOLDER = 'prior_files'
 PRIOR_FERT_FILENAME = 'FAO_fert_prior_per_country.csv'
 
 
@@ -81,6 +82,6 @@ def generate_prior_fert_file(overwrite=False):
     pd.DataFrame
         The prior of the means.
     """
-    read_existing = file_exists(PRIOR_FERT_FILENAME) and not overwrite
-    return read_prior_stats(PRIOR_FERT_FILENAME) if read_existing \
-        else generate_and_save_priors(PRIOR_FERT_FILENAME, get_fert_priors_NPK)
+    filepath = f"{FOLDER}/{PRIOR_FERT_FILENAME}"
+    read_existing = file_exists(filepath) and not overwrite
+    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, get_fert_priors_NPK)

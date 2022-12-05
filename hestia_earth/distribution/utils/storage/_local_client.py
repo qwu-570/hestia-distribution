@@ -17,5 +17,7 @@ def _load_from_folder(folder: str, key: str):
 
 
 def _write_to_folder(folder, filepath, content):
-    with open(os.path.join(folder, filepath), 'wb') as f:
+    path = os.path.join(folder, filepath)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'wb') as f:
         f.write(content)
