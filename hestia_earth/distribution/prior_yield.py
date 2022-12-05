@@ -42,18 +42,18 @@ def _get_yield_priors(n_rows=10000):
     term_lookup = download_lookup('crop.csv')[:n_rows]
     yield_lookup = download_lookup(LOOKUP_YIELD)
 
-    df_stats = pd.DataFrame(columns=yield_lookup['termid'], index=term_lookup['termid'])
+    df = pd.DataFrame(columns=yield_lookup['termid'], index=term_lookup['termid'])
 
     for product_id in term_lookup['termid']:
         logger.info(f'Processing {product_id}...')
         for gadm_code in yield_lookup['termid']:
             stats = get_mean_std_per_country_per_product(product_id, gadm_code, get_fao_yield)
             if None not in stats:
-                df_stats.loc[product_id, gadm_code] = stats[0], stats[1], stats[2], SIGMA_DUMMY
+                df.loc[product_id, gadm_code] = stats[0], stats[1], stats[2], SIGMA_DUMMY
 
-    df_stats.index.rename('term.id', inplace=True)
+    df.index.rename('term.id', inplace=True)
     logger.info('Processing finished.')
-    return df_stats
+    return df.dropna(axis=1, how='all').dropna(axis=0, how='all')
 
 
 def generate_prior_yield_file(n: int = 2000, overwrite=False):

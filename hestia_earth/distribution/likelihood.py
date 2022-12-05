@@ -14,10 +14,9 @@ def _read_likl_file(likl_filename: str):
 
 def _generate_likl_file(country_id: str, product_id: str, filepath: str, limit: int):
     cycles = find_cycles(country_id, product_id, limit=limit)
-    df_yield = cycle_yield_distribution(cycles)
-    if len(df_yield) > 0:
-        write_to_storage(filepath, df_to_csv_buffer(df_yield))
-    return df_yield
+    df = cycle_yield_distribution(cycles)
+    write_to_storage(filepath, df_to_csv_buffer(df)) if len(df) > 0 else None
+    return df
 
 
 def likl_filename(country_id: str, product_id: str): return f'{country_id}_{product_id}_non-aggregated_cycles.csv'
