@@ -26,7 +26,7 @@ mu, sd = get_esemble_means(*get_post('GADM-GBR', 'wheatGrain'))
 
 To generate yield prior file for all products:
 ```
-python generate_prior_yield.py --overwrite=True
+python generate_prior_yield.py --overwrite
 ```
 
 For more information, run `python generate_prior_yield.py --help`.
