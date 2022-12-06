@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.4](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.3...v0.0.4) (2022-12-06)
+
+
+### Features
+
+* **posterior:** save file for country/product even if no likelihood data ([5428ee1](https://gitlab.com/hestia-earth/hestia-distribution/commit/5428ee16e6681f79708a85ef8d74672f049d18e6))
+
 ### [0.0.3](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.2...v0.0.3) (2022-12-05)
 
 
