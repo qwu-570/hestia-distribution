@@ -17,7 +17,9 @@ def _read_likl_file(likl_filename: str):
 def _generate_likl_file(country_id: str, product_id: str, filepath: str, limit: int):
     cycles = find_cycles(country_id, product_id, limit=limit)
     df = cycle_yield_distribution(cycles)
-    write_to_storage(filepath, df_to_csv_buffer(df))
+    # skip writing when the file exists and the data will not be updated
+    should_write_to_storage = not file_exists(filepath) or len(cycles) > 0
+    write_to_storage(filepath, df_to_csv_buffer(df)) if should_write_to_storage else None
     return df
 
 

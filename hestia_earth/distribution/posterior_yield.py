@@ -40,7 +40,7 @@ def _posterior_by_country(df_prior: pd.DataFrame, df_likl, country_id: str, prod
         return sample
 
 
-def _write_post(country_id: str, product_id: str, post_file: str, df_prior: pd.DataFrame = None):
+def _write_post(country_id: str, product_id: str, filepath: str, df_prior: pd.DataFrame = None):
     data = {
         'posterior': {'mu': [], 'sd': []}
     }
@@ -53,7 +53,9 @@ def _write_post(country_id: str, product_id: str, post_file: str, df_prior: pd.D
         data['posterior']['mu'] = posterior_data['posterior']['mu'].to_dict()['data']
         data['posterior']['sd'] = posterior_data['posterior']['sd'].to_dict()['data']
 
-    write_to_storage(post_file, json.dumps(data).encode('utf-8'))
+    # skip writing when the file exists and the data will not be updated
+    should_write_to_storage = not file_exists(filepath) or len(df_likl) > 0
+    write_to_storage(filepath, json.dumps(data).encode('utf-8')) if should_write_to_storage else None
     return data.get('posterior', {}).get('mu', []), data.get('posterior', {}).get('sd', [])
 
 
