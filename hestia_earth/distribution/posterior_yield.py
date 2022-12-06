@@ -30,40 +30,36 @@ def _posterior_by_country(df_prior: pd.DataFrame, df_likl, country_id: str, prod
 
     logger.info(f'Prior mu ={mu_country}, std = {sigma_country}; Obs mean ={data.mean()}, std ={data.std()}')
 
-    with pm.Model() as model:
-        mu = pm.Normal('mu', mu=mu_country, sigma=sigma_country)
-        sd = pm.HalfNormal('sd', sigma=sigma_country)
+    with pm.Model():
+        pm.Normal('mu', mu=mu_country, sigma=sigma_country)
+        pm.HalfNormal('sd', sigma=sigma_country)
 
-        idata = pm.sample(2000, tune=1000, cores=4)
-        idata.extend(pm.sample_posterior_predictive(idata))
-
-        mu, sd = pm.summary(idata)['mean']
-        return idata, model, mu, sd
+        sample = pm.sample(2000, tune=1000, cores=4)
+        sample.extend(pm.sample_posterior_predictive(sample))
+        # mu, sd = pm.summary(sample)['mean']
+        return sample
 
 
 def _write_post(country_id: str, product_id: str, post_file: str, df_prior: pd.DataFrame = None):
+    data = {
+        'posterior': {'mu': [], 'sd': []}
+    }
     df_likl = generate_likl_yield_file(country_id, product_id)
 
     if len(df_likl) > 0:
         # make sure we don't load prior file muliple times when generating all posteriors
         _df_prior = generate_prior_yield_file() if df_prior is None else df_prior
-        idata, model, mu, sd = _posterior_by_country(_df_prior, df_likl, country_id, product_id)
-        data = {
-            'posterior': {
-                'mu': idata['posterior']['mu'].to_dict()['data'],
-                'sd': idata['posterior']['sd'].to_dict()['data']
-            }
+        posterior_data = _posterior_by_country(_df_prior, df_likl, country_id, product_id)
+        data['posterior']['mu'] = posterior_data['posterior']['mu'].to_dict()['data']
+        data['posterior']['sd'] = posterior_data['posterior']['sd'].to_dict()['data']
 
-        }
-        write_to_storage(post_file, json.dumps(data).encode('utf-8'))
-        return idata['posterior']['mu'], idata['posterior']['sd']
-
-    return [], []
+    write_to_storage(post_file, json.dumps(data).encode('utf-8'))
+    return data.get('posterior', {}).get('mu', []), data.get('posterior', {}).get('sd', [])
 
 
 def _read_post(filename: str):
     data = json.loads(load_from_storage(filename))
-    return data['posterior']['mu'], data['posterior']['sd']
+    return data.get('posterior', {}).get('mu', []), data.get('posterior', {}).get('sd', [])
 
 
 def post_filename(country_id: str, product_id: str): return f'posterior_{country_id}_{product_id}.json'
@@ -83,13 +79,13 @@ def get_post(country_id: str, product_id: str, overwrite=False, df_prior: pd.Dat
         Product term `@id` from Hestia glossary, e.g. 'wheatGrain'.
     overwrite: bool
         Whether to overwrite existing posterior file or not. Defaults to `False`.
+    df_prior: pd.DataFrame
+        Optional - if prior file is already loaded, pass it here.
 
     Returns
     -------
-    mu_list: list
-        List of list of float storing the posterior mu ensembles.
-    sd_list: list
-        List of list of float storing the posterior sd ensembles.
+    tuple(mu, sd)
+        List of float storing the posterior mu and sd ensembles.
     """
     filepath = f"{FOLDER}/{post_filename(country_id, product_id)}"
     read_existing = file_exists(filepath) and not overwrite
@@ -135,6 +131,11 @@ def update_all_post(rows: list = None, cols: list = None, overwrite=True):
         Columns (countries) to be updated. Default None to include all countries.
     overwrite: bool
         Whether to overwrite the posterior json files. Defaults to `True`.
+
+    Returns
+    -------
+    DataFrame
+        A DataFrame storing all posterior data.
     """
     df_prior = generate_prior_yield_file()
     rows = _get_index_range(rows, df_prior.index)
