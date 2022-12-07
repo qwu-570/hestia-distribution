@@ -11,7 +11,7 @@ load_dotenv()
 
 from hestia_earth.distribution.log import logger
 from hestia_earth.distribution.posterior_yield import (
-    get_post, get_stats_from_df
+    get_post_ensemble, get_stats_from_df
 )
 from hestia_earth.distribution.prior_yield import generate_prior_yield_file
 from hestia_earth.distribution.likelihood import generate_likl_yield_file
@@ -50,7 +50,7 @@ def main():
     mu_prior, _sigma_prior = get_stats_from_df(df_prior, args.country_id, args.product_id)
     df_likl = generate_likl_yield_file(args.country_id, args.product_id, overwrite=False)
 
-    mu_ens, _ = get_post(args.country_id, args.product_id)
+    mu_ens, _ = get_post_ensemble(args.country_id, args.product_id)
     plot_posterior(mu_ens, mu_prior, df_likl[YIELD_COLUMN].mean())
 
 

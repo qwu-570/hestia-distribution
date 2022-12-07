@@ -4,7 +4,7 @@ import pandas as pd
 from tests.utils import fixtures_path
 from hestia_earth.distribution.utils.priors import read_prior_stats
 from hestia_earth.distribution.posterior_yield import (
-    get_post, update_all_post, get_esemble_means
+    update_all_post, get_post
 )
 
 class_path = 'hestia_earth.distribution.posterior_yield'
@@ -20,16 +20,29 @@ def fake_generate_likl_yield_file(country_id, product_id):
     return pd.read_csv(likl_file) if os.path.exists(likl_file) else []
 
 
-@patch(f"{class_path}.generate_prior_yield_file", side_effect=fake_generate_prior_yield_file)
-@patch(f"{class_path}.generate_likl_yield_file", side_effect=fake_generate_likl_yield_file)
-@patch(f"{class_path}.file_exists", return_value=False)
-@patch(f"{class_path}.write_to_storage")
-def test_get_post(*args):
-    country_id = 'GADM-CHE'
-    product_id = 'genericCropSeed'
+def read_posterior_file(*args):
+    with open(os.path.join(fixtures_folder, 'result.csv'), 'rb') as f:
+        return f.read()
 
-    mu, sd = get_esemble_means(*get_post(country_id, product_id))
-    assert int(mu) >= 2000 and int(mu) <= 5000
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file)
+def test_get_post(*args):
+    mu, sd = get_post('GADM-CHE', 'genericCropSeed')
+    assert mu == 2716
+    assert sd == 486
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file)
+def test_get_post_missing(*args):
+    # data is a `-`
+    mu, sd = get_post('GADM-CHE', 'wheatGrain')
+    assert mu is None
+    assert sd is None
+
+    # data is not present
+    mu, sd = get_post('GADM-FRA', 'wheatGrain')
+    assert mu is None
+    assert sd is None
 
 
 @patch(f"{class_path}.generate_prior_yield_file", side_effect=fake_generate_prior_yield_file)

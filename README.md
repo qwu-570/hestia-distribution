@@ -14,13 +14,13 @@ You can set the env variable `DISTRIBUTION_DATA_FOLDER` to store in a different 
 
 To get posterior distribution:
 ```python
-from hestia_earth.distribution.posterior_yield import get_post
+from hestia_earth.distribution.posterior_yield import get_post_ensemble, get_post
 
 # get a single posterior distribution, run:
-mu_ensemble, sd_ensemble = get_post('GADM-GBR', 'wheatGrain')
+mu_ensemble, sd_ensemble = get_post_ensemble('GADM-GBR', 'wheatGrain')
 
 # Or, if only instrested in the mean of the mu and sd values, run:
-mu, sd = get_esemble_means(*get_post('GADM-GBR', 'wheatGrain'))
+mu, sd = get_post('GADM-GBR', 'wheatGrain')
 ```
 
 ## Advance Usage
