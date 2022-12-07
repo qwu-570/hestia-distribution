@@ -4,7 +4,7 @@ import pandas as pd
 import numpy as np
 
 from .log import logger
-from .utils import df_to_csv_buffer
+from .utils import df_to_csv_buffer, get_stats_from_df
 from .utils.storage import file_exists, load_from_storage, write_to_storage
 from .prior_yield import generate_prior_yield_file
 from .likelihood import generate_likl_yield_file
@@ -12,16 +12,6 @@ from .cycle_yield import YIELD_COLUMN
 
 FOLDER = 'posterior_files'
 POSTERIOR_YIELD_FILENAME = 'posterior_crop_yield.csv'
-
-
-def get_stats_from_df(df, country_id: str, product_id: str):
-    try:
-        yield_stats = df.loc[product_id][country_id]
-        # this happens when read priors in from a CSV file
-        vals = [float(v) for v in yield_stats.strip('()').split(',')] if type(yield_stats) == str else yield_stats
-        return vals[0], vals[1]  # mu, sigma
-    except Exception:
-        return None, None  # data could not be parsed
 
 
 def _posterior_by_country(df_prior: pd.DataFrame, df_likl, country_id: str, product_id: str):
@@ -162,7 +152,7 @@ def update_all_post(rows: list = None, cols: list = None, overwrite=True):
                 df.loc[product_id, country_id] = _get_esemble_means(mu_ensemble, sd_ensemble)
 
     df.index.rename('term.id', inplace=True)
-    write_to_storage(POSTERIOR_YIELD_FILENAME, df_to_csv_buffer(df))
+    write_to_storage(f"{FOLDER}/{POSTERIOR_YIELD_FILENAME}", df_to_csv_buffer(df))
     return df.dropna(axis=1, how='all').dropna(axis=0, how='all')
 
 
@@ -183,6 +173,6 @@ def get_post(country_id: str, product_id: str):
     tuple(mu, sd)
         Mean values of mu and sd.
     """
-    data = load_from_storage(POSTERIOR_YIELD_FILENAME)
+    data = load_from_storage(f"{FOLDER}/{POSTERIOR_YIELD_FILENAME}")
     df = pd.read_csv(BytesIO(data), index_col=0)
     return get_stats_from_df(df, country_id, product_id)

@@ -9,6 +9,16 @@ SIGMA_SCALER = 2.5  # Scaler (for standard deviation) value of the prior
 def is_nonempty_str(value): return (type(value) in [str, np.str_, np.string_]) and value != ''
 
 
+def get_stats_from_df(df, country_id: str, product_id: str):
+    try:
+        yield_stats = df.loc[product_id][country_id]
+        # this happens when read priors in from a CSV file
+        vals = [float(v) for v in yield_stats.strip('()').split(',')] if type(yield_stats) == str else yield_stats
+        return vals[0], vals[1]  # mu, sigma
+    except Exception:
+        return None, None  # data could not be parsed
+
+
 def get_fert_group_name(fert_id: str):
     """
     Look up the fertiliser group (N, P2O5, K2O) of a Hestia fertliser term
