@@ -1,7 +1,6 @@
 import json
 import pandas as pd
 import numpy as np
-import pymc as pm
 
 from .log import logger
 from .utils import df_to_csv_buffer
@@ -29,6 +28,11 @@ def _posterior_by_country(df_prior: pd.DataFrame, df_likl, country_id: str, prod
     data = df_likl[YIELD_COLUMN]
 
     logger.info(f'Prior mu ={mu_country}, std = {sigma_country}; Obs mean ={data.mean()}, std ={data.std()}')
+
+    try:
+        import pymc as pm
+    except ImportError:
+        raise ImportError("Run `pip install pymc==4` to use this functionality")
 
     with pm.Model():
         pm.Normal('mu', mu=mu_country, sigma=sigma_country)

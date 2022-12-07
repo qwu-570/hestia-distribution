@@ -2,6 +2,7 @@ default:
   image: python:3.9
   before_script:
     - pip install -r requirements.txt
+    - pip install -r requirements-ci.txt
 
 stages:
   - test
@@ -34,10 +35,8 @@ lint:
 
 test:
   stage: test
-  before_script:
-    - pip install -r requirements.txt
-    - pip install pytest-cov pytest-xdist coverage
   script:
+    - pip install pytest-cov pytest-xdist coverage
     - pytest -n 5 --cov-config=.coveragerc --cov-report term --cov-report html --cov=./ --cov-fail-under=90
     - coverage run -m pytest && coverage report && coverage xml
   coverage: /Total coverage\s*:\s*([^%]+)/

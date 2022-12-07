@@ -5,6 +5,7 @@ Utils library to manipulate distributions on the Hestia platform
 ## Install
 
 1. `pip install hestia_earth.distribution`
+2. Optional: to generate distribution files, please install [pymc 4](https://pypi.org/project/pymc/).
 
 ## Usage
 
@@ -21,6 +22,10 @@ mu_ensemble, sd_ensemble = get_post('GADM-GBR', 'wheatGrain')
 # Or, if only instrested in the mean of the mu and sd values, run:
 mu, sd = get_esemble_means(*get_post('GADM-GBR', 'wheatGrain'))
 ```
+
+## Advance Usage
+
+You can clone this repository to use the commands below.
 
 ### Generate prior distribution
 

@@ -29,5 +29,8 @@ setup(
     packages=find_packages(exclude=('tests', 'scripts')),
     include_package_data=True,
     install_requires=REQUIRES,
-    python_requires='>=3'
+    python_requires='>=3',
+    extras_require={
+        "stats": ["pymc==4.4.0"]
+    }
 )
