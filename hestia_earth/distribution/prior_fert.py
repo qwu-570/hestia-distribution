@@ -2,7 +2,7 @@ import pandas as pd
 from hestia_earth.utils.lookup import download_lookup
 
 from .log import logger
-from .utils import get_fert_group_name, SIGMA_SCALER
+from .utils import get_fert_group_name, SIGMA_SCALER, get_stats_from_df
 from .utils.storage import file_exists
 from .utils.fao import (
     LOOKUP_FERTUSE, FERT_GROUPS, get_fao_fertuse, get_mean_std_per_country_per_product
@@ -85,3 +85,24 @@ def generate_prior_fert_file(overwrite=False):
     filepath = f"{FOLDER}/{PRIOR_FERT_FILENAME}"
     read_existing = file_exists(filepath) and not overwrite
     return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, get_fert_priors_NPK)
+
+
+def get_prior(country_id: str, product_id: str):
+    """
+    Return prior data for a given country and a given product.
+    Data is read from the file containing all prior data.
+
+    Parameters
+    ----------
+    country_id: str
+        Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
+    product_id: str
+        Product term `@id` from Hestia glossary, e.g. 'wheatGrain'.
+
+    Returns
+    -------
+    tuple(mu, sd)
+        Mean values of mu and sd.
+    """
+    df = read_prior_stats(f"{FOLDER}/{PRIOR_FERT_FILENAME}")
+    return get_stats_from_df(df, country_id, product_id)
