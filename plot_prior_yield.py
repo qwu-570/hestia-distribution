@@ -18,7 +18,7 @@ from hestia_earth.distribution.utils.fao import (
     create_df_fao, get_FAO_crop_name, is_nonempty_str, get_mean_std_per_country_per_product,
     get_fao_yield, get_fao_fertuse, get_FAO_name
 )
-from hestia_earth.distribution.prior_yield import calculate_worldwide_mean_sigma
+from hestia_earth.distribution.prior_yield import calculate_worldwide_mean_sigma, get_prior
 
 
 class PlotType(Enum):
@@ -133,7 +133,7 @@ def plot_fao_products_by_product_id(output_file: str, prod_code: str):
     plt.savefig(output_file)
 
 
-def plot_fao_10yr_by_product(output_file: str, product_id: str, gadm_code: str, func):
+def plot_fao_10yr_by_product(output_file: str, product_id: str, country_id: str, func):
     """
     Plots the FAO yield records for a specific country/region for a specific product,
     and it returns the record as an array.
@@ -144,12 +144,12 @@ def plot_fao_10yr_by_product(output_file: str, product_id: str, gadm_code: str, 
         Output figure file name, e.g. fao_yield_10yr_gbr_wheat.png
     term_id: str
         Crop product term ID from HESTIA glossary, e.g. 'wheatGrain'.
-    GADM_code : str
+    country_id : str
         GADM country code, e.g. 'GADM-GBR', or a region name, e.g. 'region-south-america'.
     func: function
         Name of the functions being used to get FAO time-series values, e.g. get_fao_yield, get_fao_fertuse
     """
-    yields = func(gadm_code, product_id, n_years=70)
+    yields = func(country_id, product_id, n_years=70)
 
     yields10yr = yields[:, -min(10, len(yields[0])):]
     mean_all_records = int(yields[1].mean())
@@ -161,9 +161,9 @@ def plot_fao_10yr_by_product(output_file: str, product_id: str, gadm_code: str, 
 
     sns.set()
     fig, axs = plt.subplots(1, 1, sharex=True, sharey=False, squeeze=True, figsize=(4, 4))
-    fig.suptitle(f'Annual {fao_colname}, {gadm_code} (kg/ha)')
+    fig.suptitle(f'Annual {fao_colname}, {country_id} (kg/ha)')
 
-    if 'GADM' in gadm_code:  # a country
+    if 'GADM' in country_id:  # a country
         axs.plot(yields[0], yields[1], alpha=0.5)
     else:  # a region
         axs.plot(yields[0], yields[1], alpha=0.5, color=next(axs._get_lines.prop_cycler))['color']
@@ -173,7 +173,7 @@ def plot_fao_10yr_by_product(output_file: str, product_id: str, gadm_code: str, 
     plt.savefig(output_file)
 
 
-def plot_mu_and_sigma_all_country(output_file: str, product_code: str):
+def plot_mu_and_sigma_all_country(output_file: str, product_id: str):
     """
     Plot the means and standard deviations of FAO yield for a specific product for all countries and regions.
 
@@ -181,34 +181,34 @@ def plot_mu_and_sigma_all_country(output_file: str, product_code: str):
     ----------
     output_file: str
         Output figure file name, e.g. scatterplot_mu_sigma_wheat.png
-    product_code: str
+    product_id: str
         Crop product term ID from HESTIA glossary, e.g. 'wheatGrain'.
     """
     sns.set()
-    plt.title(product_code)
+    plt.title(product_id)
     plt.xlabel('Mu (average yield)')
     plt.ylabel('Sigma (of yield means)')
 
     df_fao = create_df_fao()
-    [mm, ms, sm, ss] = calculate_worldwide_mean_sigma(product_code)
+    [mm, ms, sm, ss] = calculate_worldwide_mean_sigma(product_id)
 
-    for gadm_code, row in df_fao.iterrows():
-        _mean, _sigma, _n = get_mean_std_per_country_per_product(product_code, gadm_code, get_fao_yield)
+    for country_id, row in df_fao.iterrows():
+        _mean, _sigma = get_prior(country_id, product_id)
         if None not in [_mean, _sigma]:
-            if 'GADM' not in gadm_code:
-                plt.scatter(_mean, _sigma, label=gadm_code.split('-')[1:])
-                txt = plt.annotate(' '.join(gadm_code.split('-')[1:]), (_mean, _sigma))
+            if 'GADM' not in country_id:
+                plt.scatter(_mean, _sigma, label=country_id.split('-')[1:])
+                txt = plt.annotate(' '.join(country_id.split('-')[1:]), (_mean, _sigma))
                 txt.set_fontsize(8)
             else:
-                plt.scatter(_mean, _sigma, alpha=0.2, label=gadm_code.split('-')[1:])
+                plt.scatter(_mean, _sigma, alpha=0.2, label=country_id.split('-')[1:])
                 if (_mean > mm+2.5*ms) or (_sigma > sm+2.5*ss):
-                    tx = plt.annotate(' '.join(gadm_code.split('-')[1:]), (_mean, _sigma))
+                    tx = plt.annotate(' '.join(country_id.split('-')[1:]), (_mean, _sigma))
                     tx.set_fontsize(8)
 
     plt.savefig(output_file)
 
 
-def plot_prior_by_country_by_product(output_file: str, country_code: str, product_code: str, func, sample_size=1000):
+def plot_prior_by_country_by_product(output_file: str, country_code: str, product_id: str, func, sample_size=1000):
     """
     Plots prior statistics (means, std and n_years) of FAO yield for one product for one country.
 
@@ -218,7 +218,7 @@ def plot_prior_by_country_by_product(output_file: str, country_code: str, produc
         Output figure file name, e.g. prior_GBR-wheat_sample100.png
     country_code : str
         GADM country code, e.g. 'GADM-GBR', or a region name, e.g. 'region-south-america'.
-    product_code: str
+    product_id: str
         Crop product term ID from HESTIA glossary, e.g. 'wheatGrain'.
     func: function
         Name of the functions being used to get FAO time-series values, e.g. get_fao_yield, get_fao_fertuse
@@ -226,7 +226,7 @@ def plot_prior_by_country_by_product(output_file: str, country_code: str, produc
         Number of samples to generate.
         Default: 1000.
     """
-    vals = get_mean_std_per_country_per_product(product_code, country_code, func)
+    vals = get_mean_std_per_country_per_product(product_id, country_code, func)
 
     if None not in vals:
         sns.set()
@@ -235,7 +235,7 @@ def plot_prior_by_country_by_product(output_file: str, country_code: str, produc
 
         prior_rand = np.random.normal(loc=vals[0], scale=vals[1]*SIGMA_SCALER, size=sample_size)
         prior_rand = [max(p, 0) for p in prior_rand]
-        sns.histplot(prior_rand, kde=True).set(title=f'Prior of {product_code} from {country_name}')
+        sns.histplot(prior_rand, kde=True).set(title=f'Prior of {product_id} from {country_name}')
 
         plt.savefig(output_file)
     else:

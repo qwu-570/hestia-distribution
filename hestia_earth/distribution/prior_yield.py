@@ -3,7 +3,7 @@ import numpy as np
 from hestia_earth.utils.lookup import download_lookup
 
 from .log import logger
-from .utils import SIGMA_SCALER
+from .utils import SIGMA_SCALER, get_stats_from_df
 from .utils.storage import file_exists
 from .utils.fao import LOOKUP_YIELD, get_fao_yield, create_df_fao, get_mean_std_per_country_per_product
 from .utils.priors import read_prior_stats, generate_and_save_priors
@@ -77,3 +77,24 @@ def generate_prior_yield_file(n: int = 2000, overwrite=False):
     filepath = f"{FOLDER}/{PRIOR_YIELD_FILENAME}"
     read_existing = file_exists(filepath) and not overwrite
     return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, _get_yield_priors, n)
+
+
+def get_prior(country_id: str, product_id: str):
+    """
+    Return prior data for a given country and a given product.
+    Data is read from the file containing all prior data.
+
+    Parameters
+    ----------
+    country_id: str
+        Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
+    product_id: str
+        Product term `@id` from Hestia glossary, e.g. 'wheatGrain'.
+
+    Returns
+    -------
+    tuple(mu, sd)
+        Mean values of mu and sd.
+    """
+    df = read_prior_stats(f"{FOLDER}/{PRIOR_YIELD_FILENAME}")
+    return get_stats_from_df(df, country_id, product_id)
