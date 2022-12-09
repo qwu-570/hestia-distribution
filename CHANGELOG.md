@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.6](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.5...v0.0.6) (2022-12-09)
+
+
+### Features
+
+* **prior fert:** add function to get priors for country/product ([6eb7ccb](https://gitlab.com/hestia-earth/hestia-distribution/commit/6eb7ccb6a39bfc53ae76e2e25a4f016382476aa4))
+* **prior yield:** add function to get priors for country/product ([1401e07](https://gitlab.com/hestia-earth/hestia-distribution/commit/1401e0709c69129e267e492f9487832f3e342b6b))
+
 ### [0.0.5](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.4...v0.0.5) (2022-12-07)
 
 
