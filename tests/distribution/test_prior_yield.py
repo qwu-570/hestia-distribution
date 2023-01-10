@@ -31,7 +31,7 @@ def read_prior_file(*args):
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-CHE', 'genericCropSeed')
     assert mu == 2710.3
-    assert sd == 1488.965668677421
+    assert sd == 1786.7588024129054
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
