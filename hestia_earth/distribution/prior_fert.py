@@ -2,10 +2,10 @@ import pandas as pd
 from hestia_earth.utils.lookup import download_lookup
 
 from .log import logger
-from .utils import get_fert_group_name, SIGMA_SCALER, get_stats_from_df
+from .utils import SIGMA_SCALER, get_stats_from_df
 from .utils.storage import file_exists
 from .utils.fao import (
-    LOOKUP_FERTUSE, FERT_GROUPS, get_fao_fertuse, get_mean_std_per_country_per_product
+    LOOKUP_FERTUSE, FERT_GROUPS, get_fao_fertuse, get_mean_std_per_country_per_product, get_fert_group_id
 )
 from .utils.priors import read_prior_stats, generate_and_save_priors
 
@@ -13,7 +13,7 @@ FOLDER = 'prior_files'
 PRIOR_FERT_FILENAME = 'FAO_fert_prior_per_country.csv'
 
 
-def get_fao_fert(country_id: str, fert_id: str, n_years: int = 10):
+def get_fao_fert(country_id: str, input_id: str, n_years: int = 10):
     """
     Look up the FAO yield per country per product from the glossary.
 
@@ -31,8 +31,8 @@ def get_fao_fert(country_id: str, fert_id: str, n_years: int = 10):
     nunpy.array or None
         A 2-D array with years and yield values from FAO yield record, if successful.
     """
-    fert_group = get_fert_group_name(fert_id)
-    return get_fao_fertuse(country_id, FERT_GROUPS.get(fert_group), n_years=n_years)
+    fert_id = get_fert_group_id(input_id)
+    return get_fao_fertuse(country_id, fert_id, n_years=n_years)
 
 
 def get_fert_priors_NPK(n_rows: int = 3):
@@ -60,7 +60,7 @@ def get_fert_priors_NPK(n_rows: int = 3):
         for gadm_code in fert_lookup['termid']:
             stats = get_mean_std_per_country_per_product(fert_id, gadm_code, get_fao_fertuse)
             if None not in stats:
-                df_stats.loc[fert_id, gadm_code] = stats[0], stats[1], stats[2], stats[1]*SIGMA_SCALER
+                df_stats.loc[fert_id, gadm_code] = stats[0], stats[1]*SIGMA_SCALER, stats[2], stats[1]
 
     df_stats.index.rename('term.id', inplace=True)
     logger.info('Processing finished.')

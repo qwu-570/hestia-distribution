@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
-from . import is_nonempty_str, get_fert_group_name
+from . import is_nonempty_str
 
 LOOKUP_YIELD = 'region-crop-cropGroupingFaostatProduction-yield.csv'
 LOOKUP_FERTUSE = 'region-inorganicFertiliser-usePerAreaOfCropland.csv'
@@ -12,6 +12,26 @@ FERT_GROUPS = {
     'P2O5': 'inorganicPhosphorusFertiliserUnspecifiedKgP2O5',
     'K2O': 'inorganicPotassiumFertiliserUnspecifiedKgK2O'
 }
+
+
+def get_fert_group_name(fert_id: str):
+    """
+    Look up the fertiliser group (N, P2O5, K2O) of a Hestia fertliser term
+
+    Parameters
+    ----------
+    fert_id: str
+        Inorganic or organic fertiliser term ID from Hestia glossary, e.g. 'ammoniumNitrateKgN'.
+
+    Returns
+    -------
+    str
+        fertiliser group, e.g. 'N', 'P2O5' or 'K2O'.
+    """
+    return fert_id.split('Kg')[-1]
+
+
+def get_fert_group_id(term_id: str): return FERT_GROUPS.get(get_fert_group_name(term_id))
 
 
 def create_df_fao():
@@ -52,13 +72,6 @@ def get_FAO_crop_name(product_id: str):
     """
     lookup = download_lookup('crop.csv')
     return get_table_value(lookup, 'termid', product_id, column_name('cropGroupingFaostatProduction'))
-
-
-def get_FAO_name(product_id: str):
-    """
-    Returns the FAO name of any Hestia term `@id`, can be fertiliser or product at the moment.
-    """
-    return get_FAO_crop_name(product_id) or get_fert_group_name(product_id)
 
 
 def fao_str_record_to_array(fao_str: str, output_type=np.int32, n_years: int = 10, scaler: int = 1):

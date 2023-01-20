@@ -33,7 +33,7 @@ def read_prior_file(*args):
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-GBR', 'inorganicNitrogenFertiliserUnspecifiedKgN')
     assert mu == 166.57699890136718
-    assert sd == 4.823767077390763
+    assert sd == 14.47130123217229
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)

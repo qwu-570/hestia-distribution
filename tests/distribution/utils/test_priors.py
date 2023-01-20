@@ -17,4 +17,4 @@ def test_get_prior_by_country_by_product_fert():
     product_id = 'inorganicNitrogenFertiliserUnspecifiedKgN'
     prior_filename = os.path.join(fixtures_path, 'prior_fert', 'result.csv')
     vals = get_prior_by_country_by_product(prior_filename, country_id, product_id)
-    assert [round(v) for v in vals] == [8, 5, 10, 14]
+    assert [round(v) for v in vals] == [8, 14, 10, 5]

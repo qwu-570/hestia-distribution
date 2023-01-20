@@ -44,7 +44,7 @@ def cycle_yield_distribution(cycles: list):
 
     for cycle in cycles:
         value = list_average(find_primary_product(cycle).get('value'))
-        df.loc[cycle.get('@id')] = [value] + _cycle_fertilisers(cycle)  # +[cycle.get('dataCompleteness')['fertilizer']]
+        df.loc[cycle.get('@id')] = [value] + _cycle_fertilisers(cycle)  # +[cycle.get('dataCompleteness')['fertiliser']]
 
     df.index.rename('cycle.id', inplace=True)
     return df

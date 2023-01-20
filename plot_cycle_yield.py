@@ -25,7 +25,7 @@ args = parser.parse_args()
 
 
 def main():
-    cycles = find_cycles(args.country_id, args.product_id, limit=args.limit)
+    cycles = find_cycles(args.country_id, args.product_id, 'products', limit=args.limit)
 
     sns.set()
     print('Computing yield distribution...')

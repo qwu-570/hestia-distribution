@@ -4,7 +4,7 @@ omit =
     tests/*
     hestia_earth/distribution/log.py
     hestia_earth/distribution/version.py
-    hestia_earth/distribution/utils/storage*
+    hestia_earth/distribution/utils/storage/*.py
     generate_*.py
     plot_*.py
 
