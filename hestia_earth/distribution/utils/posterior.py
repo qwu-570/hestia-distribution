@@ -7,7 +7,7 @@ from hestia_earth.schema import TermTermType
 
 from hestia_earth.distribution.log import logger
 from . import df_to_csv_buffer, get_stats_from_df
-from ..cycle_yield import YIELD_COLUMN, FERTILISER_COLUMNS
+from ..cycle import YIELD_COLUMN, FERTILISER_COLUMNS
 from ..likelihood import generate_likl_file
 from .storage import file_exists, load_from_storage, write_to_storage
 

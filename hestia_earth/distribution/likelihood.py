@@ -6,7 +6,7 @@ from hestia_earth.schema import TermTermType
 from .utils import df_to_csv_buffer
 from .utils.storage import file_exists, load_from_storage, write_to_storage
 from .utils.cycle import find_cycles
-from .cycle_yield import cycle_yield_distribution
+from .cycle import INDEX_COLUMN, cycle_yield_distribution
 
 FOLDER = 'likelihood_files'
 TERM_TYPE_TO_KEY = {
@@ -18,7 +18,7 @@ TERM_TYPE_TO_KEY = {
 
 def _read_likl_file(likl_filename: str):
     data = load_from_storage(likl_filename)
-    return pd.read_csv(BytesIO(data)).set_index('cycle.id')
+    return pd.read_csv(BytesIO(data)).set_index(INDEX_COLUMN)
 
 
 def _generate_likl_file(country_id: str, term_id: str, filepath: str, limit: int):

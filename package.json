@@ -7,6 +7,7 @@
     "test": "tests"
   },
   "scripts": {
+    "test": "hestia-validate-jsonld '' tests/fixtures",
     "release": "standard-version -a",
     "postrelease": "git push origin master --follow-tags"
   },
@@ -28,6 +29,9 @@
   "devDependencies": {
     "@commitlint/cli": "^16.2.1",
     "@commitlint/config-conventional": "^16.2.1",
+    "@hestia-earth/json-schema": "^15.0.0",
+    "@hestia-earth/schema": "^15.0.0",
+    "@hestia-earth/schema-validation": "^15.0.0",
     "husky": "^4.3.8",
     "standard-version": "^9.3.2"
   },

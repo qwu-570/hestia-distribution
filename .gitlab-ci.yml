@@ -33,6 +33,16 @@ lint:
   except:
     - tags
 
+validate-jsonld:
+  image: node:14
+  stage: test
+  before_script:
+    - npm install
+  script:
+    - npm test
+  except:
+    - tags
+
 test:
   stage: test
   script:

@@ -9,7 +9,7 @@ load_dotenv()
 
 
 from hestia_earth.distribution.utils.cycle import find_cycles
-from hestia_earth.distribution.cycle_yield import YIELD_COLUMN, FERTILISER_COLUMNS, cycle_yield_distribution
+from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS, cycle_yield_distribution
 
 
 parser = argparse.ArgumentParser()

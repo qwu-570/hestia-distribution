@@ -1,6 +1,5 @@
 [
   {
-    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
     "@id": "zk2zj1l7oc7-",
     "@type": "Cycle",
     "functionalUnit": "1 ha",
@@ -9,12 +8,10 @@
       "@id": "z9w-4yxmvfhz",
       "@type": "Site"
     },
-    "defaultSource": {
-      "@id": "enpqexrh0huw",
-      "@type": "Source"
-    },
+    "dataPrivate": true,
+    "defaultMethodClassification": "modelled",
     "endDate": "1998",
-    "dataCompleteness": {
+    "completeness": {
       "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
@@ -22,10 +19,13 @@
       "electricityFuel": false,
       "products": false,
       "cropResidue": false,
-      "excretaManagement": true,
+      "excreta": true,
       "animalFeed": true,
       "other": false,
       "material": false,
+      "liveAnimals": true,
+      "transport": true,
+      "waste": true,
       "@type": "Completeness"
     },
     "products": [
@@ -101,38 +101,9 @@
         "@type": "Input"
       }
     ],
-    "emissions": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "NO3, to groundwater, soil flux",
-          "termType": "emission",
-          "@id": "no3ToGroundwaterSoilFlux",
-          "units": "kg NO3"
-        },
-        "value": [
-          132.8
-        ],
-        "depth": 75,
-        "methodModel": {
-          "@type": "Term",
-          "name": "Tile drainage water measurement",
-          "termType": "methodEmissionResourceUse",
-          "@id": "tileDrainageWaterMeasurement"
-        },
-        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
-        "methodTier": "measured",
-        "@type": "Emission"
-      }
-    ],
-    "cycleDuration": 365,
-    "name": "Wheat, grain - United Kingdom - 1998 - 192N (Plot 9)",
-    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
-    "schemaVersion": "7.3.1",
-    "originalId": "540"
+    "cycleDuration": 365
   },
   {
-    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
     "@id": "b-q0ahoqmads",
     "@type": "Cycle",
     "functionalUnit": "1 ha",
@@ -141,12 +112,10 @@
       "@id": "6hffwuvvigh_",
       "@type": "Site"
     },
-    "defaultSource": {
-      "@id": "enpqexrh0huw",
-      "@type": "Source"
-    },
+    "dataPrivate": true,
+    "defaultMethodClassification": "modelled",
     "endDate": "1998",
-    "dataCompleteness": {
+    "completeness": {
       "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
@@ -154,10 +123,13 @@
       "electricityFuel": false,
       "products": false,
       "cropResidue": false,
-      "excretaManagement": true,
+      "excreta": true,
       "animalFeed": true,
       "other": false,
       "material": false,
+      "liveAnimals": true,
+      "transport": true,
+      "waste": true,
       "@type": "Completeness"
     },
     "products": [
@@ -233,38 +205,9 @@
         "@type": "Input"
       }
     ],
-    "emissions": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "NO3, to groundwater, soil flux",
-          "termType": "emission",
-          "@id": "no3ToGroundwaterSoilFlux",
-          "units": "kg NO3"
-        },
-        "value": [
-          210.6
-        ],
-        "depth": 75,
-        "methodModel": {
-          "@type": "Term",
-          "name": "Tile drainage water measurement",
-          "termType": "methodEmissionResourceUse",
-          "@id": "tileDrainageWaterMeasurement"
-        },
-        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
-        "methodTier": "measured",
-        "@type": "Emission"
-      }
-    ],
-    "cycleDuration": 365,
-    "name": "Wheat, grain - United Kingdom - 1998 - 288N (Plot 16)",
-    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
-    "schemaVersion": "7.3.1",
-    "originalId": "543"
+    "cycleDuration": 365
   },
   {
-    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
     "@id": "mo7gcz_yp_tu",
     "@type": "Cycle",
     "functionalUnit": "1 ha",
@@ -273,12 +216,10 @@
       "@id": "66lzagoaakuw",
       "@type": "Site"
     },
-    "defaultSource": {
-      "@id": "enpqexrh0huw",
-      "@type": "Source"
-    },
+    "dataPrivate": true,
+    "defaultMethodClassification": "modelled",
     "endDate": "1998",
-    "dataCompleteness": {
+    "completeness": {
       "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
@@ -286,10 +227,13 @@
       "electricityFuel": false,
       "products": false,
       "cropResidue": false,
-      "excretaManagement": true,
+      "excreta": true,
       "animalFeed": true,
       "other": false,
       "material": false,
+      "liveAnimals": true,
+      "transport": true,
+      "waste": true,
       "@type": "Completeness"
     },
     "products": [
@@ -378,38 +322,9 @@
         "@type": "Input"
       }
     ],
-    "emissions": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "NO3, to groundwater, soil flux",
-          "termType": "emission",
-          "@id": "no3ToGroundwaterSoilFlux",
-          "units": "kg NO3"
-        },
-        "value": [
-          340.2
-        ],
-        "depth": 75,
-        "methodModel": {
-          "@type": "Term",
-          "name": "Tile drainage water measurement",
-          "termType": "methodEmissionResourceUse",
-          "@id": "tileDrainageWaterMeasurement"
-        },
-        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
-        "methodTier": "measured",
-        "@type": "Emission"
-      }
-    ],
-    "cycleDuration": 365,
-    "name": "Wheat, grain - United Kingdom - 1998 - FYM + 96N (Plot 21)",
-    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
-    "schemaVersion": "7.3.1",
-    "originalId": "545"
+    "cycleDuration": 365
   },
   {
-    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
     "@id": "q7shnqwetcit",
     "@type": "Cycle",
     "functionalUnit": "1 ha",
@@ -418,12 +333,10 @@
       "@id": "z9w-4yxmvfhz",
       "@type": "Site"
     },
-    "defaultSource": {
-      "@id": "enpqexrh0huw",
-      "@type": "Source"
-    },
+    "dataPrivate": true,
+    "defaultMethodClassification": "modelled",
     "endDate": "1998",
-    "dataCompleteness": {
+    "completeness": {
       "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
@@ -431,10 +344,13 @@
       "electricityFuel": false,
       "products": false,
       "cropResidue": false,
-      "excretaManagement": true,
+      "excreta": true,
       "animalFeed": true,
       "other": false,
       "material": false,
+      "liveAnimals": true,
+      "transport": true,
+      "waste": true,
       "@type": "Completeness"
     },
     "products": [
@@ -510,38 +426,9 @@
         "@type": "Input"
       }
     ],
-    "emissions": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "NO3, to groundwater, soil flux",
-          "termType": "emission",
-          "@id": "no3ToGroundwaterSoilFlux",
-          "units": "kg NO3"
-        },
-        "value": [
-          52.6
-        ],
-        "depth": 75,
-        "methodModel": {
-          "@type": "Term",
-          "name": "Tile drainage water measurement",
-          "termType": "methodEmissionResourceUse",
-          "@id": "tileDrainageWaterMeasurement"
-        },
-        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
-        "methodTier": "measured",
-        "@type": "Emission"
-      }
-    ],
-    "cycleDuration": 365,
-    "name": "Wheat, grain - United Kingdom - 1998 - 48N (Plot 6)",
-    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
-    "schemaVersion": "7.3.1",
-    "originalId": "537"
+    "cycleDuration": 365
   },
   {
-    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
     "@id": "wbwvqsn_ou_q",
     "@type": "Cycle",
     "functionalUnit": "1 ha",
@@ -550,12 +437,10 @@
       "@id": "z9w-4yxmvfhz",
       "@type": "Site"
     },
-    "defaultSource": {
-      "@id": "enpqexrh0huw",
-      "@type": "Source"
-    },
+    "dataPrivate": true,
+    "defaultMethodClassification": "modelled",
     "endDate": "1998",
-    "dataCompleteness": {
+    "completeness": {
       "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
@@ -563,10 +448,13 @@
       "electricityFuel": false,
       "products": false,
       "cropResidue": false,
-      "excretaManagement": true,
+      "excreta": true,
       "animalFeed": true,
       "other": false,
       "material": false,
+      "liveAnimals": true,
+      "transport": true,
+      "waste": true,
       "@type": "Completeness"
     },
     "products": [
@@ -642,38 +530,9 @@
         "@type": "Input"
       }
     ],
-    "emissions": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "NO3, to groundwater, soil flux",
-          "termType": "emission",
-          "@id": "no3ToGroundwaterSoilFlux",
-          "units": "kg NO3"
-        },
-        "value": [
-          197.5
-        ],
-        "depth": 75,
-        "methodModel": {
-          "@type": "Term",
-          "name": "Tile drainage water measurement",
-          "termType": "methodEmissionResourceUse",
-          "@id": "tileDrainageWaterMeasurement"
-        },
-        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
-        "methodTier": "measured",
-        "@type": "Emission"
-      }
-    ],
-    "cycleDuration": 365,
-    "name": "Wheat, grain - United Kingdom - 1998 - 240N (Plot 15)",
-    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
-    "schemaVersion": "7.3.1",
-    "originalId": "541"
+    "cycleDuration": 365
   },
   {
-    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
     "@id": "bhz-zh4tmsaj",
     "@type": "Cycle",
     "functionalUnit": "1 ha",
@@ -682,12 +541,10 @@
       "@id": "z9w-4yxmvfhz",
       "@type": "Site"
     },
-    "defaultSource": {
-      "@id": "enpqexrh0huw",
-      "@type": "Source"
-    },
+    "dataPrivate": true,
+    "defaultMethodClassification": "modelled",
     "endDate": "1998",
-    "dataCompleteness": {
+    "completeness": {
       "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
@@ -695,10 +552,13 @@
       "electricityFuel": false,
       "products": false,
       "cropResidue": false,
-      "excretaManagement": true,
+      "excreta": true,
       "animalFeed": true,
       "other": false,
       "material": false,
+      "liveAnimals": true,
+      "transport": true,
+      "waste": true,
       "@type": "Completeness"
     },
     "products": [
@@ -774,38 +634,9 @@
         "@type": "Input"
       }
     ],
-    "emissions": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "NO3, to groundwater, soil flux",
-          "termType": "emission",
-          "@id": "no3ToGroundwaterSoilFlux",
-          "units": "kg NO3"
-        },
-        "value": [
-          66.4
-        ],
-        "depth": 75,
-        "methodModel": {
-          "@type": "Term",
-          "name": "Tile drainage water measurement",
-          "termType": "methodEmissionResourceUse",
-          "@id": "tileDrainageWaterMeasurement"
-        },
-        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
-        "methodTier": "measured",
-        "@type": "Emission"
-      }
-    ],
-    "cycleDuration": 365,
-    "name": "Wheat, grain - United Kingdom - 1998 - 96N (Plot 7)",
-    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
-    "schemaVersion": "7.3.1",
-    "originalId": "538"
+    "cycleDuration": 365
   },
   {
-    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
     "@id": "1dzvcw818brh",
     "@type": "Cycle",
     "functionalUnit": "1 ha",
@@ -814,12 +645,10 @@
       "@id": "z9w-4yxmvfhz",
       "@type": "Site"
     },
-    "defaultSource": {
-      "@id": "enpqexrh0huw",
-      "@type": "Source"
-    },
+    "dataPrivate": true,
+    "defaultMethodClassification": "modelled",
     "endDate": "1998",
-    "dataCompleteness": {
+    "completeness": {
       "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
@@ -827,10 +656,13 @@
       "electricityFuel": false,
       "products": false,
       "cropResidue": false,
-      "excretaManagement": true,
+      "excreta": true,
       "animalFeed": true,
       "other": false,
       "material": false,
+      "liveAnimals": true,
+      "transport": true,
+      "waste": true,
       "@type": "Completeness"
     },
     "products": [
@@ -906,38 +738,9 @@
         "@type": "Input"
       }
     ],
-    "emissions": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "NO3, to groundwater, soil flux",
-          "termType": "emission",
-          "@id": "no3ToGroundwaterSoilFlux",
-          "units": "kg NO3"
-        },
-        "value": [
-          97.4
-        ],
-        "depth": 75,
-        "methodModel": {
-          "@type": "Term",
-          "name": "Tile drainage water measurement",
-          "termType": "methodEmissionResourceUse",
-          "@id": "tileDrainageWaterMeasurement"
-        },
-        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
-        "methodTier": "measured",
-        "@type": "Emission"
-      }
-    ],
-    "cycleDuration": 365,
-    "name": "Wheat, grain - United Kingdom - 1998 - 144N (Plot 8)",
-    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
-    "schemaVersion": "7.3.1",
-    "originalId": "539"
+    "cycleDuration": 365
   },
   {
-    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
     "@id": "8alk_tsvft57",
     "@type": "Cycle",
     "functionalUnit": "1 ha",
@@ -946,12 +749,10 @@
       "@id": "z9w-4yxmvfhz",
       "@type": "Site"
     },
-    "defaultSource": {
-      "@id": "enpqexrh0huw",
-      "@type": "Source"
-    },
+    "dataPrivate": true,
+    "defaultMethodClassification": "modelled",
     "endDate": "1998",
-    "dataCompleteness": {
+    "completeness": {
       "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
@@ -959,10 +760,13 @@
       "electricityFuel": false,
       "products": false,
       "cropResidue": false,
-      "excretaManagement": true,
+      "excreta": true,
       "animalFeed": true,
       "other": false,
       "material": false,
+      "liveAnimals": true,
+      "transport": true,
+      "waste": true,
       "@type": "Completeness"
     },
     "products": [
@@ -1023,38 +827,9 @@
         "@type": "Product"
       }
     ],
-    "emissions": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "NO3, to groundwater, soil flux",
-          "termType": "emission",
-          "@id": "no3ToGroundwaterSoilFlux",
-          "units": "kg NO3"
-        },
-        "value": [
-          47
-        ],
-        "depth": 75,
-        "methodModel": {
-          "@type": "Term",
-          "name": "Tile drainage water measurement",
-          "termType": "methodEmissionResourceUse",
-          "@id": "tileDrainageWaterMeasurement"
-        },
-        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
-        "methodTier": "measured",
-        "@type": "Emission"
-      }
-    ],
-    "cycleDuration": 365,
-    "name": "Wheat, grain - United Kingdom - 1998 - No N (Plot 5)",
-    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
-    "schemaVersion": "7.3.1",
-    "originalId": "536"
+    "cycleDuration": 365
   },
   {
-    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
     "@id": "pumtm6xfblfn",
     "@type": "Cycle",
     "functionalUnit": "1 ha",
@@ -1063,12 +838,10 @@
       "@id": "6hffwuvvigh_",
       "@type": "Site"
     },
-    "defaultSource": {
-      "@id": "enpqexrh0huw",
-      "@type": "Source"
-    },
+    "dataPrivate": true,
+    "defaultMethodClassification": "modelled",
     "endDate": "1998",
-    "dataCompleteness": {
+    "completeness": {
       "fertiliser": false,
       "soilAmendments": false,
       "pesticidesAntibiotics": false,
@@ -1076,10 +849,13 @@
       "electricityFuel": false,
       "products": false,
       "cropResidue": false,
-      "excretaManagement": true,
+      "excreta": true,
       "animalFeed": true,
       "other": false,
       "material": false,
+      "liveAnimals": true,
+      "transport": true,
+      "waste": true,
       "@type": "Completeness"
     },
     "products": [
@@ -1140,52 +916,21 @@
         "@type": "Product"
       }
     ],
-    "emissions": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "NO3, to groundwater, soil flux",
-          "termType": "emission",
-          "@id": "no3ToGroundwaterSoilFlux",
-          "units": "kg NO3"
-        },
-        "value": [
-          37.3
-        ],
-        "depth": 75,
-        "methodModel": {
-          "@type": "Term",
-          "name": "Tile drainage water measurement",
-          "termType": "methodEmissionResourceUse",
-          "@id": "tileDrainageWaterMeasurement"
-        },
-        "methodModelDescription": "Tile/pipe drains; ceramic suction cups; probe sampling",
-        "methodTier": "measured",
-        "@type": "Emission"
-      }
-    ],
-    "cycleDuration": 365,
-    "name": "Wheat, grain - United Kingdom - 1998 - No N (Plot 5)",
-    "dataDescription": "Measured NO3 emissions. Partial data on inputs and products. Site measurements available.",
-    "schemaVersion": "7.3.1",
-    "originalId": "542"
+    "cycleDuration": 365
   },
   {
-    "@context": "https://www.hestia.earth/schema/Cycle.jsonld",
     "@id": "b0qzkxiewbcl",
     "@type": "Cycle",
     "site": {
       "@id": "e05wcqhsnelh",
       "@type": "Site"
     },
-    "defaultSource": {
-      "@id": "3dr96pefvmcu",
-      "@type": "Source"
-    },
+    "dataPrivate": true,
+    "defaultMethodClassification": "modelled",
     "functionalUnit": "1 ha",
     "endDate": "2007",
     "description": "Winter bread wheat, conventional",
-    "dataCompleteness": {
+    "completeness": {
       "electricityFuel": false,
       "material": false,
       "fertiliser": true,
@@ -1195,8 +940,11 @@
       "water": true,
       "products": true,
       "cropResidue": false,
-      "excretaManagement": true,
+      "excreta": true,
       "animalFeed": true,
+      "liveAnimals": true,
+      "transport": true,
+      "waste": true,
       "@type": "Completeness"
     },
     "inputs": [
@@ -1299,104 +1047,6 @@
         "@type": "Product"
       }
     ],
-    "transformations": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "Grain drying (kg grain)",
-          "termType": "operation",
-          "@id": "grainDryingKgGrain",
-          "units": "kg"
-        },
-        "inputs": [
-          {
-            "term": {
-              "@type": "Term",
-              "termType": "crop",
-              "name": "Wheat, grain",
-              "units": "kg",
-              "@id": "wheatGrain"
-            },
-            "value": [
-              7731.958762886598
-            ],
-            "@type": "Input"
-          }
-        ],
-        "products": [
-          {
-            "term": {
-              "@type": "Term",
-              "termType": "crop",
-              "name": "Wheat, grain",
-              "units": "kg",
-              "@id": "wheatGrain"
-            },
-            "value": [
-              7500
-            ],
-            "primary": true,
-            "@type": "Product"
-          }
-        ],
-        "@type": "Transformation"
-      }
-    ],
-    "emissions": [
-      {
-        "term": {
-          "@type": "Term",
-          "name": "GWP100",
-          "termType": "characterisedIndicator",
-          "@id": "gwp100",
-          "units": "kg CO2eq"
-        },
-        "methodModel": {
-          "@type": "Term",
-          "name": "IPCC (2007)",
-          "termType": "model",
-          "@id": "ipcc2007"
-        },
-        "value": [
-          82.5
-        ],
-        "methodTier": "background",
-        "inputs": [
-          {
-            "@type": "Term",
-            "name": "Seed",
-            "termType": "other",
-            "@id": "seed",
-            "units": "kg"
-          }
-        ],
-        "@type": "Emission"
-      },
-      {
-        "term": {
-          "@type": "Term",
-          "name": "CO2, to air, lime hydrolysis",
-          "termType": "emission",
-          "@id": "co2ToAirLimeHydrolysis",
-          "units": "kg CO2"
-        },
-        "methodModel": {
-          "@type": "Term",
-          "name": "IPCC (2006)",
-          "termType": "model",
-          "@id": "ipcc2006"
-        },
-        "value": [
-          600
-        ],
-        "methodTier": "tier 1",
-        "@type": "Emission"
-      }
-    ],
-    "cycleDuration": 365,
-    "name": "Wheat, grain - United Kingdom - 2007 - Winter bread wheat, convention...",
-    "dataDescription": "Modelled GWP100 and CO2 emissions. Partial data on inputs and products. No site measurements.",
-    "schemaVersion": "7.7.1",
-    "originalId": "84"
+    "cycleDuration": 365
   }
 ]
