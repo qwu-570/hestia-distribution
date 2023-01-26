@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.7](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.6...v0.0.7) (2023-01-26)
+
+
+### Features
+
+* **cycle:** add function to group fertiliser by inputs ([1bdcec0](https://gitlab.com/hestia-earth/hestia-distribution/commit/1bdcec051ca1199d81df6723e238161bd3460a2f))
+* **posterior:** handle fertilisers ([81034f7](https://gitlab.com/hestia-earth/hestia-distribution/commit/81034f7321b61a2687a25eae44bae63e8a0464ab))
+
+
+### Bug Fixes
+
+* **prior:** scale sd by '3.0' ([d5f225c](https://gitlab.com/hestia-earth/hestia-distribution/commit/d5f225c74f42780cd3f41c77c4b43d49a299af17))
+
 ### [0.0.6](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.5...v0.0.6) (2022-12-09)
 
 
