@@ -31,7 +31,7 @@ def read_prior_file(*args):
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
 def test_get_prior(*args):
-    mu, sd = get_prior('GADM-GBR', 'inorganicNitrogenFertiliserUnspecifiedKgN')
+    mu, sd = get_prior('GADM-GBR', 'manureDryKgN')
     assert mu == 166.57699890136718
     assert sd == 14.47130123217229
 
@@ -39,6 +39,6 @@ def test_get_prior(*args):
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
 def test_get_prior_missing(*args):
     # data is not present
-    mu, sd = get_prior('GADM-GBR', 'manureSaltsKgK2O')
+    mu, sd = get_prior('GADM-GBR', 'inorganicMagnesiumFertiliserUnspecifiedKgMg')
     assert mu is None
     assert sd is None

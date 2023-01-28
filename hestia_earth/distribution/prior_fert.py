@@ -10,7 +10,7 @@ from .utils.fao import (
 from .utils.priors import read_prior_stats, generate_and_save_priors
 
 FOLDER = 'prior_files'
-PRIOR_FERT_FILENAME = 'FAO_fert_prior_per_country.csv'
+PRIOR_FERT_FILENAME = 'FAO_Fert_prior_per_input_per_country.csv'
 
 
 def get_fao_fert(country_id: str, input_id: str, n_years: int = 10):
@@ -51,7 +51,6 @@ def get_fert_priors_NPK(n_rows: int = 3):
     """
     fert_lookup = download_lookup(LOOKUP_FERTUSE)
     countries = pd.Series(fert_lookup['termid']).drop_duplicates()
-    # idx = FERT_GROUPS.values()[:min(n_rows, len(FERT_GROUPS))]
     df_stats = pd.DataFrame(columns=countries, index=FERT_GROUPS.values())[:n_rows]
 
     for fert_id in FERT_GROUPS.values():
@@ -87,16 +86,16 @@ def generate_prior_fert_file(overwrite=False):
     return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, get_fert_priors_NPK)
 
 
-def get_prior(country_id: str, product_id: str):
+def get_prior(country_id: str, input_id: str):
     """
-    Return prior data for a given country and a given product.
+    Return prior data for a given country and a given input.
     Data is read from the file containing all prior data.
 
     Parameters
     ----------
     country_id: str
         Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
-    product_id: str
+    input_id: str
         Product term `@id` from Hestia glossary, e.g. 'wheatGrain'.
 
     Returns
@@ -105,4 +104,5 @@ def get_prior(country_id: str, product_id: str):
         Mean values of mu and sd.
     """
     df = read_prior_stats(f"{FOLDER}/{PRIOR_FERT_FILENAME}")
-    return get_stats_from_df(df, country_id, product_id)
+    fert_id = get_fert_group_id(input_id)
+    return get_stats_from_df(df, country_id, fert_id)
