@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.8](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.7...v0.0.8) (2023-01-28)
+
+
+### Bug Fixes
+
+* **cycle:** handle cycle with no primary product ([1ecff09](https://gitlab.com/hestia-earth/hestia-distribution/commit/1ecff09d8532c0f42249fefda0a968b1ec3d320d))
+* **prior fertiliser:** use input `[@id](https://gitlab.com/id)` to get prior ([fe8ff7a](https://gitlab.com/hestia-earth/hestia-distribution/commit/fe8ff7aaff9aff480b2aac87ac52344b39668c4f))
+
 ### [0.0.7](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.6...v0.0.7) (2023-01-26)
 
 
