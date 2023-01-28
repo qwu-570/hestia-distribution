@@ -34,7 +34,6 @@ def _group_inputs(inputs: list):
 
 
 def group_cycle_inputs(cycle: dict):
-    yield_value = list_average(find_primary_product(cycle).get('value'))
     fertilisers = [
         i for i in cycle.get('inputs', []) if all([
             i.get('term', {}).get('termType') in FERTILISER_TERM_TYPES,
@@ -43,8 +42,8 @@ def group_cycle_inputs(cycle: dict):
     ]
     fertilisers_values = reduce(_group_inputs(fertilisers), FERTILISER_COLUMNS, {})
     return {
-        INDEX_COLUMN: cycle['@id'],
-        YIELD_COLUMN: yield_value,
+        INDEX_COLUMN: cycle.get('@id'),
+        YIELD_COLUMN: list_average((find_primary_product(cycle) or {}).get('value', []), 0),
         **fertilisers_values
     }
 
