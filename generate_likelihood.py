@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-from hestia_earth.distribution.likelihood import generate_likl_yield_file
+from hestia_earth.distribution.likelihood import generate_likl_file
 
 
 parser = argparse.ArgumentParser(description='Generating Yield Likelihood File')
@@ -24,7 +24,7 @@ args = parser.parse_args()
 
 def main():
     start_time = time.time()
-    generate_likl_yield_file(args.country_id, args.product_id, limit=args.limit, overwrite=args.overwrite)
+    generate_likl_file(args.country_id, args.product_id, limit=args.limit, overwrite=args.overwrite)
     print(f"Finished. Total time: {int(time.time() - start_time)} secs.")
 
 
