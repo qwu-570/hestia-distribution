@@ -21,7 +21,7 @@
     "plot"
   ],
   "author": "Guillaume Royer <guillaume@hestia.earth>",
-  "license": "GPL-3.0-or-later",
+  "license": "MIT",
   "bugs": {
     "url": "https://gitlab.com/hestia-earth/hestia-distribution/issues"
   },

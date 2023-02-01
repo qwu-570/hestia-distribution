@@ -21,7 +21,7 @@ setup(
     url='https://gitlab.com/hestia-earth/hestia-distribution',
     author='Hestia Team',
     author_email='guillaume@hestia.earth',
-    license='GPL-3.0-or-later',
+    license='MIT',
     classifiers=[
         'License :: OSI Approved :: GNU General Public License v3 (GPLv3)',
         'Programming Language :: Python :: 3.6',
