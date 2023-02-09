@@ -4,12 +4,10 @@ from hestia_earth.utils.lookup import download_lookup
 from .log import logger
 from .utils import SIGMA_SCALER, get_stats_from_df
 from .utils.storage import file_exists
-from .utils.fao import (
-    LOOKUP_FERTUSE, FERT_GROUPS, get_fao_fertuse, get_mean_std_per_country_per_product, get_fert_group_id
-)
-from .utils.priors import read_prior_stats, generate_and_save_priors
+from .utils.fao import LOOKUP_FERTUSE, get_fao_fertuse, get_mean_std_per_country_per_product
+from .utils.cycle import get_fert_group_id, get_input_ids
+from .utils.priors import FOLDER, read_prior_stats, generate_and_save_priors
 
-FOLDER = 'prior_files'
 PRIOR_FERT_FILENAME = 'FAO_Fert_prior_per_input_per_country.csv'
 
 
@@ -51,10 +49,9 @@ def get_fert_priors_NPK(n_rows: int = 3):
     """
     fert_lookup = download_lookup(LOOKUP_FERTUSE)
     countries = pd.Series(fert_lookup['termid']).drop_duplicates()
-    df_stats = pd.DataFrame(columns=countries, index=FERT_GROUPS.values())[:n_rows]
+    df_stats = pd.DataFrame(columns=countries, index=get_input_ids())[:n_rows]
 
-    for fert_id in FERT_GROUPS.values():
-        # fert_group = get_fert_group_name(fert_id)
+    for fert_id in get_input_ids():
         logger.info(f'Processing {fert_id}...')
         for gadm_code in fert_lookup['termid']:
             stats = get_mean_std_per_country_per_product(fert_id, gadm_code, get_fao_fertuse)

@@ -9,7 +9,7 @@ YIELD_COLUMN = 'Grain yield (kg/ha)'
 FERTILISER_COLUMNS = [
     'Nitrogen (kg N)',
     'Phosphorus (kg P2O5)',
-    'Potash (kg K2O)',
+    'Potassium (kg K2O)',
     'Magnesium (kg Mg)'
     # 'Sulphur (kg S)'
 ]
@@ -44,10 +44,13 @@ def group_cycle_inputs(cycle: dict):
     return {
         INDEX_COLUMN: cycle.get('@id'),
         YIELD_COLUMN: list_average((find_primary_product(cycle) or {}).get('value', []), 0),
-        **fertilisers_values
+        **fertilisers_values,
+        'completeness.fertiliser': cycle.get('completeness', {}).get('fertiliser', False)
     }
 
 
 def cycle_yield_distribution(cycles: list):
     values = list(map(group_cycle_inputs, cycles))
-    return pd.DataFrame.from_records(values, index=[INDEX_COLUMN])
+    # in case there are no values, we should still set the columns
+    columns = group_cycle_inputs({}).keys()
+    return pd.DataFrame.from_records(values, index=[INDEX_COLUMN], columns=columns)

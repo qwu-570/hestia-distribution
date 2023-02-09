@@ -28,5 +28,5 @@ def test_group_cycle_inputs():
 
 def test_get_input_group():
     assert get_input_group({'term': {'units': 'kg N'}}) == 'Nitrogen (kg N)'
-    assert get_input_group({'term': {'units': 'kg K2O'}}) == 'Potash (kg K2O)'
+    assert get_input_group({'term': {'units': 'kg K2O'}}) == 'Potassium (kg K2O)'
     assert get_input_group({'term': {'units': 'kg CaCO3'}}) is None

@@ -1,15 +1,15 @@
 import pandas as pd
 
-from .utils.fao import get_fert_group_id
+from .utils.cycle import get_fert_group_id, get_input_ids
 from .utils.posterior import update_all_post_data, get_post_data, get_post_ensemble_data
 from .prior_fert import generate_prior_fert_file
 
-POSTERIOR_FERT_FILENAME = 'posterior_fert_use.csv'
+POSTERIOR_FERT_FILENAME = 'posterior_crop_fert.csv'
 
 
-def get_post_ensemble(country_id: str, input_id: str, overwrite=False, df_prior: pd.DataFrame = None):
+def get_post_ensemble(country_id: str, product_id: str, input_id: str, overwrite=False, df_prior: pd.DataFrame = None):
     """
-    Return posterior data for a given country and a given product.
+    Return posterior data for a given country, a given product and a given input.
     If posterior file exisits, data will be read in; otherwise, generate posterior data and store
     into a pickle or json file.
 
@@ -17,6 +17,8 @@ def get_post_ensemble(country_id: str, input_id: str, overwrite=False, df_prior:
     ----------
     country_id: str
         Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
+    product_id: str
+        Product term `@id` from Hestia glossary, e.g. 'wheatGrain'.
     input_id: str
         Fertiliser term `@id` from Hestia glossary, e.g. 'ammoniumNitrateKgN', or
         'inorganicNitrogenFertiliserUnspecifiedKgN'.
@@ -31,7 +33,7 @@ def get_post_ensemble(country_id: str, input_id: str, overwrite=False, df_prior:
         List of float storing the posterior mu and sd ensembles.
     """
     fert_id = get_fert_group_id(input_id)
-    return get_post_ensemble_data(country_id, fert_id,
+    return get_post_ensemble_data(country_id, product_id, fert_id,
                                   overwrite=overwrite, df_prior=df_prior, generate_prior=generate_prior_fert_file)
 
 
@@ -56,10 +58,11 @@ def update_all_post(rows: list = None, cols: list = None, overwrite=True):
         A DataFrame storing all posterior data.
     """
     df_prior = generate_prior_fert_file()
-    return update_all_post_data(df_prior, POSTERIOR_FERT_FILENAME, rows, cols, overwrite)
+    term_ids = get_input_ids()
+    return update_all_post_data(df_prior, POSTERIOR_FERT_FILENAME, rows, cols, term_ids, overwrite)
 
 
-def get_post(country_id: str, input_id: str):
+def get_post(country_id: str, product_id: str, input_id: str):
     """
     Return posterior data for a given country and a given product.
     Data is read from the file containing all posterior data.
@@ -69,6 +72,8 @@ def get_post(country_id: str, input_id: str):
     ----------
     country_id: str
         Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
+    product_id: str
+        Product term `@id` from Hestia glossary, e.g. 'wheatGrain'.
     input_id: str
         Fertiliser term `@id` from Hestia glossary, e.g. 'ammoniumNitrateKgN'.
 
@@ -78,4 +83,4 @@ def get_post(country_id: str, input_id: str):
         Mean values of mu and sd.
     """
     fert_id = get_fert_group_id(input_id)
-    return get_post_data(country_id, fert_id, POSTERIOR_FERT_FILENAME)
+    return get_post_data(country_id, (product_id, fert_id), POSTERIOR_FERT_FILENAME)

@@ -53,7 +53,7 @@ def update_all_post(rows: list = None, cols: list = None, overwrite=True):
         A DataFrame storing all posterior data.
     """
     df_prior = generate_prior_yield_file()
-    return update_all_post_data(df_prior, POSTERIOR_YIELD_FILENAME, rows, cols, overwrite)
+    return update_all_post_data(df_prior, POSTERIOR_YIELD_FILENAME, rows, cols, overwrite=overwrite)
 
 
 def get_post(country_id: str, product_id: str):

@@ -16,7 +16,7 @@ from hestia_earth.distribution.log import logger
 from hestia_earth.distribution.utils import SIGMA_SCALER
 from hestia_earth.distribution.utils.fao import (
     create_df_fao, get_FAO_crop_name, is_nonempty_str, get_mean_std_per_country_per_product,
-    get_fao_yield, get_fao_fertuse, get_fert_group_name
+    get_fao_yield, get_fao_fertuse
 )
 from hestia_earth.distribution.prior_yield import calculate_worldwide_mean_sigma, get_prior
 
@@ -62,13 +62,6 @@ def _split_yields_str(data_element: str):
 
         n_years = len(yields[0])
         return yields, n_years
-
-
-def get_FAO_name(product_id: str):
-    """
-    Returns the FAO name of any Hestia term `@id`, can be fertiliser or product at the moment.
-    """
-    return get_FAO_crop_name(product_id) or get_fert_group_name(product_id)
 
 
 def plot_fao_products_by_country_code(output_file: str, country_code: str):
@@ -164,7 +157,7 @@ def plot_fao_10yr_by_product(output_file: str, product_id: str, country_id: str,
 
     gap = max(yields[0]) - min(yields[0]) + 1
 
-    fao_colname = get_FAO_name(product_id)
+    fao_colname = get_FAO_crop_name(product_id)
 
     sns.set()
     fig, axs = plt.subplots(1, 1, sharex=True, sharey=False, squeeze=True, figsize=(4, 4))

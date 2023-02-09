@@ -36,6 +36,5 @@ def test_generate_likl_file(*args):
     round_df_column(result, 'Grain yield (kg/ha)')
     round_df_column(result, 'Nitrogen (kg N)')
     round_df_column(result, 'Phosphorus (kg P2O5)')
-    round_df_column(result, 'Potash (kg K2O)')
-
+    round_df_column(result, 'Potassium (kg K2O)')
     assert result.to_csv() == expected.to_csv()

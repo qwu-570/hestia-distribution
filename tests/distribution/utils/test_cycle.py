@@ -11,5 +11,5 @@ def test_find_yield_cycles(*args):
     country_id = 'GADM-GBR'
     product_id = 'wheatGrain'
 
-    cycles = find_cycles(country_id, product_id, 'products', 10)
+    cycles = find_cycles(country_id, product_id, 10)
     assert len(cycles) == 1

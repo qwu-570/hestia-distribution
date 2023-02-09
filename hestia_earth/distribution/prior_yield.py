@@ -6,9 +6,8 @@ from .log import logger
 from .utils import SIGMA_SCALER, get_stats_from_df
 from .utils.storage import file_exists
 from .utils.fao import LOOKUP_YIELD, get_fao_yield, create_df_fao, get_mean_std_per_country_per_product
-from .utils.priors import read_prior_stats, generate_and_save_priors
+from .utils.priors import FOLDER, read_prior_stats, generate_and_save_priors
 
-FOLDER = 'prior_files'
 PRIOR_YIELD_FILENAME = 'FAO_Yield_prior_per_product_per_country.csv'
 
 
@@ -40,12 +39,12 @@ def calculate_worldwide_mean_sigma(product_id: str):
 
 
 def _get_yield_priors(n_rows=10000):
-    term_lookup = download_lookup('crop.csv')[:n_rows]
+    product_ids = download_lookup('crop.csv')[:n_rows]['termid']
     yield_lookup = download_lookup(LOOKUP_YIELD)
 
-    df = pd.DataFrame(columns=yield_lookup['termid'], index=term_lookup['termid'])
+    df = pd.DataFrame(columns=yield_lookup['termid'], index=product_ids)
 
-    for product_id in term_lookup['termid']:
+    for product_id in product_ids:
         logger.info(f'Processing {product_id}...')
         for gadm_code in yield_lookup['termid']:
             stats = get_mean_std_per_country_per_product(product_id, gadm_code, get_fao_yield)

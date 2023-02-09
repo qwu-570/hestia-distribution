@@ -7,32 +7,6 @@ from . import is_nonempty_str
 LOOKUP_YIELD = 'region-crop-cropGroupingFaostatProduction-yield.csv'
 LOOKUP_FERTUSE = 'region-inorganicFertiliser-usePerAreaOfCropland.csv'
 
-FERT_GROUPS = {
-    'N': 'inorganicNitrogenFertiliserUnspecifiedKgN',
-    'P2O5': 'inorganicPhosphorusFertiliserUnspecifiedKgP2O5',
-    'K2O': 'inorganicPotassiumFertiliserUnspecifiedKgK2O'
-}
-
-
-def get_fert_group_name(fert_id: str):
-    """
-    Look up the fertiliser group (N, P2O5, K2O) of a Hestia fertliser term
-
-    Parameters
-    ----------
-    fert_id: str
-        Inorganic or organic fertiliser term ID from Hestia glossary, e.g. 'ammoniumNitrateKgN'.
-
-    Returns
-    -------
-    str
-        fertiliser group, e.g. 'N', 'P2O5' or 'K2O'.
-    """
-    return fert_id.split('Kg')[-1]
-
-
-def get_fert_group_id(term_id: str): return FERT_GROUPS.get(get_fert_group_name(term_id))
-
 
 def create_df_fao():
     """

@@ -6,14 +6,12 @@ from hestia_earth.distribution.log import logger
 from . import is_nonempty_str
 from .storage import load_from_storage, write_to_storage
 
-
+FOLDER = 'prior_files'
 READ_BY_TYPE = {
     '.pkl': lambda x: pd.read_pickle(x),
     '.csv': lambda x: pd.read_csv(x, na_values='-', index_col=['term.id']),
     None: lambda *args: logger.error('Unsupported file type.')
 }
-
-
 WRITE_BY_TYPE = {
     '.pkl': lambda df, buffer: df.to_pickle(buffer),
     '.csv': lambda df, buffer: df.to_csv(buffer, na_rep='-', index=True, index_label='term.id'),
