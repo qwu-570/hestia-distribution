@@ -5,7 +5,7 @@ from hestia_earth.utils.lookup import download_lookup, get_table_value, column_n
 from . import is_nonempty_str
 
 LOOKUP_YIELD = 'region-crop-cropGroupingFaostatProduction-yield.csv'
-LOOKUP_FERTUSE = 'region-inorganicFertiliser-usePerAreaOfCropland.csv'
+LOOKUP_FERTUSE = 'region-inorganicFertiliser-fertilisersUsage.csv'
 
 
 def create_df_fao():
