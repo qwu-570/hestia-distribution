@@ -47,25 +47,17 @@ For more information, run `python generate_likelihood.py --help`.
 
 ### Generate posterior distribution
 
-* In order to generate posterior distribution (for Bayesian statistics) for a specific product and a specific country, run:
-```
-python generate_posterior_yield.py --product-id="wheatGrain" --country-id="GADM-GBR"
-```
-
-* In order to generate posterior distribution for a specific product (for all countries), run:
-```
-python generate_posterior_yield.py --product-id="wheatGrain"
-```
-
-* In order to generate posterior distribution for a specific country (for all products), run:
+* In order to generate posterior distribution (for Bayesian statistics) for a specific country, run:
 ```
 python generate_posterior_yield.py --country-id="GADM-GBR"
 ```
 
-* In order to generate posterior distribution for all products and all countries, run:
+or to generate the fertiliser usage:
 ```
-python generate_posterior_yield.py
+python generate_posterior_fert.py --country-id="GADM-GBR"
 ```
+
+Note: both commands above will update the same CSV file so they must not be run **at the same time**.
 
 ### Plotting
 

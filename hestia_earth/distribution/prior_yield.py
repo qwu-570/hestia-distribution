@@ -1,11 +1,10 @@
 import pandas as pd
 import numpy as np
-from hestia_earth.utils.lookup import download_lookup
 
 from .log import logger
-from .utils import SIGMA_SCALER, get_stats_from_df
+from .utils import SIGMA_SCALER, get_stats_from_df, get_product_ids, get_country_ids
 from .utils.storage import file_exists
-from .utils.fao import LOOKUP_YIELD, get_fao_yield, create_df_fao, get_mean_std_per_country_per_product
+from .utils.fao import get_fao_yield, create_df_fao, get_mean_std_per_country_per_product
 from .utils.priors import FOLDER, read_prior_stats, generate_and_save_priors
 
 PRIOR_YIELD_FILENAME = 'FAO_Yield_prior_per_product_per_country.csv'
@@ -38,25 +37,25 @@ def calculate_worldwide_mean_sigma(product_id: str):
     return [world_means.mean(), world_means.std(), world_sigmas.mean(), world_sigmas.std()]
 
 
-def _get_yield_priors(n_rows=10000):
-    product_ids = download_lookup('crop.csv')[:n_rows]['termid']
-    yield_lookup = download_lookup(LOOKUP_YIELD)
+def _get_yield_priors():
+    product_ids = get_product_ids()
+    country_ids = get_country_ids()
 
-    df = pd.DataFrame(columns=yield_lookup['termid'], index=product_ids)
+    df = pd.DataFrame(columns=country_ids, index=product_ids)
 
     for product_id in product_ids:
         logger.info(f'Processing {product_id}...')
-        for gadm_code in yield_lookup['termid']:
-            stats = get_mean_std_per_country_per_product(product_id, gadm_code, get_fao_yield)
+        for country_id in country_ids:
+            stats = get_mean_std_per_country_per_product(product_id, country_id, get_fao_yield)
             if None not in stats:
-                df.loc[product_id, gadm_code] = stats[0], stats[1]*SIGMA_SCALER, stats[2], stats[1]
+                df.loc[product_id, country_id] = stats[0], stats[1]*SIGMA_SCALER, stats[2], stats[1]
 
     df.index.rename('term.id', inplace=True)
     logger.info('Processing finished.')
     return df.dropna(axis=1, how='all').dropna(axis=0, how='all')
 
 
-def generate_prior_yield_file(n: int = 2000, overwrite=False):
+def generate_prior_yield_file(overwrite=False):
     """
     Return all prior statistics (means, std and n_years) of FAO yield from a CSV file.
     If prior file exisits, prior data will be read in; otherwise, generate priors and store into prior_file path.
@@ -64,7 +63,7 @@ def generate_prior_yield_file(n: int = 2000, overwrite=False):
     Parameters
     ----------
     n: int
-        Optional - number of rows to return. Defaults to `2000`.
+        Optional - number of rows to return. Defaults to all.
     overwrite: bool
         Optional - whether to overwrite existing prior file or not. Defaults to `False`.
 
@@ -75,7 +74,7 @@ def generate_prior_yield_file(n: int = 2000, overwrite=False):
     """
     filepath = f"{FOLDER}/{PRIOR_YIELD_FILENAME}"
     read_existing = file_exists(filepath) and not overwrite
-    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, _get_yield_priors, n)
+    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, _get_yield_priors)
 
 
 def get_prior(country_id: str, product_id: str):

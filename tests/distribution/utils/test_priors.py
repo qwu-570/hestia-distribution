@@ -5,11 +5,11 @@ from hestia_earth.distribution.utils.priors import get_prior_by_country_by_produ
 
 
 def test_get_prior_by_country_by_product_yield():
-    country_id = 'GADM-CRI'
-    product_id = 'abacaLeafStalk'
+    country_id = 'GADM-GBR'
+    product_id = 'wheatGrain'
     prior_filename = os.path.join(fixtures_path, 'prior_yield', 'result.csv')
     vals = get_prior_by_country_by_product(prior_filename, country_id, product_id)
-    assert [round(v) for v in vals] == [1157, 18, 10, 6]
+    assert [round(v) for v in vals] == [7923, 2234, 10, 745]
 
 
 def test_get_prior_by_country_by_product_fert():

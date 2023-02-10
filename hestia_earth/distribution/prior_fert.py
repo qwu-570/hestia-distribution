@@ -1,10 +1,9 @@
 import pandas as pd
-from hestia_earth.utils.lookup import download_lookup
 
 from .log import logger
-from .utils import SIGMA_SCALER, get_stats_from_df
+from .utils import SIGMA_SCALER, get_stats_from_df, get_country_ids
 from .utils.storage import file_exists
-from .utils.fao import LOOKUP_FERTUSE, get_fao_fertuse, get_mean_std_per_country_per_product
+from .utils.fao import get_fao_fertuse, get_mean_std_per_country_per_product
 from .utils.cycle import get_fert_group_id, get_input_ids
 from .utils.priors import FOLDER, read_prior_stats, generate_and_save_priors
 
@@ -33,30 +32,17 @@ def get_fao_fert(country_id: str, input_id: str, n_years: int = 10):
     return get_fao_fertuse(country_id, fert_id, n_years=n_years)
 
 
-def get_fert_priors_NPK(n_rows: int = 3):
-    """
-    Get FAO fert use priors as a DataFrame for all products for all countries and regions.
+def _get_fert_priors():
+    input_ids = get_input_ids()
+    country_ids = get_country_ids()
+    df_stats = pd.DataFrame(columns=country_ids, index=input_ids)
 
-    Parameters
-    ----------
-    n_rows: int
-        Max number of rows to return.
-
-    Returns
-    -------
-    pd.DataFrame
-        A dataframe of all prior information (mu, sigma_of_mu, and n_years, sigma).
-    """
-    fert_lookup = download_lookup(LOOKUP_FERTUSE)
-    countries = pd.Series(fert_lookup['termid']).drop_duplicates()
-    df_stats = pd.DataFrame(columns=countries, index=get_input_ids())[:n_rows]
-
-    for fert_id in get_input_ids():
-        logger.info(f'Processing {fert_id}...')
-        for gadm_code in fert_lookup['termid']:
-            stats = get_mean_std_per_country_per_product(fert_id, gadm_code, get_fao_fertuse)
+    for input_id in input_ids:
+        logger.info(f'Processing {input_id}...')
+        for country_id in country_ids:
+            stats = get_mean_std_per_country_per_product(input_id, country_id, get_fao_fertuse)
             if None not in stats:
-                df_stats.loc[fert_id, gadm_code] = stats[0], stats[1]*SIGMA_SCALER, stats[2], stats[1]
+                df_stats.loc[input_id, country_id] = stats[0], stats[1]*SIGMA_SCALER, stats[2], stats[1]
 
     df_stats.index.rename('term.id', inplace=True)
     logger.info('Processing finished.')
@@ -80,7 +66,7 @@ def generate_prior_fert_file(overwrite=False):
     """
     filepath = f"{FOLDER}/{PRIOR_FERT_FILENAME}"
     read_existing = file_exists(filepath) and not overwrite
-    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, get_fert_priors_NPK)
+    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, _get_fert_priors)
 
 
 def get_prior(country_id: str, input_id: str):

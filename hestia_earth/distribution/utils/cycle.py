@@ -34,7 +34,7 @@ def get_input_ids():
     """
     Get a list of '@id' of the Input that can be used to get data.
     """
-    return _FERT_GROUPS.values()
+    return list(_FERT_GROUPS.values())
 
 
 def find_cycles(country_id: str, product_id: str, limit: int, recalculated: bool = False):

@@ -6,7 +6,7 @@ from tests.utils import fixtures_path
 from hestia_earth.distribution.utils.priors import read_prior_stats
 
 from hestia_earth.distribution.utils.posterior import (
-    INDEX_COLUMN, MULTI_INDEX_COLUMNS, update_all_post_data, get_post_data, get_post_ensemble_data, _post_filename
+    FOLDER, INDEX_COLUMN, update_all_post_data, get_post_data, get_post_ensemble_data, _post_filename
 )
 
 
@@ -27,50 +27,50 @@ def fake_generate_likl_file(folder: str):
 
 
 def read_posterior_file(folder: str):
-    def run(*args):
-        with open(os.path.join(fixtures_path, folder, 'result.csv'), 'rb') as f:
+    def run(filepath):
+        with open(filepath.replace(FOLDER, os.path.join(fixtures_path, folder)), 'rb') as f:
             return f.read()
     return run
 
 
 @patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_yield'))
 def test_get_post_yield(*args):
-    mu, sd = get_post_data('GADM-COL', 'bananaFruit', '')
+    mu, sd = get_post_data('GADM-COL', 'bananaFruit')
     assert mu == 2716
     assert sd == 486
 
 
 @patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_yield'))
 def test_get_post_yield_missing(*args):
-    mu, sd = get_post_data('GADM-FRA', 'wheatGrain', '')
+    mu, sd = get_post_data('GADM-FRA', 'wheatGrain')
     assert mu is None
     assert sd is None
 
 
 @patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_yield'))
 def test_get_post_yield_empty(*args):
-    mu, sd = get_post_data('GADM-COL', 'wheatGrain', '')
+    mu, sd = get_post_data('GADM-COL', 'wheatGrain')
     assert mu is None
     assert sd is None
 
 
 @patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_fert'))
 def test_get_post_fert(*args):
-    mu, sd = get_post_data('GADM-ALB', ('wheatGrain', 'inorganicPotassiumFertiliserUnspecifiedKgK2O'), '')
+    mu, sd = get_post_data('GADM-ALB', 'wheatGrain', 'inorganicPotassiumFertiliserUnspecifiedKgK2O')
     assert mu == 2.6290606152464733
     assert sd == 5.785971787572081
 
 
 @patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_fert'))
 def test_get_post_fert_missing(*args):
-    mu, sd = get_post_data('GADM-FRA', ('wheatGrain', 'inorganicPotassiumFertiliserUnspecifiedKgK2O'), '')
+    mu, sd = get_post_data('GADM-AUT', 'bananaFruit', 'inorganicPotassiumFertiliserUnspecifiedKgK2O')
     assert mu is None
     assert sd is None
 
 
 @patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_fert'))
 def test_get_post_fert_empty(*args):
-    mu, sd = get_post_data('GADM-AUT', ('wheatGrain', 'inorganicPotassiumFertiliserUnspecifiedKgK2O'), '')
+    mu, sd = get_post_data('GADM-AUT', 'wheatGrain', 'inorganicPotassiumFertiliserUnspecifiedKgK2O')
     assert mu is None
     assert sd is None
 
@@ -152,20 +152,25 @@ def fake_get_post_ensemble(folder: str):
 
 
 @patch(f"{class_path}.get_post_ensemble_data", side_effect=fake_get_post_ensemble('posterior_yield'))
+@patch(f"{class_path}.get_input_ids", return_value=[])
+@patch(f"{class_path}.load_from_storage", return_value=None)
 @patch(f"{class_path}.write_to_storage")
 def test_update_all_post_data_yield(*args):
     df_prior = read_prior_stats(os.path.join(fixtures_path, 'posterior_yield', 'prior.csv'))
-    result = update_all_post_data(df_prior, '')
-    expected_file = os.path.join(fixtures_path, 'posterior_yield', 'result.csv')
-    expected = pd.read_csv(expected_file, na_values='-', index_col=INDEX_COLUMN)
-    assert (result.columns == expected.columns).all() and (result.index == expected.index).all()
+    product_ids = ['bananaFruit', 'wheatGrain']
+    result = update_all_post_data(df_prior, 'GADM-GBR', product_ids)
+    expected_file = os.path.join(fixtures_path, 'posterior', 'posterior_GADM-GBR_yield.csv')
+    expected = pd.read_csv(expected_file, na_values='', index_col=INDEX_COLUMN)
+    assert result.to_csv() == expected.to_csv()
 
 
 @patch(f"{class_path}.get_post_ensemble_data", side_effect=fake_get_post_ensemble('posterior_fert'))
+@patch(f"{class_path}.load_from_storage", return_value=None)
 @patch(f"{class_path}.write_to_storage")
 def test_update_all_post_data_fert(*args):
     df_prior = read_prior_stats(os.path.join(fixtures_path, 'posterior_fert', 'prior.csv'))
-    result = update_all_post_data(df_prior, '', input_ids=['inorganicPotassiumFertiliserUnspecifiedKgK2O'])
-    expected_file = os.path.join(fixtures_path, 'posterior_fert', 'result.csv')
-    expected = pd.read_csv(expected_file, na_values='-', index_col=MULTI_INDEX_COLUMNS)
-    assert (result.columns == expected.columns).all() and (result.index == expected.index).all()
+    product_ids = ['bananaFruit', 'wheatGrain']
+    result = update_all_post_data(df_prior, 'GADM-COL', product_ids, ['inorganicPotassiumFertiliserUnspecifiedKgK2O'])
+    expected_file = os.path.join(fixtures_path, 'posterior', 'posterior_GADM-COL_fert.csv')
+    expected = pd.read_csv(expected_file, na_values='', index_col=INDEX_COLUMN)
+    assert result.to_csv() == expected.to_csv()

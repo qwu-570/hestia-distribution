@@ -2,21 +2,20 @@ from io import BytesIO
 import json
 import pandas as pd
 import numpy as np
-from typing import Union
 from hestia_earth.schema import TermTermType
 from hestia_earth.utils.api import download_hestia
-from hestia_earth.utils.lookup import download_lookup
 from hestia_earth.utils.tools import non_empty_list
+from hestia_earth.utils.lookup import download_lookup
 
 from hestia_earth.distribution.log import logger
 from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS
 from hestia_earth.distribution.likelihood import generate_likl_file
 from .storage import file_exists, load_from_storage, write_to_storage
+from .cycle import get_input_ids
 from . import df_to_csv_buffer, get_stats_from_df
 
 FOLDER = 'posterior_files'
 INDEX_COLUMN = 'term.id'
-MULTI_INDEX_COLUMNS = ['product', 'inputs']
 TERM_TYPE_TO_COLUMN = {
     TermTermType.CROP.value: YIELD_COLUMN,
     TermTermType.INORGANICFERTILISER.value: FERTILISER_COLUMNS,
@@ -92,7 +91,7 @@ def _write_post(country_id: str, product_id: str, term_id: str, filepath: str, d
     return data.get('posterior', {}).get('mu', []), data.get('posterior', {}).get('sd', [])
 
 
-def _post_filename(country_id: str, product_id: str, term_id: str = ''):
+def _post_filename(country_id: str, product_id: str = '', term_id: str = ''):
     return f"{'_'.join(non_empty_list(['posterior', country_id, product_id, term_id]))}.json"
 
 
@@ -131,47 +130,55 @@ def get_post_ensemble_data(
                                                                   filepath, df_prior, generate_prior)
 
 
-def _update_by_product_input(df, df_prior, product_id, country_id, input_ids, overwrite):
-    for input_id in input_ids:
-        if not pd.isnull(df_prior.loc[input_id, country_id]):
-            mu_ensemble, sd_ensemble = get_post_ensemble_data(country_id, product_id, input_id,
-                                                              overwrite=overwrite, df_prior=df_prior)
-            df.loc[(product_id, input_id)][country_id] = get_esemble_means(mu_ensemble, sd_ensemble)
-    return df
+def _update_by_product_input(df_prior, product_id, country_id, input_id, overwrite):
+    if not pd.isnull(df_prior.loc[input_id, country_id]):
+        return get_post_ensemble_data(country_id, product_id, input_id, overwrite=overwrite, df_prior=df_prior)
+    return ([], [])
 
 
-def _update_by_product(df, df_prior, product_id, country_id, overwrite):
+def _update_by_product(df_prior, product_id, country_id, overwrite):
     if not pd.isnull(df_prior.loc[product_id, country_id]):
-        mu_ensemble, sd_ensemble = get_post_ensemble_data(country_id, product_id,
-                                                          overwrite=overwrite, df_prior=df_prior)
-        df.loc[product_id, country_id] = get_esemble_means(mu_ensemble, sd_ensemble)
+        return get_post_ensemble_data(country_id, product_id, overwrite=overwrite, df_prior=df_prior)
+    return ([], [])
+
+
+def _read_all_post_data(filepath: str, product_ids: list):
+    try:
+        return pd.read_csv(BytesIO(load_from_storage(filepath)), index_col=INDEX_COLUMN, dtype=object)
+    except Exception:
+        return pd.DataFrame(index=product_ids, columns=[YIELD_COLUMN] + get_input_ids())
+
+
+def update_all_post_data(
+    df_prior: pd.DataFrame, country_id: str, product_ids: list = None, columns=[YIELD_COLUMN], overwrite: bool = True
+):
+    # generate for all products by default
+    product_ids = product_ids or download_lookup('crop.csv')['termid']
+
+    # try to load existing file as it may contain other posterior data that should not be replaced
+    filepath = f"{FOLDER}/posterior_{country_id}.csv"
+    df = _read_all_post_data(filepath, product_ids)
+
+    for product_id in _progress(product_ids):
+        for column in columns:
+            try:
+                mu_ensemble, sd_ensemble = (
+                    _update_by_product_input(df_prior, product_id, country_id, column, overwrite)
+                    if column != YIELD_COLUMN
+                    else _update_by_product(df_prior, product_id, country_id, overwrite)
+                )
+                data = get_esemble_means(mu_ensemble, sd_ensemble)
+            except KeyError:
+                # data on product or country or input does not exist
+                data = None
+            df.loc[product_id, column] = data
+
+    df.index.rename(INDEX_COLUMN, inplace=True)
+    write_to_storage(filepath, df_to_csv_buffer(df))
     return df
 
 
-def update_all_post_data(df_prior: pd.DataFrame, filename: str, rows: list = None, cols: list = None,
-                         input_ids: list = None, overwrite=True):
-    rows = get_index_range(rows, df_prior.index)
-    product_ids = df_prior.index[rows] if input_ids is None else download_lookup('crop.csv')['termid']
-    cols = get_index_range(cols, df_prior.columns)
-    country_ids = df_prior.columns[cols]
-    index = product_ids if input_ids is None else (
-        pd.MultiIndex.from_product([product_ids, input_ids], names=MULTI_INDEX_COLUMNS)
-    )
-    df = pd.DataFrame(index=index, columns=country_ids)
-
-    for country_id in _progress(country_ids):
-        for product_id in product_ids:
-            df = (
-                _update_by_product_input(df, df_prior, product_id, country_id, input_ids, overwrite) if input_ids
-                else _update_by_product(df, df_prior, product_id, country_id, overwrite)
-            )
-
-    df.index.rename(INDEX_COLUMN, inplace=True) if input_ids is None else None
-    write_to_storage(f"{FOLDER}/{filename}", df_to_csv_buffer(df))
-    return df.dropna(axis=1, how='all').dropna(axis=0, how='all')
-
-
-def get_post_data(country_id: str, term_ids: Union[str, tuple], filename: str):
-    data = load_from_storage(f"{FOLDER}/{filename}")
-    df = pd.read_csv(BytesIO(data)).set_index(INDEX_COLUMN if type(term_ids) == str else MULTI_INDEX_COLUMNS)
-    return get_stats_from_df(df, country_id, term_ids)
+def get_post_data(country_id: str, product_id: str, column: str = YIELD_COLUMN):
+    data = load_from_storage(f"{FOLDER}/posterior_{country_id}.csv")
+    df = pd.read_csv(BytesIO(data), index_col=INDEX_COLUMN, dtype=object)
+    return get_stats_from_df(df, column, product_id)

@@ -8,6 +8,7 @@ from hestia_earth.distribution.prior_fert import (
     generate_prior_fert_file, get_fao_fert, get_prior
 )
 
+class_path = 'hestia_earth.distribution.prior_fert'
 fixtures_folder = os.path.join(fixtures_path, 'prior_fert')
 
 
@@ -18,6 +19,7 @@ def test_get_fao_fert():
 
 
 @patch('hestia_earth.distribution.utils.priors.write_to_storage')
+@patch(f"{class_path}.get_country_ids", return_value=['GADM-AFG', 'GADM-ALB', 'GADM-AUT', 'GADM-COL', 'GADM-GBR'])
 def test_generate_prior_fert_file(*args):
     result = generate_prior_fert_file(overwrite=True)
     expected = read_prior_stats(os.path.join(fixtures_folder, 'result.csv'))

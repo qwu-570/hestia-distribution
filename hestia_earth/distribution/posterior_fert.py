@@ -4,8 +4,6 @@ from .utils.cycle import get_fert_group_id, get_input_ids
 from .utils.posterior import update_all_post_data, get_post_data, get_post_ensemble_data
 from .prior_fert import generate_prior_fert_file
 
-POSTERIOR_FERT_FILENAME = 'posterior_crop_fert.csv'
-
 
 def get_post_ensemble(country_id: str, product_id: str, input_id: str, overwrite=False, df_prior: pd.DataFrame = None):
     """
@@ -37,18 +35,16 @@ def get_post_ensemble(country_id: str, product_id: str, input_id: str, overwrite
                                   overwrite=overwrite, df_prior=df_prior, generate_prior=generate_prior_fert_file)
 
 
-def update_all_post(rows: list = None, cols: list = None, overwrite=True):
+def update_all_post(country_id: str, overwrite=True):
     """
-    Update crop posterior data for all countries and all products.
-    It creates or re-write json files to store posterior data for each country and each product.
+    Update crop posterior fertiliser data for a specific country and all products.
+    It creates or re-write json files to store posterior data.
     It also writes all distribution stats (mu, sigma) into one csv file.
 
     Parameters
     ----------
-    rows: list of int
-        Rows (products) to be updated. Default None to include all products.
-    cols: list of int
-        Columns (countries) to be updated. Default None to include all countries.
+    country_id : str
+        Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
     overwrite: bool
         Whether to overwrite the posterior json files. Defaults to `True`.
 
@@ -59,7 +55,7 @@ def update_all_post(rows: list = None, cols: list = None, overwrite=True):
     """
     df_prior = generate_prior_fert_file()
     term_ids = get_input_ids()
-    return update_all_post_data(df_prior, POSTERIOR_FERT_FILENAME, rows, cols, term_ids, overwrite)
+    return update_all_post_data(df_prior, country_id, columns=term_ids, overwrite=overwrite)
 
 
 def get_post(country_id: str, product_id: str, input_id: str):
@@ -83,4 +79,4 @@ def get_post(country_id: str, product_id: str, input_id: str):
         Mean values of mu and sd.
     """
     fert_id = get_fert_group_id(input_id)
-    return get_post_data(country_id, (product_id, fert_id), POSTERIOR_FERT_FILENAME)
+    return get_post_data(country_id, product_id, fert_id)

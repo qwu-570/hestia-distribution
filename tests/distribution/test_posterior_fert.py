@@ -15,7 +15,7 @@ def test_get_post_ensemble(mock_get_post_ensemble_data):
 @patch(f"{class_path}.generate_prior_fert_file", return_value={})
 @patch(f"{class_path}.update_all_post_data")
 def test_update_all_post(mock_update_all_post_data, *args):
-    update_all_post()
+    update_all_post('GADM-ALB')
     mock_update_all_post_data.assert_called_once()
 
 
