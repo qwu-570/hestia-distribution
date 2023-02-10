@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.9](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.8...v0.0.9) (2023-02-10)
+
+
+### Features
+
+* **posterior fert:** get values by product and input ([ac3b0bf](https://gitlab.com/hestia-earth/hestia-distribution/commit/ac3b0bf935fe740975230b1f42d57fece774c466))
+
+
+### Bug Fixes
+
+* **fao:** use new lookup for fertilisers ([f5ca79b](https://gitlab.com/hestia-earth/hestia-distribution/commit/f5ca79b13481f15e289d1b2033258ca6ada4330b))
+
 ### [0.0.8](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.7...v0.0.8) (2023-01-28)
 
 
