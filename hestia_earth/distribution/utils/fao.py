@@ -48,7 +48,7 @@ def get_FAO_crop_name(product_id: str):
     return get_table_value(lookup, 'termid', product_id, column_name('cropGroupingFaostatProduction'))
 
 
-def fao_str_record_to_array(fao_str: str, output_type=np.int32, n_years: int = 10, scaler: int = 1):
+def fao_str_record_to_array(fao_str: str, output_type=np.float32, n_years: int = 10, scaler: int = 1):
     """
     Converts FAO string records to np.array, and rescale if needed.
 
@@ -57,7 +57,7 @@ def fao_str_record_to_array(fao_str: str, output_type=np.int32, n_years: int = 1
     fao_str: str
         A string with time-series data read from FAO lookup file.
     output_type: dtype
-        Output data type, default np.int32.
+        Output data type, default `np.float32`.
     n_years: int
         Only fecth the latest N year of data, it will be restricted to any integer between 0 and 70.
     scaler: int
