@@ -1,2 +1,4 @@
 pymc==4.4.0
 tqdm
+boto3
+botocore

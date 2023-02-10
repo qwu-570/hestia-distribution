@@ -44,8 +44,9 @@ validate-jsonld:
 test:
   stage: test
   script:
+    - source envs/.dev.env
     - pip install pytest-cov pytest-xdist coverage
-    - pytest -n 5 --cov-config=.coveragerc --cov-report term --cov-report html --cov-report xml --cov=./ --cov-fail-under=90
+    - pytest -n 5 --cov-config=.coveragerc --cov-report term --cov-report html --cov-report xml --cov=./ --cov-fail-under=95
   coverage: /Total coverage\s*:\s*([^%]+)/
   artifacts:
     paths:

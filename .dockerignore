@@ -1,0 +1,18 @@
+**/.idea
+**/__pycache__
+**/*.pyc
+
+.pytest_cache
+coverage/
+.coverage
+layer/python/
+*.zip
+data/
+
+# distribution
+build/
+dist/
+*.egg-info
+
+# nodejs
+node_modules/
