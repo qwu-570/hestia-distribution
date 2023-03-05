@@ -26,7 +26,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -139,7 +140,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -236,7 +238,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -375,7 +378,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -499,7 +503,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -632,7 +637,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -756,7 +762,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -880,7 +887,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -1013,7 +1021,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",

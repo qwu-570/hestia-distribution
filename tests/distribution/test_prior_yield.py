@@ -1,24 +1,22 @@
 from unittest.mock import patch
 import os
+import numpy as np
 from tests.utils import fixtures_path
 from hestia_earth.distribution.utils.priors import read_prior_stats
+from hestia_earth.distribution.utils import get_country_ids
 
 from hestia_earth.distribution.prior_yield import (
-    generate_prior_yield_file, calculate_worldwide_mean_sigma, get_prior
+    generate_prior_yield_file, get_prior
 )
 
 class_path = 'hestia_earth.distribution.prior_yield'
 fixtures_folder = os.path.join(fixtures_path, 'prior_yield')
+country_ids = ['GADM-AFG', 'GADM-ALB', 'GADM-BDI', 'GADM-COL', 'GADM-GBR']
 
 
-def test_worldwide_mean_sigma():
-    stats = calculate_worldwide_mean_sigma('wheatGrain')
-    assert [round(s) for s in stats] == [3276, 1896, 389, 311]
-
-
+@patch('hestia_earth.distribution.utils.priors.get_country_ids', return_value=country_ids)
 @patch('hestia_earth.distribution.utils.priors.write_to_storage')
 @patch(f"{class_path}.get_product_ids", return_value=['bananaFruit', 'wheatGrain'])
-@patch(f"{class_path}.get_country_ids", return_value=['GADM-AFG', 'GADM-ALB', 'GADM-AUT', 'GADM-COL', 'GADM-GBR'])
 def test_generate_prior_yield_file(*args):
     result = generate_prior_yield_file(overwrite=True)
     expected = read_prior_stats(os.path.join(fixtures_folder, 'result.csv'))
@@ -34,7 +32,7 @@ def read_prior_file(*args):
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-AFG', 'wheatGrain')
     assert mu == 2064.5
-    assert sd == 254.81340316139773
+    assert sd == 1558.2709743
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
@@ -48,3 +46,19 @@ def test_get_prior_missing(*args):
     mu, sd = get_prior('GADM-FRA', 'wheatGrain')
     assert mu is None
     assert sd is None
+
+
+def prior_density_at_zero(product_id: str):
+    country_ids = get_country_ids()
+    lower_bounds = []
+    for i, country_id in enumerate(country_ids):
+        mu, sigma = get_prior(country_id, product_id)
+        if mu is not None:
+            lower_bounds.append(max(mu - sigma, 0))
+    return int((len(lower_bounds) - np.count_nonzero(lower_bounds))/len(lower_bounds) * 100)
+
+
+@patch('hestia_earth.distribution.utils.priors.get_country_ids', return_value=country_ids)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
+def test_prior_density_at_zero(*args):
+    assert prior_density_at_zero('wheatGrain') == 20

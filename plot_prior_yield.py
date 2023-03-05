@@ -6,6 +6,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 from dotenv import load_dotenv
 
 
@@ -15,10 +16,10 @@ load_dotenv()
 from hestia_earth.distribution.log import logger
 from hestia_earth.distribution.utils import SIGMA_SCALER
 from hestia_earth.distribution.utils.fao import (
-    create_df_fao, get_FAO_crop_name, is_nonempty_str, get_mean_std_per_country_per_product,
+    LOOKUP_YIELD, get_FAO_crop_name, is_nonempty_str, get_mean_std_per_country_per_product,
     get_fao_yield, get_fao_fertuse
 )
-from hestia_earth.distribution.prior_yield import calculate_worldwide_mean_sigma, get_prior
+from hestia_earth.distribution.prior_yield import get_prior
 
 
 class PlotType(Enum):
@@ -64,6 +65,55 @@ def _split_yields_str(data_element: str):
         return yields, n_years
 
 
+def _create_df_fao():
+    """
+    Create a DataFrame to store all FAO crop yield data.
+    This DataFrame can be used by plotting functions, especially with multiple subplots.
+
+    Returns
+    -------
+    pd.DataFrame
+        A DataFrame to store all FAO crop yield data, with index of country codes and column names of FAO crop terms.
+    """
+    lookup = download_lookup(LOOKUP_YIELD)
+    fao_products = lookup.dtype.names[1:]
+
+    df_fao = pd.DataFrame(index=lookup['termid'], columns=fao_products)
+
+    for country_id in lookup['termid']:
+        for product_name in fao_products:
+            fao_yields = get_table_value(lookup, 'termid', country_id, column_name(product_name))
+            df_fao.loc[country_id, product_name] = fao_yields
+    return df_fao
+
+
+def _calculate_worldwide_mean_sigma(product_id: str):
+    """
+    Calculate the means and sigmas for worldwide means and standard deviations of FAO yield for a specific product.
+
+    Parameters
+    ----------
+    product_id: str
+        Crop product term ID from Hestia glossary, e.g. 'wheatGrain'.
+
+    Returns
+    -------
+    list of values:
+        Means of worldwide means, std of worldwide means, mean of worldwide std, std of worldwide std.
+    """
+    df_fao = _create_df_fao()
+    world_means = []
+    world_sigmas = []
+    for gadm_code, row in df_fao.iterrows():
+        stats = get_mean_std_per_country_per_product(product_id, gadm_code, get_fao_yield)
+        if None not in stats:
+            world_means.append(stats[0])
+            world_sigmas.append(stats[1])
+    world_means = np.array(world_means)
+    world_sigmas = np.array(world_sigmas)
+    return [world_means.mean(), world_means.std(), world_sigmas.mean(), world_sigmas.std()]
+
+
 def plot_fao_products_by_country_code(output_file: str, country_code: str):
     """
     Plot FAO yield records for all products for a specific contry or region,
@@ -80,7 +130,7 @@ def plot_fao_products_by_country_code(output_file: str, country_code: str):
     str or None
         File path of the output figure being saved, or None if no output file path given.
     """
-    df_fao = create_df_fao()
+    df_fao = _create_df_fao()
     country_name = ' '.join(country_code.split('-')[1:])
     row = df_fao.loc[country_code].dropna(how='all')
 
@@ -110,7 +160,7 @@ def plot_fao_products_by_product_id(output_file: str, prod_code: str):
     prod_code : str
         Product code from HESTIA glossary, e.g. 'wheatGrain'.
     """
-    df_fao = create_df_fao()
+    df_fao = _create_df_fao()
     prod_id = get_FAO_crop_name(prod_code).lower()
     col = pd.DataFrame(df_fao[prod_id].dropna(how='all'), columns=[prod_id])
 
@@ -189,8 +239,8 @@ def plot_mu_and_sigma_all_country(output_file: str, product_id: str):
     plt.xlabel('Mu (average yield)')
     plt.ylabel('Sigma (of yield means)')
 
-    df_fao = create_df_fao()
-    [mm, ms, sm, ss] = calculate_worldwide_mean_sigma(product_id)
+    df_fao = _create_df_fao()
+    [mm, ms, sm, ss] = _calculate_worldwide_mean_sigma(product_id)
 
     for country_id, row in df_fao.iterrows():
         _mean, _sigma = get_prior(country_id, product_id)

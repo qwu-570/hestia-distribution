@@ -1,33 +1,12 @@
-import pandas as pd
 import numpy as np
+from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
 from . import is_nonempty_str
 
 LOOKUP_YIELD = 'region-crop-cropGroupingFaostatProduction-yield.csv'
 LOOKUP_FERTUSE = 'region-inorganicFertiliser-fertilisersUsage.csv'
-
-
-def create_df_fao():
-    """
-    Create a DataFrame to store all FAO crop yield data.
-    This DataFrame can be used by plotting functions, especially with multiple subplots.
-
-    Returns
-    -------
-    pd.DataFrame
-        A DataFrame to store all FAO crop yield data, with index of country codes and column names of FAO crop terms.
-    """
-    lookup = download_lookup(LOOKUP_YIELD)
-    fao_products = lookup.dtype.names[1:]
-
-    df_fao = pd.DataFrame(index=lookup['termid'], columns=fao_products)
-
-    for country_id in lookup['termid']:
-        for product_name in fao_products:
-            fao_yields = get_table_value(lookup, 'termid', country_id, column_name(product_name))
-            df_fao.loc[country_id, product_name] = fao_yields
-    return df_fao
+LOOKUP_AREA = 'region-faostatCroplandArea.csv'
 
 
 def get_FAO_crop_name(product_id: str):
@@ -136,7 +115,7 @@ def get_fao_fertuse(country_id: str, fert_id: str, n_years: int = 10):
     return fao_str_record_to_array(yield_str, np.single, n_years, 1) if is_nonempty_str(yield_str) else None
 
 
-def get_mean_std_per_country_per_product(term_id: str, country_id: str, func1):
+def get_mean_std_per_country_per_product(term_id: str, country_id: str, get_fao_func):
     """
     Get the means and standard deviations of FAO yield for a specific country/region for a specific product.
 
@@ -146,7 +125,7 @@ def get_mean_std_per_country_per_product(term_id: str, country_id: str, func1):
         Ferteliser term `@id` or crop product term `@id` from Hestia glossary, e.g. 'ammoniumNitrateKgN', 'wheatGrain'.
     country_id: str
         Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
-    func1: Function
+    get_fao_func: Function
         Function being used to get FAO time-series values.
 
     Returns
@@ -154,6 +133,12 @@ def get_mean_std_per_country_per_product(term_id: str, country_id: str, func1):
     list or None
         A list of [mu, sigma, n_years] values, if successful. Otherwise, return `None`.
     """
-    yields10yr = func1(country_id, term_id, n_years=10)
+    yields10yr = get_fao_func(country_id, term_id, n_years=10)
     value = yields10yr[1] if (yields10yr is not None) and len(yields10yr) > 0 else None
-    return (value.mean(), value.std(), len(value)) if value is not None else (None, None, None)
+    return (round(value.mean(), 8), round(value.std(), 8), len(value)) if value is not None else (None, None, None)
+
+
+def get_cropland_area(country_id: str):
+    lookup = download_lookup(LOOKUP_AREA)
+    area_str = get_table_value(lookup, 'termid', country_id, column_name(SiteSiteType.CROPLAND.value))
+    return fao_str_record_to_array(area_str).mean() if area_str is not None else np.nan

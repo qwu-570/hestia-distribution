@@ -1,12 +1,16 @@
 import os
 from io import BytesIO
+import numpy as np
+import math
 import pandas as pd
 
 from hestia_earth.distribution.log import logger
-from . import is_nonempty_str
+from . import SIGMA_SCALER, get_country_ids, is_nonempty_str
 from .storage import load_from_storage, write_to_storage
+from .fao import get_cropland_area, get_mean_std_per_country_per_product
 
 FOLDER = 'prior_files'
+WEIGHTED_AVG_HEADER = 'total-mean-cov (area weighted)'  # total (woldwiden or regional) average column in prior files
 READ_BY_TYPE = {
     '.pkl': lambda x: pd.read_pickle(x),
     '.csv': lambda x: pd.read_csv(x, na_values='-', index_col=['term.id']),
@@ -52,7 +56,7 @@ def generate_and_save_priors(filepath: str, func):
     return result
 
 
-def get_prior_by_country_by_product(filepath: str, country_id: str, product_id: str):
+def get_prior_by_country_by_product(filepath: str, country_id: str, term_id: str):
     """
     Return prior statistics (means, std and n_years) of FAO yield for one product for one country.
 
@@ -62,7 +66,7 @@ def get_prior_by_country_by_product(filepath: str, country_id: str, product_id: 
         Existing .pkl or .csv file of yield prior data.
     country_id: str
         Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
-    product_id: str
+    term_id: str
         Crop product term `@id` from Hestia glossary, e.g. 'wheatGrain'.
 
     Returns
@@ -73,10 +77,55 @@ def get_prior_by_country_by_product(filepath: str, country_id: str, product_id: 
     df_stats = read_prior_stats(filepath)
 
     country_name = ' '.join(country_id.split('-')[1:])
-    vals = df_stats.loc[product_id, country_id]
+    vals = df_stats.loc[term_id, country_id]
 
     if type(vals) == float:
-        logger.error(f'No result of {product_id} from {country_name}')
+        logger.error(f'No result of {term_id} from {country_name}')
         return None
 
     return [float(v) for v in vals.strip('()').split(',')] if is_nonempty_str(vals) else vals
+
+
+def _weighted_avg_and_cov(values: list, weights: list):
+    weights = weights / sum(weights)
+    average = np.dot(values, weights)
+    variance = np.average((values-average)**2, weights=weights)
+    return (round(average, 8), round(math.sqrt(variance)/average, 8))
+
+
+def _update_stats_with_cov(values: list, cov: float):
+    # (mu, scaled_sigma, n, sigma) = val
+    return [
+        (val[0], max(round(val[0] * cov, 8), val[1]), val[2], val[3]) if val is not None else None for val in values
+    ]
+
+
+def get_countries_priors(term_ids: list, get_fao_func):
+    country_ids = get_country_ids()
+
+    df = pd.DataFrame(columns=country_ids, index=term_ids)
+    world_means = np.empty_like(df.index)
+    area_weights = list(map(get_cropland_area, country_ids))
+
+    for term_index, term_id in enumerate(term_ids):
+        logger.info(f'Processing {term_id}...')
+        means = []
+        weights = []
+        output_values = []
+        for country_index, country_id in enumerate(country_ids):
+            stats = get_mean_std_per_country_per_product(term_id, country_id, get_fao_func)
+            if None not in stats:
+                output_values.append((stats[0], round(stats[1]*SIGMA_SCALER, 8), stats[2], stats[1]))
+                if not np.isnan(area_weights[country_index]):
+                    means.append(stats[0])
+                    weights.append(area_weights[country_index])
+            else:
+                output_values.append(None)
+        world_means[term_index] = _weighted_avg_and_cov(means, weights) if sum(weights) > 0 else np.nan
+        df.loc[term_id, :] = _update_stats_with_cov(output_values, world_means[term_index][1])
+
+    df[WEIGHTED_AVG_HEADER] = world_means.tolist()
+
+    df.index.rename('term.id', inplace=True)
+    logger.info('Processing finished.')
+    return df.dropna(axis=1, how='all').dropna(axis=0, how='all')

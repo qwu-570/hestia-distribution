@@ -10,6 +10,7 @@ from hestia_earth.distribution.prior_fert import (
 
 class_path = 'hestia_earth.distribution.prior_fert'
 fixtures_folder = os.path.join(fixtures_path, 'prior_fert')
+country_ids = ['GADM-AFG', 'GADM-ALB', 'GADM-AUT', 'GADM-COL', 'GADM-GBR']
 
 
 def test_get_fao_fert():
@@ -18,8 +19,8 @@ def test_get_fao_fert():
     assert (val1 == val2).all() == np.True_
 
 
+@patch('hestia_earth.distribution.utils.priors.get_country_ids', return_value=country_ids)
 @patch('hestia_earth.distribution.utils.priors.write_to_storage')
-@patch(f"{class_path}.get_country_ids", return_value=['GADM-AFG', 'GADM-ALB', 'GADM-AUT', 'GADM-COL', 'GADM-GBR'])
 def test_generate_prior_fert_file(*args):
     result = generate_prior_fert_file(overwrite=True)
     expected = read_prior_stats(os.path.join(fixtures_folder, 'result.csv'))
@@ -34,8 +35,8 @@ def read_prior_file(*args):
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-GBR', 'manureDryKgN')
-    assert mu == 166.57699890136718
-    assert sd == 14.47130123217229
+    assert mu == 166.5769989
+    assert sd == 124.21612993
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)

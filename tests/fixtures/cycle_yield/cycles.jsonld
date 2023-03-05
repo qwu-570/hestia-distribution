@@ -26,7 +26,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -130,7 +131,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -234,7 +236,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -351,7 +354,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -455,7 +459,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -559,7 +564,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -663,7 +669,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -767,7 +774,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -856,7 +864,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "products": [
       {
@@ -945,7 +954,8 @@
       "liveAnimals": true,
       "transport": true,
       "waste": true,
-      "@type": "Completeness"
+      "@type": "Completeness",
+      "operations": true
     },
     "inputs": [
       {
