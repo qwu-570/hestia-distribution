@@ -6,6 +6,7 @@ from . import is_nonempty_str
 
 LOOKUP_YIELD = 'region-crop-cropGroupingFaostatProduction-yield.csv'
 LOOKUP_FERTUSE = 'region-inorganicFertiliser-fertilisersUsage.csv'
+LOOKUP_PESTUSE = 'region-crop-pesticidesUsage.csv'
 LOOKUP_AREA = 'region-faostatCroplandArea.csv'
 
 
@@ -92,7 +93,7 @@ def get_fao_yield(country_id: str, product_id: str, n_years: int = 10):
 
 def get_fao_fertuse(country_id: str, fert_id: str, n_years: int = 10):
     """
-    Look up the FAO yield per country per product from the glossary.
+    Look up the FAO fertiliser useage per country from the glossary.
 
     Parameters
     ----------
@@ -111,8 +112,32 @@ def get_fao_fertuse(country_id: str, fert_id: str, n_years: int = 10):
         A 2-D array with years and yield values from FAO yield record, if successful.
     """
     lookup = download_lookup(LOOKUP_FERTUSE)
-    yield_str = get_table_value(lookup, 'termid', country_id, column_name(fert_id))
-    return fao_str_record_to_array(yield_str, np.single, n_years, 1) if is_nonempty_str(yield_str) else None
+    fert_str = get_table_value(lookup, 'termid', country_id, column_name(fert_id))
+    return fao_str_record_to_array(fert_str, np.single, n_years, 1) if is_nonempty_str(fert_str) else None
+
+
+def get_fao_pestuse(country_id: str, pest_col_name: str = 'Pesticides (total)', n_years: int = 10):
+    """
+    Look up the FAO pesticide useage per country from the glossary.
+
+    Parameters
+    ----------
+    country_id: str
+        Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
+    pest_col_name: str
+        Column name of the pesticide use data, default 'Pesticides (total)'
+    n_years: int
+        Only fecth the latest N year of data, it will be restricted to any integer between 0 and 70.
+
+    Returns
+    -------
+    nunpy.array or None
+        A 2-D array with years and yield values from FAO yield record, if successful.
+    """
+    lookup = download_lookup(LOOKUP_PESTUSE)
+    col_name = column_name(pest_col_name).replace('(', '').replace(')', '')
+    output_str = get_table_value(lookup, 'termid', country_id, col_name)
+    return fao_str_record_to_array(output_str, np.single, n_years, 1) if is_nonempty_str(output_str) else None
 
 
 def get_mean_std_per_country_per_product(term_id: str, country_id: str, get_fao_func):

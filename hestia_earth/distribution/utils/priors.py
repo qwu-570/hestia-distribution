@@ -32,7 +32,7 @@ def read_prior_stats(filepath: str):
 
 def generate_and_save_priors(filepath: str, func):
     """
-    Return all prior statistics (means, std and n_years) of FAO fertiliser use from a CSV file.
+    Return all prior statistics (means, std and n_years) of FAO data from a CSV file.
     If prior file exisits, prior data will be read in; otherwise, generate priors and store into filepath path.
 
     Parameters
@@ -58,7 +58,7 @@ def generate_and_save_priors(filepath: str, func):
 
 def get_prior_by_country_by_product(filepath: str, country_id: str, term_id: str):
     """
-    Return prior statistics (means, std and n_years) of FAO yield for one product for one country.
+    Return prior statistics (means, std and n_years) of FAO prior for one product for one country.
 
     Parameters
     ----------
