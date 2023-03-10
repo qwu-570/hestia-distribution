@@ -9,6 +9,7 @@ from hestia_earth.distribution.prior_pest import (
 
 class_path = 'hestia_earth.distribution.prior_pest'
 fixtures_folder = os.path.join(fixtures_path, 'prior_pest')
+country_ids = ['GADM-AFG', 'GADM-ALB', 'GADM-AUT', 'GADM-COL', 'GADM-GBR']
 
 
 def test_get_fao_pest():
@@ -16,11 +17,10 @@ def test_get_fao_pest():
     assert len(val[0]) == 4
 
 
+@patch('hestia_earth.distribution.utils.priors.get_country_ids', return_value=country_ids)
 @patch('hestia_earth.distribution.utils.priors.write_to_storage')
-@patch(f"{class_path}.get_country_ids", return_value=['GADM-AFG', 'GADM-ALB', 'GADM-AUT', 'GADM-COL', 'GADM-GBR'])
 def test_generate_prior_pest_file(*args):
     result = generate_prior_pest_file(overwrite=True)
-    result.to_csv(os.path.join(fixtures_folder, 'result.csv'))
     expected = read_prior_stats(os.path.join(fixtures_folder, 'result.csv'))
     assert result.to_csv() == expected.to_csv()
 
@@ -33,8 +33,8 @@ def read_prior_file(*args):
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-GBR')
-    assert mu == 2.9825000166893005
-    assert sd == 0.9482281660508615
+    assert mu == 2.98250002
+    assert sd == 0.94822817
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)

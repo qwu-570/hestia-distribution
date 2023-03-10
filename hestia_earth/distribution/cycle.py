@@ -17,6 +17,7 @@ FERTILISER_TERM_TYPES = [
     TermTermType.ORGANICFERTILISER.value,
     TermTermType.INORGANICFERTILISER.value
 ]
+PESTICIDE_COLUMN = 'pesticideUnspecifiedAi'  # 'Total pesticides (kg active ingredient)'
 
 
 def get_input_group(input: dict):
