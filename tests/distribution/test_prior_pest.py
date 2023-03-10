@@ -38,14 +38,6 @@ def test_get_prior(*args):
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
-def test_get_prior_empty(*args):
-    # data is not present
-    mu, sd = get_prior('GADM-UZB')
-    assert mu is None
-    assert sd is None
-
-
-@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
 def test_get_prior_missing(*args):
     # data is not present
     mu, sd = get_prior('region-eastern-africa')

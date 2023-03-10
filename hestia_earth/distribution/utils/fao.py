@@ -116,7 +116,7 @@ def get_fao_fertuse(country_id: str, fert_id: str, n_years: int = 10):
     return fao_str_record_to_array(fert_str, np.single, n_years, 1) if is_nonempty_str(fert_str) else None
 
 
-def get_fao_pestuse(country_id: str, pest_col_name: str = 'Pesticides (total)', n_years: int = 10):
+def get_fao_pestuse(country_id: str, pest_col_name: str, n_years: int = 10):
     """
     Look up the FAO pesticide useage per country from the glossary.
 
@@ -125,7 +125,7 @@ def get_fao_pestuse(country_id: str, pest_col_name: str = 'Pesticides (total)', 
     country_id: str
         Region `@id` from Hestia glossary, e.g. 'GADM-GBR', or 'region-south-america'.
     pest_col_name: str
-        Column name of the pesticide use data, default 'Pesticides (total)'
+        Column name of the pesticide use data.
     n_years: int
         Only fecth the latest N year of data, it will be restricted to any integer between 0 and 70.
 
