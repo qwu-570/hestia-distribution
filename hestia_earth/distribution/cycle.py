@@ -1,8 +1,10 @@
 from functools import reduce
 import pandas as pd
+import numpy as np
 from hestia_earth.schema import TermTermType
 from hestia_earth.utils.model import find_primary_product
 from hestia_earth.utils.tools import list_sum, list_average, flatten
+from hestia_earth.utils.api import download_hestia
 
 INDEX_COLUMN = 'cycle.id'
 YIELD_COLUMN = 'Grain yield (kg/ha)'
@@ -34,7 +36,40 @@ def _group_inputs(inputs: list):
     return exec
 
 
-def group_cycle_inputs(cycle: dict):
+def _sum_input_values(inputs: list, percentages: list = []):
+    vals = flatten([input.get('value', []) for input in inputs])
+    return list_sum(vals, 0) if not percentages else np.dot(vals, percentages)
+
+
+def _pct_activate_ingredients(brand_name: str):
+    name = download_hestia(brand_name, 'Term')
+    return list_sum([i.get('value') for i in name.get('defaultProperties', [])
+                     if i.get('term', {}).get('@id') == 'activeIngredient'], 0)
+
+
+def _pesticideBrandNames_per_cycle(cycle: dict):
+    return [
+            i for i in cycle.get('inputs', []) if all([
+                i.get('term', {}).get('termType') == TermTermType.PESTICIDEBRANDNAME.value,
+                list_sum(i.get('value', []), 0) > 0
+            ])
+    ]
+
+
+def _pesticideBrandName_IDs_per_cycle(cycle: dict):
+    brandnames = _pesticideBrandNames_per_cycle(cycle)
+    return [i.get('term', {}).get('@id') for i in brandnames]
+
+
+def _get_totalAI_of_brandnames(cycles: list):
+    pestBrandNames = list(set(flatten([_pesticideBrandName_IDs_per_cycle(c) for c in cycles])))
+    pct_ai = [_pct_activate_ingredients(brand) for brand in pestBrandNames]
+    return {pestBrandNames[i]: pct_ai[i] for i in range(len(pestBrandNames))}
+
+
+def group_cycle_inputs(cycle: dict, brandname_to_ai: dict = {}):
+    brandname_to_ai = brandname_to_ai or _get_totalAI_of_brandnames([cycle])
+
     fertilisers = [
         i for i in cycle.get('inputs', []) if all([
             i.get('term', {}).get('termType') in FERTILISER_TERM_TYPES,
@@ -42,16 +77,30 @@ def group_cycle_inputs(cycle: dict):
         ])
     ]
     fertilisers_values = reduce(_group_inputs(fertilisers), FERTILISER_COLUMNS, {})
+
+    pestAIs = [
+        i for i in cycle.get('inputs', []) if all([
+            i.get('term', {}).get('termType') == TermTermType.PESTICIDEAI.value,
+            list_sum(i.get('value', []), 0) > 0
+        ])
+    ]
+    pestBrandNames = _pesticideBrandNames_per_cycle(cycle)
+    pestAI_percentages = [brandname_to_ai.get(brand_name.get('term', {}).get('@id')) for brand_name in pestBrandNames]
+
     return {
         INDEX_COLUMN: cycle.get('@id'),
         YIELD_COLUMN: list_average((find_primary_product(cycle) or {}).get('value', []), 0),
         **fertilisers_values,
-        'completeness.fertiliser': cycle.get('completeness', {}).get('fertiliser', False)
+        'completeness.fertiliser': cycle.get('completeness', {}).get('fertiliser', False),
+        PESTICIDE_COLUMN: _sum_input_values(pestAIs) + _sum_input_values(pestBrandNames, pestAI_percentages),
+        'completeness.pesticidesAntibiotics': cycle.get('completeness', {}).get('pesticidesAntibiotics', False)
     }
 
 
 def cycle_yield_distribution(cycles: list):
-    values = list(map(group_cycle_inputs, cycles))
+    dict_brandname_to_ai = _get_totalAI_of_brandnames(cycles)
+
+    values = list(map(lambda c: group_cycle_inputs(c, dict_brandname_to_ai), cycles))
     # in case there are no values, we should still set the columns
     columns = group_cycle_inputs({}).keys()
     return pd.DataFrame.from_records(values, index=[INDEX_COLUMN], columns=columns)

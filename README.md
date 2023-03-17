@@ -57,7 +57,12 @@ or to generate the fertiliser usage:
 python generate_posterior_fert.py --country-id="GADM-GBR"
 ```
 
-Note: both commands above will update the same CSV file so they must not be run **at the same time**.
+or to generate the pesticide usage:
+```
+python generate_posterior_pest.py --country-id="GADM-GBR"
+```
+
+Note: all commands above will update the same CSV file so they must not be run **at the same time**.
 
 ### Plotting
 

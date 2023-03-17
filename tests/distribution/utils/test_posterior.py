@@ -174,3 +174,55 @@ def test_update_all_post_data_fert(*args):
     expected_file = os.path.join(fixtures_path, 'posterior', 'posterior_GADM-COL_fert.csv')
     expected = pd.read_csv(expected_file, na_values='', index_col=INDEX_COLUMN)
     assert result.to_csv() == expected.to_csv()
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_pest'))
+def test_get_post_pest(*args):
+    mu, sd = get_post_data('GADM-FRA', 'wheatGrain', 'pesticideUnspecifiedAi')
+    assert mu == 3.6059554382401617
+    assert sd == 1.385982863042881
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_pest'))
+def test_get_post_pest_missing(*args):
+    mu, sd = get_post_data('GADM-CHN', 'genericCropSeed', 'pesticideUnspecifiedAi')
+    assert mu is None
+    assert sd is None
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_pest'))
+def test_get_post_pest_empty(*args):
+    mu, sd = get_post_data('GADM-FRA', 'bananaFruit', 'pesticideUnspecifiedAi')
+    assert mu is None
+    assert sd is None
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_json('posterior_pest'))
+@patch(f"{class_path}.file_exists", return_value=True)
+def test_get_post_ensemble_data_pest(*args):
+    mu_ensemble, sd_ensemble = get_post_ensemble_data('GADM-FRA', 'wheatGrain',
+                                                      'pesticideUnspecifiedAi',
+                                                      generate_prior=fake_generate_prior_file('posterior_pest'))
+    assert len(mu_ensemble) == 4
+    assert len(sd_ensemble) == 4
+
+
+@patch(f"{class_path}.generate_likl_file", side_effect=fake_generate_likl_file('posterior_pest'))
+@patch(f"{class_path}.write_to_storage")
+@patch(f"{class_path}.file_exists", return_value=False)
+def test_get_post_ensemble_data_pest_missing(*args):
+    mu_ensemble, sd_ensemble = get_post_ensemble_data('GADM-CHN', 'soybeanSeedWhole',
+                                                      'pesticideUnspecifiedAi',
+                                                      generate_prior=fake_generate_prior_file('posterior_pest'))
+    assert len(mu_ensemble) == 0
+    assert len(sd_ensemble) == 0
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_json('posterior_pest'))
+@patch(f"{class_path}.file_exists", return_value=True)
+def test_get_post_ensemble_data_pest_empty(*args):
+    mu_ensemble, sd_ensemble = get_post_ensemble_data('GADM-FRA', 'bananaFruit',
+                                                      'pesticideUnspecifiedAi',
+                                                      generate_prior=fake_generate_prior_file('posterior_pest'))
+    assert len(mu_ensemble) == 0
+    assert len(sd_ensemble) == 0

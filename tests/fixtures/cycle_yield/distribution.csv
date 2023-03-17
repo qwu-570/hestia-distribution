@@ -1,11 +1,11 @@
-cycle.id,Grain yield (kg/ha),Nitrogen (kg N),Phosphorus (kg P2O5),Potassium (kg K2O),Magnesium (kg Mg),completeness.fertiliser
-zk2zj1l7oc7-,7288.0,192.0,0,0,0,False
-b-q0ahoqmads,8247.0,288.0,0,0,0,False
-mo7gcz_yp_tu,8254.0,361.0,0,0,0,False
-q7shnqwetcit,3535.0,48.0,0,0,0,False
-wbwvqsn_ou_q,7710.0,240.0,0,0,0,False
-bhz-zh4tmsaj,5160.0,96.0,0,0,0,False
-1dzvcw818brh,6321.0,114.0,0,0,0,False
-8alk_tsvft57,1082.0,0.0,0,0,0,False
-pumtm6xfblfn,1161.0,0.0,0,0,0,False
-b0qzkxiewbcl,7732.0,206.0,0,0,0,True
+cycle.id,Grain yield (kg/ha),Nitrogen (kg N),Phosphorus (kg P2O5),Potassium (kg K2O),Magnesium (kg Mg),completeness.fertiliser,pesticideUnspecifiedAi,completeness.pesticidesAntibiotics
+zk2zj1l7oc7-,7288.0,192.0,0,0,0,False,0,False
+b-q0ahoqmads,8247.0,288.0,0,0,0,False,0,False
+mo7gcz_yp_tu,8254.0,361.0,0,0,0,False,0,False
+q7shnqwetcit,3535.0,48.0,0,0,0,False,0,False
+wbwvqsn_ou_q,7710.0,240.0,0,0,0,False,0,False
+bhz-zh4tmsaj,5160.0,96.0,0,0,0,False,0,False
+1dzvcw818brh,6321.0,114.0,0,0,0,False,0,False
+8alk_tsvft57,1082.0,0.0,0,0,0,False,0,False
+pumtm6xfblfn,1161.0,0.0,0,0,0,False,0,False
+b0qzkxiewbcl,7732.0,206.0,0,0,0,True,0,False
