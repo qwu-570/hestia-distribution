@@ -1009,7 +1009,7 @@
     "completeness": {
       "fertiliser": true,
       "soilAmendments": true,
-      "pesticidesAntibiotics": true,
+      "pesticidesAntibiotics": false,
       "water": true,
       "electricityFuel": true,
       "products": true,

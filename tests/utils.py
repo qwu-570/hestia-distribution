@@ -29,5 +29,5 @@ def remove_file(fixtures_file: str):
 
 
 def round_df_column(df, col):
-    df[col] = df[col].apply(lambda x: round(x, 0))
+    df[col] = df[col].apply(lambda x: int(round(x, 0)))
     return df

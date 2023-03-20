@@ -12,7 +12,7 @@ from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS, PE
 from hestia_earth.distribution.likelihood import generate_likl_file
 from .storage import file_exists, load_from_storage, write_to_storage
 from .cycle import get_input_ids
-from . import df_to_csv_buffer, get_stats_from_df
+from . import df_to_csv_buffer, get_stats_from_df, drop_incomplete_cycles
 
 FOLDER = 'posterior_files'
 INDEX_COLUMN = 'term.id'
@@ -54,7 +54,7 @@ def posterior_by_country(df_prior: pd.DataFrame, data, country_id: str, term_id:
             return sample
 
 
-def _find_matching_column(term_id: str):
+def _related_columns_only(term_id: str):
     term = download_hestia(term_id)
     col_name = TERM_TYPE_TO_COLUMN[term.get('termType')]
     if col_name == YIELD_COLUMN:
@@ -82,7 +82,8 @@ def _write_post(country_id: str, product_id: str, term_id: str, filepath: str, d
         # make sure we don't load prior file muliple times when generating all posteriors
         _df_prior = generate_prior() if df_prior is None else df_prior
         term_id = product_id if term_id == '' else term_id
-        likl_data = df_likl[_find_matching_column(term_id)]
+        # return data with related columns only, and drop incomplete cycles
+        likl_data = drop_incomplete_cycles(df_likl[_related_columns_only(term_id)])
         posterior_data = posterior_by_country(_df_prior, likl_data, country_id, term_id)
         if posterior_data is not None:
             data['posterior']['mu'] = posterior_data['posterior']['mu'].to_dict()['data']
