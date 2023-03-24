@@ -45,8 +45,9 @@ def posterior_by_country(df_prior: pd.DataFrame, data, country_id: str, term_id:
 
     if sigma_country > 0:
         with pm.Model():
-            pm.TruncatedNormal('mu', mu=mu_country, sigma=sigma_country, lower=0)
-            pm.HalfNormal('sd', sigma=sigma_country)
+            mu = pm.TruncatedNormal('mu', mu=mu_country, sigma=sigma_country, lower=0)
+            sd = pm.HalfNormal('sd', sigma=sigma_country)
+            pm.Normal("obs", mu=mu, sigma=sd, observed=data)
 
             sample = pm.sample(n_sample*2, tune=n_sample, cores=4)
             sample.extend(pm.sample_posterior_predictive(sample))
