@@ -1,6 +1,6 @@
 from unittest.mock import patch
 import os
-from tests.utils import fixtures_path
+from tests.utils import fixtures_path, fake_read_prior_file
 from hestia_earth.distribution.utils.priors import read_prior_stats
 
 from hestia_earth.distribution.prior_irrigation import (
@@ -18,6 +18,7 @@ def test_get_fao_irrigated():
 
 
 @patch('hestia_earth.distribution.utils.priors.get_country_ids', return_value=country_ids)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_irrigation'))
 @patch('hestia_earth.distribution.utils.priors.write_to_storage')
 def test_generate_prior_irrigation_file(*args):
     result = generate_prior_irrigation_file(overwrite=True)
@@ -25,19 +26,14 @@ def test_generate_prior_irrigation_file(*args):
     assert result.to_csv() == expected.to_csv()
 
 
-def read_prior_file(*args):
-    with open(os.path.join(fixtures_folder, 'result.csv'), 'rb') as f:
-        return f.read()
-
-
-@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_irrigation'))
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-ALB')
     assert mu == 3169.22878087
     assert sd == 3636.40939084
 
 
-@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_irrigation'))
 def test_get_prior_missing(*args):
     # data is not present
     mu, sd = get_prior('GADM-FRA')
@@ -45,7 +41,7 @@ def test_get_prior_missing(*args):
     assert sd is None
 
 
-@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_irrigation'))
 def test_get_prior_empty(*args):
     # data is not present
     mu, sd = get_prior('GADM-CHN')

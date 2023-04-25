@@ -1,7 +1,7 @@
 from unittest.mock import patch
 import os
 import numpy as np
-from tests.utils import fixtures_path
+from tests.utils import fixtures_path, fake_read_prior_file
 from hestia_earth.distribution.utils.priors import read_prior_stats
 from hestia_earth.distribution.utils import get_country_ids
 
@@ -15,6 +15,7 @@ country_ids = ['GADM-AFG', 'GADM-ALB', 'GADM-BDI', 'GADM-COL', 'GADM-GBR']
 
 
 @patch('hestia_earth.distribution.utils.priors.get_country_ids', return_value=country_ids)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_yield'))
 @patch('hestia_earth.distribution.utils.priors.write_to_storage')
 @patch(f"{class_path}.get_product_ids", return_value=['bananaFruit', 'wheatGrain'])
 def test_generate_prior_yield_file(*args):
@@ -23,19 +24,14 @@ def test_generate_prior_yield_file(*args):
     assert result.to_csv() == expected.to_csv()
 
 
-def read_prior_file(*args):
-    with open(os.path.join(fixtures_folder, 'result.csv'), 'rb') as f:
-        return f.read()
-
-
-@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_yield'))
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-AFG', 'wheatGrain')
     assert mu == 2064.5
     assert sd == 1558.2709743
 
 
-@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_yield'))
 def test_get_prior_missing(*args):
     # data is empty
     mu, sd = get_prior('GADM-AFG', 'genericCropSeed')
@@ -59,6 +55,6 @@ def prior_density_at_zero(product_id: str):
 
 
 @patch('hestia_earth.distribution.utils.priors.get_country_ids', return_value=country_ids)
-@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_yield'))
 def test_prior_density_at_zero(*args):
     assert prior_density_at_zero('wheatGrain') == 20

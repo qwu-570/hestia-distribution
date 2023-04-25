@@ -19,17 +19,18 @@ def test_get_fao_fert():
     assert (val1 == val2).all() == np.True_
 
 
+def read_prior_file(*args):
+    with open(os.path.join(fixtures_folder, 'result.csv'), 'rb') as f:
+        return f.read()
+
+
 @patch('hestia_earth.distribution.utils.priors.get_country_ids', return_value=country_ids)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
 @patch('hestia_earth.distribution.utils.priors.write_to_storage')
 def test_generate_prior_fert_file(*args):
     result = generate_prior_fert_file(overwrite=True)
     expected = read_prior_stats(os.path.join(fixtures_folder, 'result.csv'))
     assert result.to_csv() == expected.to_csv()
-
-
-def read_prior_file(*args):
-    with open(os.path.join(fixtures_folder, 'result.csv'), 'rb') as f:
-        return f.read()
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)

@@ -1,6 +1,6 @@
 from unittest.mock import patch
 import os
-from tests.utils import fixtures_path
+from tests.utils import fixtures_path, fake_read_prior_file
 from hestia_earth.distribution.utils.priors import read_prior_stats
 
 from hestia_earth.distribution.prior_pest import (
@@ -18,6 +18,7 @@ def test_get_fao_pest():
 
 
 @patch('hestia_earth.distribution.utils.priors.get_country_ids', return_value=country_ids)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_pest'))
 @patch('hestia_earth.distribution.utils.priors.write_to_storage')
 def test_generate_prior_pest_file(*args):
     result = generate_prior_pest_file(overwrite=True)
@@ -25,19 +26,14 @@ def test_generate_prior_pest_file(*args):
     assert result.to_csv() == expected.to_csv()
 
 
-def read_prior_file(*args):
-    with open(os.path.join(fixtures_folder, 'result.csv'), 'rb') as f:
-        return f.read()
-
-
-@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_pest'))
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-GBR')
     assert mu == 2.98250002
     assert sd == 0.94822817
 
 
-@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_pest'))
 def test_get_prior_missing(*args):
     # data is not present
     mu, sd = get_prior('region-eastern-africa')

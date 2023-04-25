@@ -31,3 +31,10 @@ def remove_file(fixtures_file: str):
 def round_df_column(df, col):
     df[col] = df[col].apply(lambda x: int(round(x, 0)))
     return df
+
+
+def fake_read_prior_file(folder: str):
+    def read_file(*args):
+        with open(os.path.join(fixtures_path, folder, 'result.csv'), 'rb') as f:
+            return f.read()
+    return read_file

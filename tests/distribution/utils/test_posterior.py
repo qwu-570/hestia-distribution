@@ -2,7 +2,7 @@ from unittest.mock import patch
 import os
 import json
 import pandas as pd
-from tests.utils import fixtures_path
+from tests.utils import fixtures_path, fake_read_prior_file
 from hestia_earth.distribution.utils.priors import read_prior_stats
 
 from hestia_earth.distribution.utils.posterior import (
@@ -119,6 +119,7 @@ def test_get_post_ensemble_data_fert(*args):
     assert len(sd_ensemble) == 4
 
 
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_fert'))
 @patch(f"{class_path}.generate_likl_file", side_effect=fake_generate_likl_file('posterior_fert'))
 @patch(f"{class_path}.write_to_storage")
 @patch(f"{class_path}.file_exists", return_value=False)
@@ -151,6 +152,7 @@ def fake_get_post_ensemble(folder: str):
     return run
 
 
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_yield'))
 @patch(f"{class_path}.get_post_ensemble_data", side_effect=fake_get_post_ensemble('posterior_yield'))
 @patch(f"{class_path}.get_input_ids", return_value=[])
 @patch(f"{class_path}.load_from_storage", return_value=None)
@@ -164,6 +166,7 @@ def test_update_all_post_data_yield(*args):
     assert result.to_csv() == expected.to_csv()
 
 
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_fert'))
 @patch(f"{class_path}.get_post_ensemble_data", side_effect=fake_get_post_ensemble('posterior_fert'))
 @patch(f"{class_path}.load_from_storage", return_value=None)
 @patch(f"{class_path}.write_to_storage")
