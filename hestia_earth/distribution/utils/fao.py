@@ -8,6 +8,8 @@ LOOKUP_YIELD = 'region-crop-cropGroupingFaostatProduction-yield.csv'
 LOOKUP_FERTUSE = 'region-inorganicFertiliser-fertilisersUsage.csv'
 LOOKUP_PESTUSE = 'region-crop-pesticidesUsage.csv'
 LOOKUP_AREA = 'region-faostatCroplandArea.csv'
+LOOKUP_IRRIGATED = 'region-irrigated.csv'
+LOOKUP_WATER = 'region-irrigationWaterWithdrawal.csv'
 
 
 def get_FAO_crop_name(product_id: str):
@@ -138,6 +140,51 @@ def get_fao_pestuse(country_id: str, pest_col_name: str, n_years: int = 10):
     col_name = column_name(pest_col_name).replace('(', '').replace(')', '')
     output_str = get_table_value(lookup, 'termid', country_id, col_name)
     return fao_str_record_to_array(output_str, np.single, n_years, 1) if is_nonempty_str(output_str) else None
+
+
+def _pad_fao_array(series1: np.array, series2: np.array):
+    # inputs should be 2D arrays following the FAO returned value format, i.e. [years, values]
+    if (series1 is not None) and (series2 is not None):
+
+        series1 = np.array(series1)
+        series2 = np.array(series2)
+
+        if len(series1[0]) < len(series2[0]):
+            output_1d = np.pad(series1[1], (len(series2[0])-len(series1[0]), 0), mode='edge')
+            return np.vstack([series2[0], output_1d, series2[1]])
+        elif len(series1[0]) > len(series2[0]):
+            output_1d = np.pad(series2[1], (len(series1[0])-len(series2[0]), 0), mode='edge')
+            return np.vstack([series1[0], series1[1], output_1d])
+        else:
+            return np.vstack([series1[0], series1[1], series2[1]])  # years, value1s, value2s
+    else:
+        return [np.nan, np.nan, np.nan]
+
+
+def get_fao_irrigation(country_id: str, n_years: int = 10):
+
+    def _get_irrigation_rates(irrigation_column: str = 'Irrigation water withdrawal',
+                              landarea_column: str = 'cropland irrigated'):
+        water_str = get_table_value(lookup_water, 'termid', country_id, column_name(irrigation_column))
+        water = fao_str_record_to_array(water_str, n_years=n_years, scaler=1e-9) if is_nonempty_str(water_str) else None
+
+        land_str = get_table_value(lookup_irrigated_land, 'termid', country_id, column_name(landarea_column))
+        land = fao_str_record_to_array(land_str, n_years=n_years, scaler=0.001) if is_nonempty_str(land_str) else None
+        year_water_land = _pad_fao_array(water, land)
+
+        return year_water_land[0], year_water_land[1] / year_water_land[2]
+
+    lookup_irrigated_land = download_lookup(LOOKUP_IRRIGATED)
+    lookup_water = download_lookup(LOOKUP_WATER)
+
+    irri_columns = ['Irrigation water withdrawal', 'Agricultural water withdrawal',
+                    'Total freshwater withdrawal', 'Total water withdrawal']
+    land_columns = ['cropland irrigated', 'agriculture irrigated', 'all irrigated',
+                    'cropland', 'agriculture']
+
+    rates = [_get_irrigation_rates(ir, land) for ir in irri_columns for land in land_columns]
+
+    return next((r for r in rates if type(r[0]) == np.ndarray), [])
 
 
 def get_mean_std_per_country_per_product(term_id: str, country_id: str, get_fao_func):

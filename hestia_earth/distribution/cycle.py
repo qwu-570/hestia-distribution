@@ -20,6 +20,7 @@ FERTILISER_TERM_TYPES = [
     TermTermType.INORGANICFERTILISER.value
 ]
 PESTICIDE_COLUMN = 'pesticideUnspecifiedAi'  # 'Total pesticides (kg active ingredient)'
+IRRIGATION_COLUMN = 'waterSourceUnspecified'  # 'Total water inputs (m3 / ha)'
 
 
 def get_input_group(input: dict):

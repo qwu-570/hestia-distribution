@@ -114,7 +114,7 @@ def get_countries_priors(term_ids: list, get_fao_func):
         output_values = []
         for country_index, country_id in enumerate(country_ids):
             stats = get_mean_std_per_country_per_product(term_id, country_id, get_fao_func)
-            if None not in stats:
+            if None not in stats and not np.isnan(stats[0]) and not np.isinf(stats[0]):
                 output_values.append((stats[0], round(stats[1]*SIGMA_SCALER, 8), stats[2], stats[1]))
                 if not np.isnan(area_weights[country_index]):
                     means.append(stats[0])
