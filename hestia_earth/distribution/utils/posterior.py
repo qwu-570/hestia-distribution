@@ -10,9 +10,9 @@ from hestia_earth.utils.lookup import download_lookup
 from hestia_earth.distribution.log import logger
 from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN
 from hestia_earth.distribution.likelihood import generate_likl_file
+from . import NO_VALUE, df_to_csv_buffer, get_stats_from_df, drop_incomplete_cycles
 from .storage import file_exists, load_from_storage, write_to_storage
 from .cycle import get_input_ids
-from . import df_to_csv_buffer, get_stats_from_df, drop_incomplete_cycles
 
 FOLDER = 'posterior_files'
 INDEX_COLUMN = 'term.id'
@@ -119,7 +119,7 @@ def get_esemble_means(mu_ensemble: list, sd_ensemble: list):
     return (np.array(mu_ensemble).mean(), np.array(sd_ensemble).mean()) if all([
         len(mu_ensemble) > 0,
         len(sd_ensemble) > 0
-    ]) else None
+    ]) else np.nan
 
 
 def get_index_range(values: list, index: list): return values or list(range(len(index)))
@@ -175,8 +175,8 @@ def update_all_post_data(
                 data = get_esemble_means(mu_ensemble, sd_ensemble)
             except KeyError:
                 # data on product or country or input does not exist
-                data = None
-            df.loc[product_id, column] = data
+                data = np.nan
+            df.loc[product_id, column] = str(data) if type(data) != float else NO_VALUE
 
     df.index.rename(INDEX_COLUMN, inplace=True)
     write_to_storage(filepath, df_to_csv_buffer(df))
