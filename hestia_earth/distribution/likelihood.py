@@ -2,7 +2,7 @@ from io import BytesIO
 import pandas as pd
 from hestia_earth.schema import TermTermType
 
-from .utils import df_to_csv_buffer
+from .utils import NO_VALUE, df_to_csv_buffer
 from .utils.storage import file_exists, load_from_storage, write_to_storage
 from .utils.cycle import find_cycles
 from .cycle import INDEX_COLUMN, cycle_yield_distribution
@@ -24,6 +24,7 @@ def _read_likl_file(likl_filename: str):
 def _generate_likl_file(country_id: str, product_id: str, filepath: str, limit: int):
     cycles = find_cycles(country_id, product_id, limit=limit)
     df = cycle_yield_distribution(cycles)
+    df.fillna(NO_VALUE, inplace=True)
     # skip writing when the file exists and the data will not be updated
     should_write_to_storage = not file_exists(filepath) or len(cycles) > 0
     write_to_storage(filepath, df_to_csv_buffer(df)) if should_write_to_storage else None

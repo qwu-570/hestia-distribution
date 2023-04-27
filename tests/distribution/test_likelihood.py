@@ -33,8 +33,7 @@ def test_generate_likl_file(*args):
 
     expected = pd.read_csv(os.path.join(fixtures_folder, 'result.csv'), index_col=0)
     result = generate_likl_file(country_id, product_id)
-    round_df_column(result, 'Grain yield (kg/ha)')
-    round_df_column(result, 'Nitrogen (kg N)')
-    round_df_column(result, 'Phosphorus (kg P2O5)')
-    round_df_column(result, 'Potassium (kg K2O)')
+    for col in result.columns:
+        if 'completeness' not in col:
+            round_df_column(result, col)
     assert result.to_csv() == expected.to_csv()
