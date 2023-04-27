@@ -6,6 +6,7 @@ from hestia_earth.utils.lookup import download_lookup
 from hestia_earth.utils.api import find_node
 
 SIGMA_SCALER = 3.0  # Scaler (for standard deviation) value of the prior
+NO_VALUE = '-'
 
 
 def get_product_ids():
@@ -36,7 +37,7 @@ def get_country_ids():
     return list(map(lambda n: n['@id'], terms))
 
 
-def is_nonempty_str(value): return (type(value) in [str, np.str_, np.string_]) and value != ''
+def is_nonempty_str(value): return (type(value) in [str, np.str_, np.string_]) and value != '' and value != NO_VALUE
 
 
 def get_stats_from_df(df, column: str, row_id: str):

@@ -2,7 +2,7 @@ import numpy as np
 from hestia_earth.schema import SiteSiteType
 from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
 
-from . import is_nonempty_str
+from . import NO_VALUE, is_nonempty_str
 
 LOOKUP_YIELD = 'region-crop-cropGroupingFaostatProduction-yield.csv'
 LOOKUP_FERTUSE = 'region-inorganicFertiliser-fertilisersUsage.csv'
@@ -55,7 +55,7 @@ def fao_str_record_to_array(fao_str: str, output_type=np.float32, n_years: int =
     values = [r.split(":") for r in [r for r in fao_str.split(";")]]
 
     for val in values[::-1]:
-        if '-' == val[1]:
+        if NO_VALUE == val[1]:
             values.pop(values.index(val))
 
     n_years = min(max(0, n_years), 70)

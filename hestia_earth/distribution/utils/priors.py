@@ -5,7 +5,7 @@ import math
 import pandas as pd
 
 from hestia_earth.distribution.log import logger
-from . import SIGMA_SCALER, get_country_ids, is_nonempty_str
+from . import SIGMA_SCALER, NO_VALUE, get_country_ids, is_nonempty_str
 from .storage import load_from_storage, write_to_storage
 from .fao import get_cropland_area, get_mean_std_per_country_per_product
 
@@ -13,12 +13,12 @@ FOLDER = 'prior_files'
 WEIGHTED_AVG_HEADER = 'total-mean-cov (area weighted)'  # total (woldwiden or regional) average column in prior files
 READ_BY_TYPE = {
     '.pkl': lambda x: pd.read_pickle(x),
-    '.csv': lambda x: pd.read_csv(x, na_values='-', index_col=['term.id']),
+    '.csv': lambda x: pd.read_csv(x, na_values=NO_VALUE, index_col=['term.id']),
     None: lambda *args: logger.error('Unsupported file type.')
 }
 WRITE_BY_TYPE = {
     '.pkl': lambda df, buffer: df.to_pickle(buffer),
-    '.csv': lambda df, buffer: df.to_csv(buffer, na_rep='-', index=True, index_label='term.id'),
+    '.csv': lambda df, buffer: df.to_csv(buffer, na_rep=NO_VALUE, index=True, index_label='term.id'),
     None: lambda *args: logger.error('Unsupported file type.')
 }
 
@@ -76,7 +76,7 @@ def get_prior_by_country_by_product(filepath: str, country_id: str, term_id: str
     """
     df_stats = read_prior_stats(filepath)
 
-    country_name = ' '.join(country_id.split('-')[1:])
+    country_name = ' '.join(country_id.split(NO_VALUE)[1:])
     vals = df_stats.loc[term_id, country_id]
 
     if type(vals) == float:
@@ -121,8 +121,9 @@ def get_countries_priors(term_ids: list, get_fao_func):
                     weights.append(area_weights[country_index])
             else:
                 output_values.append(None)
-        world_means[term_index] = _weighted_avg_and_cov(means, weights) if sum(weights) > 0 else np.nan
-        df.loc[term_id, :] = _update_stats_with_cov(output_values, world_means[term_index][1])
+        value = _weighted_avg_and_cov(means, weights) if sum(weights) > 0 else np.nan
+        world_means[term_index] = value
+        df.loc[term_id, :] = _update_stats_with_cov(output_values, value[1]) if type(value) != float else np.nan
 
     df[WEIGHTED_AVG_HEADER] = world_means.tolist()
 
