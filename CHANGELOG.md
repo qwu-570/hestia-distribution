@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.11](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.10...v0.0.11) (2023-05-01)
+
+
+### Features
+
+* **distribution:** add prior of irrigation ([bc5c5d2](https://gitlab.com/hestia-earth/hestia-distribution/commit/bc5c5d25b9750c14c599da9052f3ec299b022d63))
+* **distribution:** building pesticide priors ([574dbb3](https://gitlab.com/hestia-earth/hestia-distribution/commit/574dbb3f310b7876ab7db3be35a0c63a92c9bd24))
+* **distribution:** test pesticide priors ([571f1f9](https://gitlab.com/hestia-earth/hestia-distribution/commit/571f1f9c559e381c9eb12cec50d21f45d2caa99c))
+* **distribution:** widen prior by using global variance ([69ee5e1](https://gitlab.com/hestia-earth/hestia-distribution/commit/69ee5e1a3889f9579a6579d7251ac983bf43ccc9))
+* **posterior:** drop cycles where relevant data is incomplete ([eabc6e9](https://gitlab.com/hestia-earth/hestia-distribution/commit/eabc6e9319bdeb4ba7c8ca1c745f23b918293c51))
+* **posterior:** handle pesticides ([ffed8b1](https://gitlab.com/hestia-earth/hestia-distribution/commit/ffed8b1f3f03c558821e0cdfae292458323b67c5))
+
+
+### Bug Fixes
+
+* **cycle:** default to nan when no value ([b873fa8](https://gitlab.com/hestia-earth/hestia-distribution/commit/b873fa8a1be98faa9b66ff553ebf37dbce505de3))
+* **likelihood:** set `-` instead of `0` when no value ([a634871](https://gitlab.com/hestia-earth/hestia-distribution/commit/a634871ecba8639b6ed6739e017e94493a5abc68))
+* **posterior:** add pymc line to update posterior ([a5a75d8](https://gitlab.com/hestia-earth/hestia-distribution/commit/a5a75d8a0fcc5977b975e416777875ba2758a810)), closes [#29](https://gitlab.com/hestia-earth/hestia-distribution/issues/29)
+* **posterior:** handle series when dropping cycles ([0aebdc9](https://gitlab.com/hestia-earth/hestia-distribution/commit/0aebdc98288f947d4ad860584f0b63ea4d471623))
+* **posteriors:** handle `np.nan` values ([9c887f3](https://gitlab.com/hestia-earth/hestia-distribution/commit/9c887f36a581a155699db09b21ae8afbef146dfc))
+* **priors:** handle `np.nan` values ([cc010b4](https://gitlab.com/hestia-earth/hestia-distribution/commit/cc010b462afe8b4866160f7e93d706558b5570ca))
+
 ### [0.0.10](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.9...v0.0.10) (2023-02-13)
 
 ### [0.0.9](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.8...v0.0.9) (2023-02-10)
