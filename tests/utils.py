@@ -28,12 +28,12 @@ def remove_file(fixtures_file: str):
     return os.remove(filepath) if os.path.exists(filepath) else None
 
 
-def _invalid(x):
-    return x == '-' or np.isnan(x)
+def is_empty(value: str):
+    return value == '-' or np.isnan(value)
 
 
 def round_df_column(df, col):
-    df[col] = df[col].apply(lambda x: int(round(x, 0)) if not _invalid(x) else x)
+    df[col] = df[col].apply(lambda x: int(round(x, 0)) if not is_empty(x) else x)
     return df
 
 

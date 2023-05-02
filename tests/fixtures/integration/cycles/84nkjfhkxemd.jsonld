@@ -1,0 +1,86 @@
+{
+  "@id": "84nkjfhkxemd",
+  "@type": "Cycle",
+  "endDate": "1997",
+  "numberOfCycles": 5,
+  "functionalUnit": "1 ha",
+  "description": "Rotation pattern: Linseed, wheat, winter beans, wheat, wheat",
+  "defaultMethodClassification": "physical measurement",
+  "defaultMethodClassificationDescription": "designed experiment for the LINK Integrated Farming Systems (LINK-IFS) Project (1992–1997)",
+  "completeness": {
+    "fertiliser": false,
+    "soilAmendments": false,
+    "pesticidesAntibiotics": true,
+    "water": false,
+    "electricityFuel": false,
+    "products": true,
+    "cropResidue": false,
+    "excreta": true,
+    "other": false,
+    "material": false,
+    "animalFeed": true,
+    "waste": true,
+    "liveAnimals": true,
+    "transport": false,
+    "operations": false,
+    "@type": "Completeness"
+  },
+  "site": {
+    "@id": "tk1p_tgbkig1",
+    "@type": "Site",
+    "country": {
+      "@type": "Term",
+      "termType": "region",
+      "name": "United Kingdom",
+      "@id": "GADM-GBR"
+    }
+  },
+  "products": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "name": "Wheat, grain",
+        "units": "kg",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        8090
+      ],
+      "primary": true,
+      "@type": "Product"
+    }
+  ],
+  "inputs": [
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Inorganic Nitrogen fertiliser, unspecified (kg N)",
+        "termType": "inorganicFertiliser",
+        "@id": "inorganicNitrogenFertiliserUnspecifiedKgN",
+        "units": "kg N"
+      },
+      "value": [
+        117
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Pesticide unspecified (AI)",
+        "termType": "pesticideAI",
+        "@id": "pesticideUnspecifiedAi",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.019710000000000002
+      ],
+      "@type": "Input"
+    }
+  ],
+  "cycleDuration": 365,
+  "name": "Wheat, grain - Cambridgeshire, United Kingdom - 1997 - Rotation pattern: Linseed, whe...",
+  "schemaVersion": "19.0.0",
+  "dataPrivate": true
+}

@@ -1,0 +1,130 @@
+{
+  "@id": "gup5qvns2rmx",
+  "@type": "Cycle",
+  "endDate": "1997",
+  "functionalUnit": "1 ha",
+  "description": "ADAS Terrington, Optimium N rate",
+  "defaultMethodClassification": "physical measurement",
+  "defaultMethodClassificationDescription": "designed experiment",
+  "completeness": {
+    "fertiliser": true,
+    "soilAmendments": false,
+    "pesticidesAntibiotics": true,
+    "water": false,
+    "electricityFuel": false,
+    "products": true,
+    "cropResidue": false,
+    "excreta": true,
+    "other": false,
+    "material": false,
+    "animalFeed": true,
+    "waste": true,
+    "liveAnimals": true,
+    "transport": false,
+    "operations": false,
+    "@type": "Completeness"
+  },
+  "site": {
+    "@id": "noxjjof72i3p",
+    "@type": "Site",
+    "country": {
+      "@type": "Term",
+      "termType": "region",
+      "name": "United Kingdom",
+      "@id": "GADM-GBR"
+    }
+  },
+  "products": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "name": "Wheat, grain",
+        "units": "kg",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        8000
+      ],
+      "variety": "Slejpner",
+      "properties": [
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Dry matter",
+            "termType": "property",
+            "@id": "dryMatter",
+            "units": "%"
+          },
+          "value": 83,
+          "@type": "Property"
+        }
+      ],
+      "primary": true,
+      "@type": "Product"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "name": "Wheat, straw",
+        "units": "kg",
+        "@id": "wheatStraw"
+      },
+      "value": [
+        4800
+      ],
+      "methodClassification": "estimated with assumptions",
+      "methodClassificationDescription": "straw yield assumed to be 0.6 of grain yield",
+      "@type": "Product"
+    }
+  ],
+  "inputs": [
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Ammonium Nitrate (kg N)",
+        "termType": "inorganicFertiliser",
+        "@id": "ammoniumNitrateKgN",
+        "units": "kg N"
+      },
+      "value": [
+        86
+      ],
+      "description": "3 equal splits at late tillering (March), GS 30/31 and GS32",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Tebuconazole",
+        "termType": "pesticideAI",
+        "@id": "CAS-107534-96-3",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.5
+      ],
+      "description": "Folicur; one third of the total dose applied at each of GS32, GS33 and GS39; 250 g/L x 2 L/ ha = 500 g/ha",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Fenpropimorph",
+        "termType": "pesticideAI",
+        "@id": "CAS-67564-91-4",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        1.125
+      ],
+      "description": "Corbel; one third of the total dose applied at each of GS32, GS33 and GS39; 750 g/L x 1.5 L/ ha =  1.125 kg/ha",
+      "@type": "Input"
+    }
+  ],
+  "cycleDuration": 365,
+  "name": "Wheat, grain - King's Lynn and West Norfolk, United Kingdom - 1997 - ADAS Terrington, Optimium N ra...",
+  "schemaVersion": "19.0.0",
+  "dataPrivate": true
+}

@@ -1,0 +1,299 @@
+{
+  "@id": "gfnlecrqnxrp",
+  "@type": "Cycle",
+  "endDate": "2005",
+  "functionalUnit": "1 ha",
+  "description": "Organic production. The farm is located on a sandy loam soil and the same basic equipment (plough, harrow and harvesting).",
+  "defaultMethodClassification": "verified survey data",
+  "defaultMethodClassificationDescription": "All physical data (yields, variable and fixed costs, gross margins, physical data on fertiliser and pesticide treatments and field operations) was obtained from farm records",
+  "completeness": {
+    "fertiliser": true,
+    "soilAmendments": true,
+    "pesticidesAntibiotics": true,
+    "water": true,
+    "electricityFuel": true,
+    "products": true,
+    "cropResidue": false,
+    "excreta": true,
+    "other": true,
+    "material": true,
+    "animalFeed": true,
+    "waste": true,
+    "liveAnimals": true,
+    "transport": true,
+    "operations": true,
+    "@type": "Completeness"
+  },
+  "site": {
+    "@id": "16hfz3unlyng",
+    "@type": "Site",
+    "country": {
+      "@type": "Term",
+      "termType": "region",
+      "name": "United Kingdom",
+      "@id": "GADM-GBR"
+    }
+  },
+  "products": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "name": "Wheat, grain",
+        "units": "kg",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        5600
+      ],
+      "currency": "GBP",
+      "price": 0.202,
+      "description": "marketable crop=5.6t/ha, thus 5.6t/ha x 202£/t = 1131.2£/ha",
+      "primary": true,
+      "@type": "Product"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "name": "Wheat, straw",
+        "units": "kg",
+        "@id": "wheatStraw"
+      },
+      "value": [
+        1200
+      ],
+      "description": "straw",
+      "@type": "Product"
+    }
+  ],
+  "inputs": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "organicFertiliser",
+        "name": "Seamac Gold (kg mass)",
+        "units": "kg",
+        "@id": "seamacGoldKgMass"
+      },
+      "value": [
+        1.332
+      ],
+      "description": "density 1.11 kg/l x 1.2 l/ha",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Copper chloride hydroxide (Cu2Cl(OH)3)",
+        "termType": "pesticideAI",
+        "@id": "CAS-1332-65-6",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.7
+      ],
+      "description": "Cu Oxychlor Org",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Manganese sulphate",
+        "termType": "pesticideAI",
+        "@id": "CAS-10124-55-7",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        16.4
+      ],
+      "description": "Mn Sulph",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Seed",
+        "termType": "other",
+        "@id": "seed",
+        "units": "kg"
+      },
+      "value": [
+        128
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        25.45054945054945
+      ],
+      "description": "1158 MJ/ha",
+      "operation": {
+        "@type": "Term",
+        "name": "Ploughing, machine unspecified",
+        "termType": "operation",
+        "@id": "ploughingMachineUnspecified",
+        "units": "hour"
+      },
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        27.802197802197803
+      ],
+      "description": "Triple harrow & drill (769+248+248 MJ/ha)",
+      "operation": {
+        "@type": "Term",
+        "name": "Harrowing, machine unspecified",
+        "termType": "operation",
+        "@id": "harrowingMachineUnspecified",
+        "units": "hour"
+      },
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        5.032967032967033
+      ],
+      "description": "229 MJ/ha roll",
+      "operation": {
+        "@type": "Term",
+        "termType": "operation",
+        "name": "Soil decompaction, with chisel and roller",
+        "units": "hour",
+        "@id": "soilDecompactionWithChiselAndRoller"
+      },
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        10.901098901098901
+      ],
+      "description": "496 MJ/ha 2 x einbock tine",
+      "operation": {
+        "@type": "Term",
+        "termType": "operation",
+        "name": "Weeding, with vibrating tine",
+        "units": "hour",
+        "@id": "weedingWithVibratingTine"
+      },
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        12.857142857142858
+      ],
+      "description": "3 x sprays 220l (585 MJ/ha )",
+      "operation": {
+        "@type": "Term",
+        "termType": "operation",
+        "name": "Fertilising, with sprayer",
+        "units": "hour",
+        "@id": "fertilisingWithSprayer"
+      },
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        5.450549450549451
+      ],
+      "description": "Vibroflex culti 248 MJ/ha",
+      "operation": {
+        "@type": "Term",
+        "name": "Cultivator use, operation unspecified",
+        "termType": "operation",
+        "@id": "cultivatorUseOperationUnspecified",
+        "units": "hour"
+      },
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        17.274725274725274
+      ],
+      "description": "786 MJ/ha combine",
+      "operation": {
+        "@type": "Term",
+        "name": "Harvesting crops, with combine harvester",
+        "termType": "operation",
+        "@id": "harvestingCropsWithCombineHarvester",
+        "units": "hour"
+      },
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        12.307692307692308
+      ],
+      "description": "560 MJ/ha disc+press",
+      "operation": {
+        "@type": "Term",
+        "name": "Mowing, with disc mower",
+        "termType": "operation",
+        "@id": "mowingWithDiscMower",
+        "units": "hour"
+      },
+      "@type": "Input"
+    }
+  ],
+  "cycleDuration": 365,
+  "name": "Wheat, grain - Lincolnshire, United Kingdom - 2005 - Organic production. The farm i...",
+  "schemaVersion": "18.1.0",
+  "dataPrivate": true
+}

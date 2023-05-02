@@ -32,6 +32,8 @@
     "@hestia-earth/json-schema": "^17.2.0",
     "@hestia-earth/schema": "^17.2.0",
     "@hestia-earth/schema-validation": "^17.2.0",
+    "axios": "^1.4.0",
+    "dotenv": "^16.0.3",
     "husky": "^4.3.8",
     "standard-version": "^9.5.0"
   },

@@ -1,0 +1,600 @@
+{
+  "@id": "banjvplnp-al",
+  "@type": "Cycle",
+  "startDate": "2005-08-02",
+  "startDateDefinition": "sowing date",
+  "endDate": "2007-03-14",
+  "functionalUnit": "1 ha",
+  "description": "Field #2 at Heygates Farm, Norfolk, UK, from which grain was used for Wheat Based Foam (WBF) manufacture.",
+  "defaultMethodClassification": "physical measurement",
+  "defaultMethodClassificationDescription": "Field operation data at Heygates",
+  "completeness": {
+    "fertiliser": true,
+    "soilAmendments": true,
+    "pesticidesAntibiotics": true,
+    "water": true,
+    "electricityFuel": true,
+    "products": true,
+    "cropResidue": false,
+    "excreta": true,
+    "other": false,
+    "material": true,
+    "animalFeed": true,
+    "waste": false,
+    "liveAnimals": true,
+    "transport": false,
+    "operations": true,
+    "@type": "Completeness"
+  },
+  "site": {
+    "@id": "9bo37jqnqvf1",
+    "@type": "Site",
+    "country": {
+      "@type": "Term",
+      "termType": "region",
+      "name": "United Kingdom",
+      "@id": "GADM-GBR"
+    }
+  },
+  "products": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "name": "Wheat, grain",
+        "units": "kg",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        8600
+      ],
+      "source": {
+        "@id": "hie1yidutg0r",
+        "@type": "Source"
+      },
+      "description": "no grain retianed for use as seed",
+      "properties": [
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Crude protein content",
+            "termType": "property",
+            "@id": "crudeProteinContent",
+            "units": "%"
+          },
+          "value": 10.644749999999998,
+          "@type": "Property"
+        },
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Dry matter",
+            "termType": "property",
+            "@id": "dryMatter",
+            "units": "%"
+          },
+          "value": 85.5,
+          "@type": "Property"
+        },
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Starch content",
+            "termType": "property",
+            "@id": "starchContent",
+            "units": "%"
+          },
+          "value": 71.73450000000001,
+          "@type": "Property"
+        },
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Dietary fibre content",
+            "termType": "property",
+            "@id": "dietaryFibreContent",
+            "units": "%"
+          },
+          "value": 1.5219,
+          "@type": "Property"
+        },
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Ash content",
+            "termType": "property",
+            "@id": "ashContent",
+            "units": "%"
+          },
+          "value": 0.7695000000000001,
+          "@type": "Property"
+        },
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Carbon content",
+            "termType": "property",
+            "@id": "carbonContent",
+            "units": "%"
+          },
+          "value": 39.25305,
+          "@type": "Property"
+        }
+      ],
+      "primary": true,
+      "@type": "Product"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Discarded crop, incorporated",
+        "termType": "cropResidue",
+        "@id": "discardedCropIncorporated",
+        "units": "kg dry matter"
+      },
+      "value": [
+        4000
+      ],
+      "description": "Average across 6 fields; 100% incorperated into the fields",
+      "@type": "Product"
+    }
+  ],
+  "inputs": [
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Inorganic Nitrogen fertiliser, unspecified (kg N)",
+        "termType": "inorganicFertiliser",
+        "@id": "inorganicNitrogenFertiliserUnspecifiedKgN",
+        "units": "kg N"
+      },
+      "value": [
+        218.2
+      ],
+      "description": "applied on DOY 25, 80 and 119 according to Fig 1a; however, amount unspecified for each application",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Inorganic Phosphorus fertiliser, unspecified (kg P2O5)",
+        "termType": "inorganicFertiliser",
+        "@id": "inorganicPhosphorusFertiliserUnspecifiedKgP2O5",
+        "units": "kg P2O5"
+      },
+      "value": [
+        0
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Inorganic Potassium fertiliser, unspecified (kg K2O)",
+        "termType": "inorganicFertiliser",
+        "@id": "inorganicPotassiumFertiliserUnspecifiedKgK2O",
+        "units": "kg K2O"
+      },
+      "value": [
+        0
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Inorganic Sulphur fertiliser, unspecified (kg S)",
+        "termType": "inorganicFertiliser",
+        "@id": "inorganicSulphurFertiliserUnspecifiedKgS",
+        "units": "kg S"
+      },
+      "value": [
+        9.600000000000001
+      ],
+      "description": "24.0 kg/ha SO3 (32/80)",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Inorganic Magnesium fertiliser, unspecified (kg Mg)",
+        "termType": "inorganicFertiliser",
+        "@id": "inorganicMagnesiumFertiliserUnspecifiedKgMg",
+        "units": "kg Mg"
+      },
+      "value": [
+        0
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Agricultural limestone",
+        "termType": "soilAmendment",
+        "@id": "agriculturalLimestone",
+        "units": "kg CaCO3"
+      },
+      "value": [
+        0
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        31.45
+      ],
+      "operation": {
+        "@type": "Term",
+        "name": "Ploughing, machine unspecified",
+        "termType": "operation",
+        "@id": "ploughingMachineUnspecified",
+        "units": "hour"
+      },
+      "description": "37 L/ha x density 0.85 kg/L, Table 3.9",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Seed",
+        "termType": "other",
+        "@id": "seed",
+        "units": "kg"
+      },
+      "value": [
+        215
+      ],
+      "methodClassification": "estimated with assumptions",
+      "methodClassificationDescription": "Williams et al., 2006",
+      "transport": [
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Freight, lorry, light commercial vehicle",
+            "termType": "transport",
+            "@id": "freightLorryLightCommercialVehicle",
+            "units": "tkm"
+          },
+          "value": 3.6292,
+          "returnLegIncluded": false,
+          "description": "Transportation of inputs for 1 kg wheat grain (Table 3.12): 0.422 kg km seed",
+          "@type": "Transport"
+        }
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diflufenican",
+        "termType": "pesticideAI",
+        "@id": "CAS-83164-33-4",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.503
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Pendimethalin",
+        "termType": "pesticideAI",
+        "@id": "CAS-40487-42-1",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.601
+      ],
+      "description": "Stomp",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Pinoxaden",
+        "termType": "pesticideAI",
+        "@id": "CAS-243973-20-8",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.006065999999999999
+      ],
+      "description": "Axial: 0.03 kg/ha for 20.22% of area treated",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Florasulam",
+        "termType": "pesticideAI",
+        "@id": "CAS-145701-23-1",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.00017103414634146342
+      ],
+      "description": "Gf-184 (Florasulam/Fluroxypyr 2.5:100): 0.094 kg/ha for 7.46% of area treated",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Fluroxypyr-meptyl",
+        "termType": "pesticideAI",
+        "@id": "CAS-81406-37-3",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.0068413658536585365
+      ],
+      "description": "Gf-184 (Florasulam/Fluroxypyr 2.5:100): 0.094 kg/ha for 7.46% of area treated",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Metsulphuron-methyl",
+        "termType": "pesticideAI",
+        "@id": "CAS-74223-64-6",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.0018508000000000003
+      ],
+      "description": "Ally Max Sx (metsulfuron-methyl/tribenuron methyl 1:1): 0.004 kg/ha for 92.54% area treated",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Tribenuron-methyl",
+        "termType": "pesticideAI",
+        "@id": "CAS-101200-48-0",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.0018508000000000003
+      ],
+      "description": "Ally Max Sx (metsulfuron-methyl/tribenuron methyl 1:1): 0.004 kg/ha for 92.54% area treated",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Glyphosate",
+        "termType": "pesticideAI",
+        "@id": "CAS-1071-83-6",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.4997475
+      ],
+      "description": "1.503 kg/ha for 33.25% area treated",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "lambda-Cyhalothrin",
+        "termType": "pesticideAI",
+        "@id": "CAS-76703-65-6",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.003
+      ],
+      "description": "Hallmark with Zeon",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Chlorothalonil",
+        "termType": "pesticideAI",
+        "@id": "CAS-1897-45-6",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        1
+      ],
+      "description": "Joules",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Epoxiconazole",
+        "termType": "pesticideAI",
+        "@id": "CAS-106325-08-0",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.125
+      ],
+      "description": "Opus",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Pyraclostrobin",
+        "termType": "pesticideAI",
+        "@id": "CAS-175013-18-0",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.08
+      ],
+      "description": "Bas 500 06",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Prothioconazole",
+        "termType": "pesticideAI",
+        "@id": "CAS-178928-70-6",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.1
+      ],
+      "description": "Proline",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Azoxystrobin",
+        "termType": "pesticideAI",
+        "@id": "CAS-131860-33-8",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        0.163
+      ],
+      "description": "Amistar",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Chlormequat",
+        "termType": "pesticideAI",
+        "@id": "CAS-7003-89-6",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        1.61
+      ],
+      "description": "Stabilan",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Adigor",
+        "termType": "pesticideBrandName",
+        "@id": "adigor",
+        "units": "kg"
+      },
+      "value": [
+        0.0440796
+      ],
+      "description": "Methylated Rapeseed Oil: 0.218 kg/ha for 20.22% area treated",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Activator 90",
+        "termType": "pesticideBrandName",
+        "@id": "activator90",
+        "units": "kg"
+      },
+      "value": [
+        0.03
+      ],
+      "description": "Polyoxyethylene (5-8 EO) C10-C15 primary alcohol",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        31.45
+      ],
+      "operation": {
+        "@type": "Term",
+        "name": "Sowing seeds, with seed drill",
+        "termType": "operation",
+        "@id": "sowingSeedsWithSeedDrill",
+        "units": "hour"
+      },
+      "description": "37 L/ha x density 0.85 kg/L, Table 3.9",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        12.75
+      ],
+      "operation": {
+        "@type": "Term",
+        "name": "Pesticide application, with sprayer",
+        "termType": "operation",
+        "@id": "pesticideApplicationWithSprayer",
+        "units": "hour"
+      },
+      "description": "15 L/ha x density 0.85 kg/L, Table 3.9",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        10.2
+      ],
+      "operation": {
+        "@type": "Term",
+        "termType": "operation",
+        "name": "Fertilising, with sprayer",
+        "units": "hour",
+        "@id": "fertilisingWithSprayer"
+      },
+      "description": "12 L/ha x density 0.85 kg/L, Table 3.9",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        34
+      ],
+      "operation": {
+        "@type": "Term",
+        "name": "Harvesting crops, with combine harvester",
+        "termType": "operation",
+        "@id": "harvestingCropsWithCombineHarvester",
+        "units": "hour"
+      },
+      "description": "40 L/ha x density 0.85 kg/L, Table 3.9. Combine harvesting with straw chopping",
+      "@type": "Input"
+    }
+  ],
+  "cycleDuration": 589,
+  "name": "Wheat, grain - Norfolk (Administrative County), England, United Kingdom - 2007-03-14 - Field #2 at Heygates Farm, Nor...",
+  "schemaVersion": "19.0.0",
+  "dataPrivate": true
+}

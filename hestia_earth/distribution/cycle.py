@@ -2,7 +2,7 @@ from functools import reduce
 import pandas as pd
 import numpy as np
 from hestia_earth.schema import TermTermType
-from hestia_earth.utils.model import find_primary_product
+from hestia_earth.utils.model import find_primary_product, filter_list_term_type
 from hestia_earth.utils.tools import list_sum, list_average, flatten
 from hestia_earth.utils.api import download_hestia
 
@@ -16,8 +16,8 @@ FERTILISER_COLUMNS = [
     # 'Sulphur (kg S)'
 ]
 FERTILISER_TERM_TYPES = [
-    TermTermType.ORGANICFERTILISER.value,
-    TermTermType.INORGANICFERTILISER.value
+    TermTermType.ORGANICFERTILISER,
+    TermTermType.INORGANICFERTILISER
 ]
 PESTICIDE_COLUMN = 'pesticideUnspecifiedAi'  # 'Total pesticides (kg active ingredient)'
 IRRIGATION_COLUMN = 'waterSourceUnspecified'  # 'Total water inputs (m3 / ha)'
@@ -32,7 +32,7 @@ def get_input_group(input: dict):
     return next((group for group in FERTILISER_COLUMNS if term_units in group), None)
 
 
-def _group_inputs(inputs: list):
+def group_inputs(inputs: list):
     def exec(group: dict, group_key: str):
         sum_inputs = list_sum(flatten([
             input.get('value', []) for input in inputs if get_input_group(input) == group_key
@@ -44,6 +44,15 @@ def _group_inputs(inputs: list):
 def _sum_input_values(inputs: list, percentages: list = []):
     vals = flatten([input.get('value', []) for input in inputs])
     return list_sum(vals, np.nan) if not percentages else np.dot(vals, percentages)
+
+
+def sum_fertilisers(cycle: dict):
+    fertilisers = [
+        i for i in filter_list_term_type(cycle.get('inputs', []), FERTILISER_TERM_TYPES) if all([
+            list_sum(i.get('value', []), 0) > 0
+        ])
+    ]
+    return reduce(group_inputs(fertilisers), FERTILISER_COLUMNS, {})
 
 
 def _pct_activate_ingredients(brand_name: str):
@@ -72,32 +81,28 @@ def _get_totalAI_of_brandnames(cycles: list):
     return {pestBrandNames[i]: pct_ai[i] for i in range(len(pestBrandNames))}
 
 
-def group_cycle_inputs(cycle: dict, brandname_to_ai: dict = {}):
-    brandname_to_ai = brandname_to_ai or _get_totalAI_of_brandnames([cycle])
-
-    fertilisers = [
-        i for i in cycle.get('inputs', []) if all([
-            i.get('term', {}).get('termType') in FERTILISER_TERM_TYPES,
-            list_sum(i.get('value', []), np.nan) >= 0
-        ])
-    ]
-    fertilisers_values = reduce(_group_inputs(fertilisers), FERTILISER_COLUMNS, {})
-
+def sum_pesticides(cycle: dict, brandname_to_ai: dict = {}):
     pestAIs = [
-        i for i in cycle.get('inputs', []) if all([
-            i.get('term', {}).get('termType') == TermTermType.PESTICIDEAI.value,
+        i for i in filter_list_term_type(cycle.get('inputs', []), TermTermType.PESTICIDEAI) if all([
             list_sum(i.get('value', []), np.nan) >= 0
         ])
     ]
     pestBrandNames = _pesticideBrandNames_per_cycle(cycle)
+    brandname_to_ai = brandname_to_ai or _get_totalAI_of_brandnames([cycle])
     pestAI_percentages = [brandname_to_ai.get(brand_name.get('term', {}).get('@id')) for brand_name in pestBrandNames]
+    return _nansum(_sum_input_values(pestAIs), _sum_input_values(pestBrandNames, pestAI_percentages))
+
+
+def group_cycle_inputs(cycle: dict, brandname_to_ai: dict = {}):
+    fertilisers_values = sum_fertilisers(cycle)
+    pesticides_value = sum_pesticides(cycle, brandname_to_ai)
 
     return {
         INDEX_COLUMN: cycle.get('@id'),
         YIELD_COLUMN: list_average((find_primary_product(cycle) or {}).get('value', []), np.nan),
         **fertilisers_values,
         'completeness.fertiliser': cycle.get('completeness', {}).get('fertiliser', False),
-        PESTICIDE_COLUMN: _nansum(_sum_input_values(pestAIs), _sum_input_values(pestBrandNames, pestAI_percentages)),
+        PESTICIDE_COLUMN: pesticides_value,
         'completeness.pesticidesAntibiotics': cycle.get('completeness', {}).get('pesticidesAntibiotics', False)
     }
 
