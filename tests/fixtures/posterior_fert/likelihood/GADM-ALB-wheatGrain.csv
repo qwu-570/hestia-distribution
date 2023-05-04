@@ -1,2 +1,2 @@
-cycle.id,Grain yield (kg/ha),Nitrogen (kg N),Phosphorus (kg P2O5),Potassium (kg K2O),Magnesium (kg Mg),completeness.fertiliser
-k9b9cvwykax7,5384,37.844,11.341620689655173,4.963,0,True
+cycle.id,Grain yield (kg/ha),completeness.products,Nitrogen (kg N),Phosphorus (kg P2O5),Potassium (kg K2O),Magnesium (kg Mg),completeness.fertiliser
+k9b9cvwykax7,5384,True,37.844,11.341620689655173,4.963,0,True

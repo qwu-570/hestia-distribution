@@ -100,6 +100,7 @@ def group_cycle_inputs(cycle: dict, brandname_to_ai: dict = {}):
     return {
         INDEX_COLUMN: cycle.get('@id'),
         YIELD_COLUMN: list_average((find_primary_product(cycle) or {}).get('value', []), np.nan),
+        'completeness.products': cycle.get('completeness', {}).get('products', False),
         **fertilisers_values,
         'completeness.fertiliser': cycle.get('completeness', {}).get('fertiliser', False),
         PESTICIDE_COLUMN: pesticides_value,

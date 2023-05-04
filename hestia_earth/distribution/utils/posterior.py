@@ -59,7 +59,7 @@ def _related_columns_only(term_id: str):
     term = download_hestia(term_id)
     col_name = TERM_TYPE_TO_COLUMN[term.get('termType')]
     if col_name == YIELD_COLUMN:
-        return YIELD_COLUMN
+        return [YIELD_COLUMN, 'completeness.products']
     elif col_name == FERTILISER_COLUMNS:
         unit = term.get('units')
         match = [f.find(unit) > 0 for f in FERTILISER_COLUMNS]

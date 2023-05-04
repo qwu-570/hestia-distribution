@@ -1,10 +1,10 @@
-cycle.id,Grain yield (kg/ha),Nitrogen (kg N),Phosphorus (kg P2O5),Potassium (kg K2O),Magnesium (kg Mg),completeness.fertiliser
-myssd_w9zmyv,1082.0,0.0,0,0,0,True
-yyynddii7ims,7710.0,240.0,0,0,0,True
-sqtjr1okpabo,6737.0,235.0,0,0,0,True
-u26m_6vozv60,4690.0,180.0,0,0,0,True
-zgtqhcjiwjf1,4350.0,160.0,0,0,0,True
-6-j9sipsekrg,4790.0,240.0,0,0,0,True
-mpbh6rfhskjn,10280.0,180.0,0,0,0,True
-tjcchpb3b01s,10360.0,220.0,0,0,0,True
-fgnwljnehwrw,5700.0,180.0,0,0,0,True
+cycle.id,Grain yield (kg/ha),completeness.products,Nitrogen (kg N),Phosphorus (kg P2O5),Potassium (kg K2O),Magnesium (kg Mg),completeness.fertiliser
+myssd_w9zmyv,1082.0,True,0.0,0,0,0,True
+yyynddii7ims,7710.0,True,240.0,0,0,0,True
+sqtjr1okpabo,6737.0,False,235.0,0,0,0,True
+u26m_6vozv60,4690.0,True,180.0,0,0,0,True
+zgtqhcjiwjf1,4350.0,True,160.0,0,0,0,True
+6-j9sipsekrg,4790.0,True,240.0,0,0,0,True
+mpbh6rfhskjn,10280.0,True,180.0,0,0,0,True
+tjcchpb3b01s,10360.0,False,220.0,0,0,0,True
+fgnwljnehwrw,5700.0,True,180.0,0,0,0,True
