@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.12](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.11...v0.0.12) (2023-05-08)
+
+
+### Features
+
+* **posterior:** add irrigation ([3e00fa9](https://gitlab.com/hestia-earth/hestia-distribution/commit/3e00fa9a586ed2c4a650e32de73226de514eecb2))
+* **posterior:** ignore cycles with incomplete products ([97547a9](https://gitlab.com/hestia-earth/hestia-distribution/commit/97547a94563f4e4d2790637eb1d7f9222d5d9611))
+
 ### [0.0.11](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.10...v0.0.11) (2023-05-01)
 
 

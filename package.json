@@ -1,6 +1,6 @@
 {
   "name": "@hestia-earth/distribution",
-  "version": "0.0.11",
+  "version": "0.0.12",
   "description": "Hestia Data Utils library",
   "main": "index.js",
   "directories": {
