@@ -8,7 +8,7 @@ from hestia_earth.utils.tools import non_empty_list
 from hestia_earth.utils.lookup import download_lookup
 
 from hestia_earth.distribution.log import logger
-from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN
+from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
 from hestia_earth.distribution.likelihood import generate_likl_file
 from . import NO_VALUE, df_to_csv_buffer, get_stats_from_df, drop_incomplete_cycles
 from .storage import file_exists, load_from_storage, write_to_storage
@@ -20,7 +20,8 @@ TERM_TYPE_TO_COLUMN = {
     TermTermType.CROP.value: YIELD_COLUMN,
     TermTermType.INORGANICFERTILISER.value: FERTILISER_COLUMNS,
     TermTermType.ORGANICFERTILISER.value: FERTILISER_COLUMNS,
-    TermTermType.PESTICIDEAI.value: PESTICIDE_COLUMN
+    TermTermType.PESTICIDEAI.value: PESTICIDE_COLUMN,
+    TermTermType.WATER.value: IRRIGATION_COLUMN
 }
 
 
@@ -55,17 +56,26 @@ def posterior_by_country(df_prior: pd.DataFrame, data, country_id: str, term_id:
             return sample
 
 
+def _filter_fert_columns(term: dict):
+    return [
+        FERTILISER_COLUMNS[np.where([f.find(term.get('units')) > 0 for f in FERTILISER_COLUMNS])[0][0]],
+        'completeness.fertiliser'
+    ]
+
+
+FILTER_COLUMNS_BY_TERM_TYPE = {
+    TermTermType.CROP.value: lambda term: [YIELD_COLUMN, 'completeness.products'],
+    TermTermType.INORGANICFERTILISER.value: _filter_fert_columns,
+    TermTermType.ORGANICFERTILISER.value: _filter_fert_columns,
+    TermTermType.PESTICIDEAI.value: lambda term: [PESTICIDE_COLUMN, 'completeness.pesticidesAntibiotics'],
+    TermTermType.WATER.value: lambda term: [IRRIGATION_COLUMN, 'completeness.water']
+}
+
+
 def _related_columns_only(term_id: str):
     term = download_hestia(term_id)
-    col_name = TERM_TYPE_TO_COLUMN[term.get('termType')]
-    if col_name == YIELD_COLUMN:
-        return [YIELD_COLUMN, 'completeness.products']
-    elif col_name == FERTILISER_COLUMNS:
-        unit = term.get('units')
-        match = [f.find(unit) > 0 for f in FERTILISER_COLUMNS]
-        return [FERTILISER_COLUMNS[np.where(match)[0][0]], 'completeness.fertiliser']
-    elif col_name == PESTICIDE_COLUMN:
-        return [PESTICIDE_COLUMN, 'completeness.pesticidesAntibiotics']
+    print(term_id, term)
+    return FILTER_COLUMNS_BY_TERM_TYPE.get(term.get('termType'))(term)
 
 
 def _read_post(filename: str):

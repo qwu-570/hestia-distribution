@@ -4,7 +4,7 @@ import json
 from tests.utils import fixtures_path, round_df_column
 
 from hestia_earth.distribution.cycle import (
-    INDEX_COLUMN, PESTICIDE_COLUMN,
+    INDEX_COLUMN, PESTICIDE_COLUMN, IRRIGATION_COLUMN,
     cycle_yield_distribution, group_cycle_inputs, get_input_group
 )
 
@@ -34,3 +34,4 @@ def test_get_input_group():
     assert get_input_group({'term': {'termType': 'organicFertiliser', 'units': 'kg K2O'}}) == 'Potassium (kg K2O)'
     assert get_input_group({'term': {'termType': 'organicFertiliser', 'units': 'kg CaCO3'}}) is None
     assert get_input_group({'term': {'termType': 'pesticideAI', 'units': 'kg active ingredient'}}) == PESTICIDE_COLUMN
+    assert get_input_group({'term': {'termType': 'water', 'units': 'm3'}}) == IRRIGATION_COLUMN

@@ -205,6 +205,32 @@
           288
         ],
         "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Water, source unspecified",
+          "termType": "water",
+          "@id": "waterSourceUnspecified",
+          "units": "m3"
+        },
+        "value": [
+          4200
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Water, irrigation canal",
+          "termType": "water",
+          "@id": "waterIrrigationCanal",
+          "units": "m3"
+        },
+        "value": [
+          200
+        ],
+        "@type": "Input"
       }
     ],
     "cycleDuration": 365
@@ -426,6 +452,19 @@
         },
         "value": [
           48
+        ],
+        "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Water, irrigation canal",
+          "termType": "water",
+          "@id": "waterIrrigationCanal",
+          "units": "m3"
+        },
+        "value": [
+          1200
         ],
         "@type": "Input"
       }

@@ -1097,6 +1097,19 @@
           0
         ],
         "@type": "Input"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "name": "Water, irrigation canal",
+          "termType": "water",
+          "@id": "waterIrrigationCanal",
+          "units": "m3"
+        },
+        "value": [
+          1200
+        ],
+        "@type": "Input"
       }
     ],
     "practices": [

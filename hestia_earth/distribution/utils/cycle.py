@@ -19,6 +19,7 @@ FERTILISER_COLUMNS = [
     # 'Sulphur (kg S)'
 ]
 PESTICIDE_COLUMN = 'pesticideUnspecifiedAi'  # 'Total pesticides (kg active ingredient)'
+IRRIGATION_COLUMN = 'waterSourceUnspecified'  # 'Total water inputs (m3 / ha)'
 
 
 def _get_fert_group_name(fert_id: str): return fert_id.split('Kg')[-1]
@@ -52,7 +53,7 @@ def get_input_ids():
     """
     Get a list of '@id' of the Input that can be used to get data.
     """
-    return get_fert_ids() + [PESTICIDE_COLUMN]
+    return get_fert_ids() + [PESTICIDE_COLUMN, IRRIGATION_COLUMN]
 
 
 def find_cycles(country_id: str, product_id: str, limit: int, recalculated: bool = False):

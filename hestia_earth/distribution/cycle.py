@@ -95,9 +95,20 @@ def sum_pesticides(cycle: dict, brandname_to_ai: dict = {}):
     return _nansum(_sum_input_values(pestAIs), _sum_input_values(pestBrandNames, pestAI_percentages))
 
 
+def sum_water(cycle: dict):
+    waters = [
+        i for i in cycle.get('inputs', []) if all([
+            i.get('term', {}).get('termType') == TermTermType.WATER.value,
+            list_sum(i.get('value', []), 0) > 0
+        ])
+    ]
+    return _sum_input_values(waters)
+
+
 def group_cycle_inputs(cycle: dict, brandname_to_ai: dict = {}):
     fertilisers_values = sum_fertilisers(cycle)
     pesticides_value = sum_pesticides(cycle, brandname_to_ai)
+    water_values = sum_water(cycle)
 
     return {
         INDEX_COLUMN: cycle.get('@id'),
@@ -106,7 +117,9 @@ def group_cycle_inputs(cycle: dict, brandname_to_ai: dict = {}):
         **fertilisers_values,
         'completeness.fertiliser': cycle.get('completeness', {}).get('fertiliser', False),
         PESTICIDE_COLUMN: pesticides_value,
-        'completeness.pesticidesAntibiotics': cycle.get('completeness', {}).get('pesticidesAntibiotics', False)
+        'completeness.pesticidesAntibiotics': cycle.get('completeness', {}).get('pesticidesAntibiotics', False),
+        IRRIGATION_COLUMN: water_values,
+        'completeness.water': cycle.get('completeness', {}).get('water', False)
     }
 
 

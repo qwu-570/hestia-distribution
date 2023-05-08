@@ -1,0 +1,4 @@
+cycle.id,waterSourceUnspecified,completeness.water
+cycle1,100,True
+cycle2,5,False
+cycle3,150,True

@@ -82,6 +82,7 @@ def test_get_post_ensemble_data_yield(*args):
 
 
 @patch(f"{class_path}.generate_likl_file", side_effect=fake_generate_likl_file('posterior_yield'))
+@patch(f"{class_path}.download_hestia", return_value={'termType': 'crop'})
 @patch(f"{class_path}.write_to_storage")
 @patch(f"{class_path}.file_exists", return_value=False)
 def test_get_post_ensemble_data_yield_missing(*args):
@@ -143,8 +144,8 @@ def test_get_post_ensemble_data_fert(*args):
     assert len(sd_ensemble) == 4
 
 
-@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_fert'))
 @patch(f"{class_path}.generate_likl_file", side_effect=fake_generate_likl_file('posterior_fert'))
+@patch(f"{class_path}.download_hestia", return_value={'termType': 'inorganicFertiliser', 'units': 'kg K2O'})
 @patch(f"{class_path}.write_to_storage")
 @patch(f"{class_path}.file_exists", return_value=False)
 def test_get_post_ensemble_data_fert_missing(*args):
@@ -207,6 +208,7 @@ def test_get_post_ensemble_data_pest(*args):
 
 
 @patch(f"{class_path}.generate_likl_file", side_effect=fake_generate_likl_file('posterior_pest'))
+@patch(f"{class_path}.download_hestia", return_value={'termType': 'pesticideAI'})
 @patch(f"{class_path}.write_to_storage")
 @patch(f"{class_path}.file_exists", return_value=False)
 def test_get_post_ensemble_data_pest_missing(*args):
@@ -234,5 +236,67 @@ def test_update_all_post_data_pest(*args):
     product_ids = ['bananaFruit', 'wheatGrain']
     result = update_all_post_data(df_prior, 'GADM-FRA', product_ids, ['pesticideUnspecifiedAi'])
     expected_file = os.path.join(fixtures_path, 'posterior', 'posterior_GADM-FRA_pest.csv')
+    expected = pd.read_csv(expected_file, na_values='', index_col=INDEX_COLUMN)
+    assert result.to_csv() == expected.to_csv()
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_irrigation'))
+def test_get_post_irrigation(*args):
+    mu, sd = get_post_data('GADM-FRA', 'wheatGrain', 'waterSourceUnspecified')
+    assert mu == 2369.0091489679626
+    assert sd == 1561.2312915111627
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_irrigation'))
+def test_get_post_irrigation_missing(*args):
+    mu, sd = get_post_data('GADM-FRA', 'genericCropSeed', 'waterSourceUnspecified')
+    assert mu is None
+    assert sd is None
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_file('posterior_irrigation'))
+def test_get_post_irrigation_empty(*args):
+    mu, sd = get_post_data('GADM-FRA', 'bananaFruit', 'waterSourceUnspecified')
+    assert mu is None
+    assert sd is None
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_json('posterior_irrigation'))
+@patch(f"{class_path}.file_exists", return_value=True)
+def test_get_post_ensemble_data_irrigation(*args):
+    mu_ensemble, sd_ensemble = get_post_ensemble_data('GADM-FRA', 'wheatGrain', 'waterSourceUnspecified')
+    assert len(mu_ensemble) == 4
+    assert len(sd_ensemble) == 4
+
+
+@patch(f"{class_path}.generate_likl_file", side_effect=fake_generate_likl_file('posterior_irrigation'))
+@patch(f"{class_path}.download_hestia", return_value={'termType': 'water'})
+@patch(f"{class_path}.write_to_storage")
+@patch(f"{class_path}.file_exists", return_value=False)
+def test_get_post_ensemble_data_irrigation_missing(*args):
+    mu_ensemble, sd_ensemble = get_post_ensemble_data('GADM-FRA', 'wheatGrain',
+                                                      'waterSourceUnspecified',
+                                                      generate_prior=fake_generate_prior_file('posterior_irrigation'))
+    assert len(mu_ensemble) == 4
+    assert len(sd_ensemble) == 4
+
+
+@patch(f"{class_path}.load_from_storage", side_effect=read_posterior_json('posterior_irrigation'))
+@patch(f"{class_path}.file_exists", return_value=True)
+def test_get_post_ensemble_data_irrigation_empty(*args):
+    mu_ensemble, sd_ensemble = get_post_ensemble_data('GADM-AFG', 'bananaFruit', 'waterSourceUnspecified')
+    assert len(mu_ensemble) == 0
+    assert len(sd_ensemble) == 0
+
+
+@patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_irrigation'))
+@patch(f"{class_path}.get_post_ensemble_data", side_effect=fake_get_post_ensemble('posterior_irrigation'))
+@patch(f"{class_path}.load_from_storage", return_value=None)
+@patch(f"{class_path}.write_to_storage")
+def test_update_all_post_data_irrigation(*args):
+    df_prior = fake_generate_prior_file('posterior_irrigation')()
+    product_ids = ['bananaFruit', 'wheatGrain']
+    result = update_all_post_data(df_prior, 'GADM-FRA', product_ids, ['waterSourceUnspecified'])
+    expected_file = os.path.join(fixtures_path, 'posterior', 'posterior_GADM-FRA_irri.csv')
     expected = pd.read_csv(expected_file, na_values='', index_col=INDEX_COLUMN)
     assert result.to_csv() == expected.to_csv()
