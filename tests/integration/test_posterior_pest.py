@@ -1,7 +1,7 @@
 from hestia_earth.utils.model import find_primary_product
 
 from tests.utils import is_empty
-from tests.integration.utils import load_test_cycles, validate_value, calculate_false_rates
+from tests.integration.utils import load_posterior_cycles, validate_value, calculate_false_rates
 from hestia_earth.distribution.posterior_pest import get_post
 from hestia_earth.distribution.cycle import sum_pesticides
 
@@ -36,7 +36,7 @@ def _validate_cycle(cycle: dict):
 
 
 def test_validate_cycles():
-    cycles, df = load_test_cycles()
+    cycles, df = load_posterior_cycles()
     # All entries without a value or incomplete should be ignored
     results = list(map(_validate_cycle, filter(_should_validate, cycles)))
     expected = [v for v in df['valid_pest'].to_list() if not is_empty(v)]

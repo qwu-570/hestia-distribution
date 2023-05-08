@@ -12,8 +12,8 @@ def load_integration_file(type: str, id: str):
         return json.load(json_file)
 
 
-def load_test_cycles():
-    df = pd.read_csv(os.path.join(fixtures_folder, 'GADM-GRB_wheatGrain.csv'),
+def load_posterior_cycles():
+    df = pd.read_csv(os.path.join(fixtures_folder, 'posterior_GADM-GRB_wheatGrain.csv'),
                      index_col='cycle.id',
                      na_values='-')
     return [load_integration_file('cycle', cycle_id) for cycle_id in df.index], df

@@ -1,7 +1,7 @@
 from hestia_earth.utils.tools import list_average
 from hestia_earth.utils.model import find_primary_product
 
-from tests.integration.utils import load_test_cycles, validate_value, calculate_false_rates
+from tests.integration.utils import load_posterior_cycles, validate_value, calculate_false_rates
 from hestia_earth.distribution.posterior_yield import get_post
 
 # avoid getting the same value multiple times
@@ -31,7 +31,7 @@ def _validate_cycle(cycle: dict):
 
 
 def test_validate_cycles():
-    cycles, df = load_test_cycles()
+    cycles, df = load_posterior_cycles()
     # All entries incomplete should be ignored
     results = list(map(_validate_cycle, cycles))
     expected = df['valid_yield'].to_list()

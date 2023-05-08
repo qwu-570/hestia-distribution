@@ -17,7 +17,7 @@ TERM_TYPE_TO_KEY = {
 
 def _read_likl_file(likl_filename: str):
     data = load_from_storage(likl_filename)
-    df = pd.read_csv(BytesIO(data))
+    df = pd.read_csv(BytesIO(data), na_values=NO_VALUE)
     return df.set_index(INDEX_COLUMN) if not df.empty else df
 
 

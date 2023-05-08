@@ -149,7 +149,8 @@ def _update_by_product(df_prior, product_id, country_id, overwrite):
 
 def _read_all_post_data(filepath: str, product_ids: list):
     try:
-        return pd.read_csv(BytesIO(load_from_storage(filepath)), index_col=INDEX_COLUMN, dtype=object)
+        data = BytesIO(load_from_storage(filepath))
+        return pd.read_csv(data, na_values=NO_VALUE, index_col=INDEX_COLUMN, dtype=object)
     except Exception:
         return pd.DataFrame(index=product_ids, columns=[YIELD_COLUMN] + get_input_ids())
 

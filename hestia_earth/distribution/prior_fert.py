@@ -1,7 +1,7 @@
 from .utils import get_stats_from_df
 from .utils.storage import file_exists
 from .utils.fao import get_fao_fertuse
-from .utils.cycle import get_fert_group_id, get_input_ids
+from .utils.cycle import get_fert_group_id, get_fert_ids
 from .utils.priors import FOLDER, read_prior_stats, generate_and_save_priors, get_countries_priors
 
 PRIOR_FERT_FILENAME = 'FAO_Fert_prior_per_input_per_country.csv'
@@ -30,7 +30,7 @@ def get_fao_fert(country_id: str, input_id: str, n_years: int = 10):
 
 
 def _get_priors():
-    input_ids = get_input_ids()
+    input_ids = get_fert_ids()
     return get_countries_priors(input_ids, get_fao_fertuse)
 
 

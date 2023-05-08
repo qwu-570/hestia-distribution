@@ -5,31 +5,33 @@ from hestia_earth.schema import TermTermType
 from hestia_earth.utils.model import find_primary_product, filter_list_term_type
 from hestia_earth.utils.tools import list_sum, list_average, flatten
 from hestia_earth.utils.api import download_hestia
+from .utils.cycle import INDEX_COLUMN, YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
 
-INDEX_COLUMN = 'cycle.id'
-YIELD_COLUMN = 'Grain yield (kg/ha)'
-FERTILISER_COLUMNS = [
-    'Nitrogen (kg N)',
-    'Phosphorus (kg P2O5)',
-    'Potassium (kg K2O)',
-    'Magnesium (kg Mg)'
-    # 'Sulphur (kg S)'
-]
+
 FERTILISER_TERM_TYPES = [
     TermTermType.ORGANICFERTILISER,
     TermTermType.INORGANICFERTILISER
 ]
-PESTICIDE_COLUMN = 'pesticideUnspecifiedAi'  # 'Total pesticides (kg active ingredient)'
-IRRIGATION_COLUMN = 'waterSourceUnspecified'  # 'Total water inputs (m3 / ha)'
+
+TYPE_TO_COLUMN = {
+    TermTermType.PESTICIDEAI.value: PESTICIDE_COLUMN,
+    TermTermType.PESTICIDEBRANDNAME.value: PESTICIDE_COLUMN,
+    TermTermType.WATER.value: IRRIGATION_COLUMN
+}
 
 
 def _nansum(val1: float, val2: float):
     return np.nan if all([np.isnan(val1), np.isnan(val2)]) else np.nansum([val1, val2])
 
 
-def get_input_group(input: dict):
+def _get_fert_group(input: dict):
     term_units = input.get('term', {}).get('units')
     return next((group for group in FERTILISER_COLUMNS if term_units in group), None)
+
+
+def get_input_group(input: dict):
+    term_type = input.get('term', {}).get('termType')
+    return _get_fert_group(input) if 'Fertiliser' in term_type else TYPE_TO_COLUMN[term_type]
 
 
 def group_inputs(inputs: list):

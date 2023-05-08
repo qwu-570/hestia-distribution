@@ -1,6 +1,6 @@
 import pandas as pd
 
-from .utils.cycle import get_fert_group_id, get_input_ids
+from .utils.cycle import get_fert_group_id, get_fert_ids
 from .utils.posterior import update_all_post_data, get_post_data, get_post_ensemble_data
 from .prior_fert import generate_prior_fert_file
 
@@ -54,7 +54,7 @@ def update_all_post(country_id: str, overwrite=True):
         A DataFrame storing all posterior data.
     """
     df_prior = generate_prior_fert_file()
-    term_ids = get_input_ids()
+    term_ids = get_fert_ids()
     return update_all_post_data(df_prior, country_id, columns=term_ids, overwrite=overwrite)
 
 

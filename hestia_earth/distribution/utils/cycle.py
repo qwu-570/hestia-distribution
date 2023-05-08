@@ -9,6 +9,17 @@ _FERT_GROUPS = {
     'K2O': 'inorganicPotassiumFertiliserUnspecifiedKgK2O'
 }
 
+INDEX_COLUMN = 'cycle.id'
+YIELD_COLUMN = 'Grain yield (kg/ha)'
+FERTILISER_COLUMNS = [
+    'Nitrogen (kg N)',
+    'Phosphorus (kg P2O5)',
+    'Potassium (kg K2O)',
+    'Magnesium (kg Mg)'
+    # 'Sulphur (kg S)'
+]
+PESTICIDE_COLUMN = 'pesticideUnspecifiedAi'  # 'Total pesticides (kg active ingredient)'
+
 
 def _get_fert_group_name(fert_id: str): return fert_id.split('Kg')[-1]
 
@@ -30,11 +41,18 @@ def get_fert_group_id(term_id: str):
     return _FERT_GROUPS.get(_get_fert_group_name(term_id))
 
 
+def get_fert_ids():
+    """
+    Get a list of '@id' of the ferttiliser inputs that can be used to get data.
+    """
+    return list(_FERT_GROUPS.values())
+
+
 def get_input_ids():
     """
     Get a list of '@id' of the Input that can be used to get data.
     """
-    return list(_FERT_GROUPS.values())
+    return get_fert_ids() + [PESTICIDE_COLUMN]
 
 
 def find_cycles(country_id: str, product_id: str, limit: int, recalculated: bool = False):

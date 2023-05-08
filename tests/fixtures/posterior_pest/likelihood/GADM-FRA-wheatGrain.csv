@@ -1,4 +1,4 @@
-cycle.id,Grain yield (kg/ha),completeness.products,Nitrogen (kg N),Phosphorus (kg P2O5),Potassium (kg K2O),Magnesium (kg Mg),completeness.fertiliser,pesticideUnspecifiedAi,completeness.pesticidesAntibiotics
-horj0jawuiju,4850,True,168,45,53,0,True,2.08,True
-0qr4_n4z-hj8,3240,False,154,45,53,0,True,2.08,True
-6ahp5j6bpnis,10080,True,190,38,24,0,True,1.96,True
+cycle.id,pesticideUnspecifiedAi,completeness.pesticidesAntibiotics
+cycle1,2.08,True
+cycle2,2.08,True
+cycle3,1.96,True
