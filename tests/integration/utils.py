@@ -20,9 +20,9 @@ def load_posterior_cycles():
 
 
 def validate_value(value: float, mu: float, sd: float, Z: float = 1.96):
-    min = mu-(Z*sd) if mu is not None else None
-    max = mu+(Z*sd) if mu is not None else None
-    return min <= value <= max if mu is not None else True
+    _min = max(0, mu-(Z*sd)) if mu is not None else None
+    _max = mu+(Z*sd) if mu is not None else None
+    return _min <= value <= _max if mu is not None else True
 
 
 def calculate_false_rates(results: list, expected: list):
