@@ -21,7 +21,7 @@ def _load_posterior(country_id: str, product_id: str):
 
 
 def _should_validate(cycle: dict):
-    return cycle.get('completeness', {}).get('pesticidesAntibiotics', False) and not is_empty(sum_pesticides(cycle))
+    return cycle.get('completeness', {}).get('pesticidesAntibiotics', False)  # and not is_empty(sum_pesticides(cycle))
 
 
 def _validate_cycle(cycle: dict):

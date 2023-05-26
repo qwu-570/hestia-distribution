@@ -34,11 +34,12 @@ def get_input_group(input: dict):
     return _get_fert_group(input) if 'Fertiliser' in term_type else TYPE_TO_COLUMN[term_type]
 
 
-def group_inputs(inputs: list):
+def group_inputs(inputs: list, convert_nan_to_zero: bool = False):
     def exec(group: dict, group_key: str):
         sum_inputs = list_sum(flatten([
             input.get('value', []) for input in inputs if get_input_group(input) == group_key
         ]), np.nan)
+        sum_inputs = 0 if np.isnan(sum_inputs) and convert_nan_to_zero else sum_inputs
         return {**group, group_key: sum_inputs}
     return exec
 
@@ -54,7 +55,9 @@ def sum_fertilisers(cycle: dict):
             list_sum(i.get('value', []), 0) > 0
         ])
     ]
-    return reduce(group_inputs(fertilisers), FERTILISER_COLUMNS, {})
+    convert_nan_to_zero = cycle.get('completeness', {}).get('fertiliser', False)
+    values = reduce(group_inputs(fertilisers, convert_nan_to_zero), FERTILISER_COLUMNS, {})
+    return values
 
 
 def _pct_activate_ingredients(brand_name: str):
@@ -92,7 +95,8 @@ def sum_pesticides(cycle: dict, brandname_to_ai: dict = {}):
     pestBrandNames = _pesticideBrandNames_per_cycle(cycle)
     brandname_to_ai = brandname_to_ai or _get_totalAI_of_brandnames([cycle])
     pestAI_percentages = [brandname_to_ai.get(brand_name.get('term', {}).get('@id')) for brand_name in pestBrandNames]
-    return _nansum(_sum_input_values(pestAIs), _sum_input_values(pestBrandNames, pestAI_percentages))
+    value = _nansum(_sum_input_values(pestAIs), _sum_input_values(pestBrandNames, pestAI_percentages))
+    return 0 if np.isnan(value) and cycle.get('completeness', {}).get('pesticidesAntibiotics', False) else value
 
 
 def sum_water(cycle: dict):
@@ -102,7 +106,8 @@ def sum_water(cycle: dict):
             list_sum(i.get('value', []), 0) > 0
         ])
     ]
-    return _sum_input_values(waters)
+    value = _sum_input_values(waters)
+    return 0 if np.isnan(value) and cycle.get('completeness', {}).get('water', False) else value
 
 
 def group_cycle_inputs(cycle: dict, brandname_to_ai: dict = {}):
