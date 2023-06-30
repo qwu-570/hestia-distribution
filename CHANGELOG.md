@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.13](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.12...v0.0.13) (2023-06-30)
+
+
+### Bug Fixes
+
+* **likelihood:** use zero for complete inputs but no stored value ([d10e7eb](https://gitlab.com/hestia-earth/hestia-distribution/commit/d10e7eb5137aa66653ef4e51a2dd2d1b48efd49b)), closes [#34](https://gitlab.com/hestia-earth/hestia-distribution/issues/34)
+* **posterior:** handle no sigma value ([d0a277b](https://gitlab.com/hestia-earth/hestia-distribution/commit/d0a277bb19c392b54c15aaaf8a8cf1e03951b7e0))
+
 ### [0.0.12](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.11...v0.0.12) (2023-05-08)
 
 
