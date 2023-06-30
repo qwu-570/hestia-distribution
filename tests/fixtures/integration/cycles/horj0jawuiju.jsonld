@@ -1,0 +1,277 @@
+{
+  "createdAt": "2023-06-27",
+  "updatedAt": "2023-06-27",
+  "@id": "horj0jawuiju",
+  "@type": "Cycle",
+  "treatment": "Wheat-pea intercrop, N-fertilised",
+  "numberOfReplications": 3,
+  "startDate": "2007-10-26",
+  "startDateDefinition": "sowing date",
+  "endDate": "2008-07-04",
+  "functionalUnit": "1 ha",
+  "site": {
+    "@id": "j8hbmcs_hkh_",
+    "@type": "Site",
+    "country": {
+      "@type": "Term",
+      "termType": "region",
+      "name": "France",
+      "@id": "GADM-FRA"
+    }
+  },
+  "defaultMethodClassification": "physical measurement",
+  "inputs": [
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Ammonium Nitrate (kg N)",
+        "termType": "inorganicFertiliser",
+        "@id": "ammoniumNitrateKgN",
+        "units": "kg N"
+      },
+      "value": [
+        45
+      ],
+      "dates": [
+        "2008-03-07"
+      ],
+      "description": "Applied at the beginning of stem elongation",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Triple Super Phosphate (kg P2O5)",
+        "termType": "inorganicFertiliser",
+        "@id": "tripleSuperPhosphateKgP2O5",
+        "units": "kg P2O5"
+      },
+      "value": [
+        45
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Inorganic Potassium fertiliser, unspecified (kg K2O)",
+        "termType": "inorganicFertiliser",
+        "@id": "inorganicPotassiumFertiliserUnspecifiedKgK2O",
+        "units": "kg K2O"
+      },
+      "value": [
+        53
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Burnt lime",
+        "termType": "soilAmendment",
+        "@id": "burntLime",
+        "units": "kg CaO"
+      },
+      "value": [
+        333
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Seed",
+        "termType": "other",
+        "@id": "seed",
+        "units": "kg"
+      },
+      "value": [
+        55,
+        44
+      ],
+      "description": "55 for wheat seed and 44 for pea seed",
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Pesticide unspecified (AI)",
+        "termType": "pesticideAI",
+        "@id": "pesticideUnspecifiedAi",
+        "units": "kg active ingredient"
+      },
+      "value": [
+        2.08
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Diesel",
+        "termType": "fuel",
+        "@id": "diesel",
+        "units": "kg"
+      },
+      "value": [
+        90
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Machinery infrastructure, depreciated amount per Cycle",
+        "termType": "material",
+        "@id": "machineryInfrastructureDepreciatedAmountPerCycle",
+        "units": "kg/functional unit/Cycle"
+      },
+      "value": [
+        23.8
+      ],
+      "@type": "Input"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Fixed nitrogen, from current crop (kg N)",
+        "termType": "organicFertiliser",
+        "@id": "fixedNitrogenFromCurrentCropKgN",
+        "units": "kg N"
+      },
+      "value": [
+        123
+      ],
+      "@type": "Input"
+    }
+  ],
+  "products": [
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "name": "Wheat, grain",
+        "units": "kg",
+        "@id": "wheatGrain"
+      },
+      "value": [
+        4850
+      ],
+      "sd": [
+        1229.756073373903
+      ],
+      "statsDefinition": "replications",
+      "properties": [
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Crude protein content",
+            "termType": "property",
+            "@id": "crudeProteinContent",
+            "units": "%"
+          },
+          "value": 9.4,
+          "@type": "Property"
+        },
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Dry matter",
+            "termType": "property",
+            "@id": "dryMatter",
+            "units": "%"
+          },
+          "value": 85,
+          "@type": "Property"
+        }
+      ],
+      "price": 0.129,
+      "currency": "EUR",
+      "variety": "Cézanne",
+      "primary": true,
+      "@type": "Product"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "termType": "crop",
+        "name": "Pea, seed (whole)",
+        "units": "kg",
+        "@id": "peaSeedWhole"
+      },
+      "value": [
+        3940
+      ],
+      "sd": [
+        623.5382907247958
+      ],
+      "statsDefinition": "replications",
+      "properties": [
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Crude protein content",
+            "termType": "property",
+            "@id": "crudeProteinContent",
+            "units": "%"
+          },
+          "value": 19.2,
+          "@type": "Property"
+        },
+        {
+          "term": {
+            "@type": "Term",
+            "name": "Dry matter",
+            "termType": "property",
+            "@id": "dryMatter",
+            "units": "%"
+          },
+          "value": 85,
+          "@type": "Property"
+        }
+      ],
+      "price": 0.15,
+      "currency": "EUR",
+      "variety": "Lucy",
+      "@type": "Product"
+    },
+    {
+      "term": {
+        "@type": "Term",
+        "name": "Nitrogen uptake (edible part and above ground crop residue)",
+        "termType": "crop",
+        "@id": "nitrogenUptakeEdiblePartAndAboveGroundCropResidue",
+        "units": "kg N"
+      },
+      "value": [
+        196,
+        34
+      ],
+      "@type": "Product"
+    }
+  ],
+  "completeness": {
+    "electricityFuel": true,
+    "transport": false,
+    "material": true,
+    "fertiliser": true,
+    "other": true,
+    "pesticidesAntibiotics": true,
+    "soilAmendments": true,
+    "water": true,
+    "products": true,
+    "cropResidue": false,
+    "excreta": true,
+    "animalFeed": true,
+    "liveAnimals": true,
+    "waste": true,
+    "@type": "Completeness",
+    "operations": true
+  },
+  "cycleDuration": 252,
+  "name": "Wheat, grain - La Chapelle-Saint-Sauveur (Commune simple), Varades, Ancenis, Loire-Atlantique, Pays de la Loire, France - 2008-07-04 - Wheat-pea intercrop, N-fertilised",
+  "schemaVersion": "15.0.0",
+  "dataPrivate": true,
+  "defaultMethodClassificationDescription": "description",
+  "commercialPracticeTreatment": false
+}

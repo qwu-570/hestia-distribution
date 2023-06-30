@@ -102,7 +102,8 @@
         "@type": "Input"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "b-q0ahoqmads",
@@ -233,7 +234,8 @@
         "@type": "Input"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "mo7gcz_yp_tu",
@@ -351,7 +353,8 @@
         "@type": "Input"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "q7shnqwetcit",
@@ -469,7 +472,8 @@
         "@type": "Input"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "wbwvqsn_ou_q",
@@ -574,7 +578,8 @@
         "@type": "Input"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "bhz-zh4tmsaj",
@@ -679,7 +684,8 @@
         "@type": "Input"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "1dzvcw818brh",
@@ -784,7 +790,8 @@
         "@type": "Input"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "8alk_tsvft57",
@@ -874,7 +881,8 @@
         "@type": "Product"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "pumtm6xfblfn",
@@ -964,7 +972,8 @@
         "@type": "Product"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "b0qzkxiewbcl",
@@ -1096,6 +1105,7 @@
         "@type": "Product"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   }
 ]

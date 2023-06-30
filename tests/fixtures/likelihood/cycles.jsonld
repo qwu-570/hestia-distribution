@@ -111,7 +111,8 @@
         "@type": "Emission"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "yyynddii7ims",
@@ -216,7 +217,8 @@
         "@type": "Input"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "sqtjr1okpabo",
@@ -355,7 +357,8 @@
         "@type": "Input"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "u26m_6vozv60",
@@ -480,7 +483,8 @@
         "@type": "Practice"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "zgtqhcjiwjf1",
@@ -614,7 +618,8 @@
         "@type": "Practice"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "6-j9sipsekrg",
@@ -739,7 +744,8 @@
         "@type": "Practice"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "mpbh6rfhskjn",
@@ -864,7 +870,8 @@
         "@type": "Practice"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "tjcchpb3b01s",
@@ -998,7 +1005,8 @@
         "@type": "Practice"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   },
   {
     "@id": "fgnwljnehwrw",
@@ -1140,6 +1148,7 @@
         "@type": "Practice"
       }
     ],
-    "cycleDuration": 365
+    "cycleDuration": 365,
+    "defaultMethodClassificationDescription": "description"
   }
 ]

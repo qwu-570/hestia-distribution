@@ -1,6 +1,6 @@
 require('dotenv').config();
 
-const { writeFileSync, readdirSync, unlinkSync } = require('fs');
+const { writeFileSync, readdirSync, unlinkSync, existsSync } = require('fs');
 const { resolve, join } = require('path');
 const axios = require('axios');
 
@@ -56,21 +56,58 @@ const getData = async (url) => {
   return { ...data, dataPrivate: true };
 };
 
+const cycleProduct = (cycle) => cycle.products?.find(p => p.primary && p.term.name === productName);
+
+const sum = (values) => values.reduce((p, c) => p + c, 0);
+
 const downloadCycle = async (cycleId) => {
   const filepath = join(fixturesFolder, 'cycles', `${cycleId}.jsonld`);
   try {
     const cycle = await getData(`${API_URL}/cycles/${cycleId}`);
+    if (!cycle.completeness?.products) {
+      throw Error('Cycle products not complete');
+    }
     // make sure primary product has a value
-    if (!cycle.products?.find(p => p.primary)?.value?.length) {
+    if (!cycleProduct(cycle)?.value?.length) {
       throw Error('Cycle product has no value');
     }
     cycle.site.country = (await getData(`${API_URL}/sites/${cycle.site['@id']}`)).country;
     writeFileSync(filepath, JSON.stringify(cycle, null, 2), encoding);
+    return cycle;
   }
   catch (err) {
     console.error('Could not download Cycle or Site, skipping', cycleId, err);
     try { unlinkSync(filepath) }
     catch (err1) {}
+  }
+  return null;
+};
+
+const generateCSV = (cycles) => {
+  const filename = `posterior_${cycles[0].site.country['@id']}_${cycles[0].products?.find(p => p.primary).term['@id']}.csv`;
+  const filepath = join(fixturesFolder, filename);
+  // only generate if it does not exist
+  if (!existsSync(filepath)) {
+    console.log('Generating posterior CSV file...');
+    const content = [
+      [
+        'cycle.id',
+        'Grain yield (kg/ha)',' valid_yield',
+        'Nitrogen (kg N)', 'Phosphorus (kg P2O5)', 'Potassium (kg K2O)', 'Magnesium (kg Mg)', 'completeness.fertiliser', 'valid_fert',
+        'pesticideUnspecifiedAi', 'completeness.pesticidesAntibiotics', 'valid_pest',
+        'waterSourceUnspecified', 'completeness.water', 'valid_water'
+      ].join(','),
+      ...(
+        cycles.map(cycle => [
+          cycle['@id'],
+          sum(cycleProduct(cycle)?.value),
+          '', '', '', '', cycle.completeness.fertiliser.toString().toUpperCase(), '',
+          '', cycle.completeness.pesticidesAntibiotics.toString().toUpperCase(), '',
+          '', cycle.completeness.water.toString().toUpperCase(), ''
+        ].join(','))
+      )
+    ].join('\n');
+    writeFileSync(filepath, content, encoding);
   }
 };
 
@@ -80,7 +117,8 @@ const run = async () => {
     : listExistingCycles();
 
   console.log('Found', cycleIds.length, 'cycles for', productName, 'in', countryName);
-  return Promise.all(cycleIds.map(downloadCycle));
+  const cycles = await Promise.all(cycleIds.map(downloadCycle));
+  return cycles?.length ? generateCSV(cycles.filter(Boolean)) : null;
 };
 
 run().then(() => process.exit(0)).catch(err => {
