@@ -44,7 +44,7 @@ def posterior_by_country(df_prior: pd.DataFrame, data, country_id: str, term_id:
     except ImportError:
         raise ImportError("Run `pip install pymc==4` to use this functionality")
 
-    if sigma_country > 0:
+    if all([mu_country, sigma_country]) and sigma_country > 0:
         with pm.Model():
             mu = pm.TruncatedNormal('mu', mu=mu_country, sigma=sigma_country, lower=0)
             sd = pm.HalfNormal('sd', sigma=sigma_country)
@@ -74,7 +74,6 @@ FILTER_COLUMNS_BY_TERM_TYPE = {
 
 def _related_columns_only(term_id: str):
     term = download_hestia(term_id)
-    print(term_id, term)
     return FILTER_COLUMNS_BY_TERM_TYPE.get(term.get('termType'))(term)
 
 
