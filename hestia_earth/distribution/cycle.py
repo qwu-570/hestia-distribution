@@ -5,7 +5,9 @@ from hestia_earth.schema import TermTermType
 from hestia_earth.utils.model import find_primary_product, filter_list_term_type
 from hestia_earth.utils.tools import list_sum, list_average, flatten
 from hestia_earth.utils.api import download_hestia
+
 from .utils.cycle import INDEX_COLUMN, YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
+from .utils.property import get_property_by_id
 
 
 FERTILISER_TERM_TYPES = [
@@ -19,9 +21,37 @@ TYPE_TO_COLUMN = {
     TermTermType.WATER.value: IRRIGATION_COLUMN
 }
 
+_CONVERT_FROM_KG_MASS = {
+    'kg N': 'nitrogenContent',
+    'kg P2O5': 'phosphateContentAsP2O5',
+    'kg K2O': 'potassiumContentAsK2O'
+}
+
+_TERM_IDS = [
+    'organicNitrogenFertiliserUnspecifiedKgN',
+    'organicPhosphorusFertiliserUnspecifiedKgP2O5',
+    'organicPotassiumFertiliserUnspecifiedKgK2O'
+]
+
 
 def _nansum(val1: float, val2: float):
     return np.nan if all([np.isnan(val1), np.isnan(val2)]) else np.nansum([val1, val2])
+
+
+def _convert_to_nutrient(input_node: dict, nutrient_unit: str = 'kg N'):
+    nutrient = _CONVERT_FROM_KG_MASS.get(nutrient_unit, '')
+    prop = get_property_by_id(input_node, nutrient)
+    nutrient_content = prop.get('value')
+    input_value = list_sum(input_node.get('value', []), None)
+    return np.nan if any([nutrient_content is None, input_value is None]) else input_value * nutrient_content / 100
+
+
+def _get_fert_composition(input: dict):
+    def _get_term_dict(term_id: str):
+        term = download_hestia(term_id)
+        return {'term': term, 'value': [_convert_to_nutrient(input, term.get('units'))]}
+
+    return [_get_term_dict(t) for t in _TERM_IDS] if 'KgMass' in input.get('term', {}).get('@id') else [input]
 
 
 def _get_fert_group(input: dict):
@@ -31,13 +61,16 @@ def _get_fert_group(input: dict):
 
 def get_input_group(input: dict):
     term_type = input.get('term', {}).get('termType')
-    return _get_fert_group(input) if 'Fertiliser' in term_type else TYPE_TO_COLUMN[term_type]
+    return _get_fert_group(input) if 'Fertiliser' in term_type else TYPE_TO_COLUMN.get(term_type)
 
 
-def group_inputs(inputs: list, convert_nan_to_zero: bool = False):
+def _group_fert_inputs(inputs: list, convert_nan_to_zero: bool = False):
+    # decomposit compost fertilisers, by replacing original input with decompisit inputs
+    fert_inputs = reduce(lambda p, c: p + _get_fert_composition(c), inputs, [])
+
     def exec(group: dict, group_key: str):
         sum_inputs = list_sum(flatten([
-            input.get('value', []) for input in inputs if get_input_group(input) == group_key
+            input.get('value', []) for input in fert_inputs if get_input_group(input) == group_key
         ]), np.nan)
         sum_inputs = 0 if np.isnan(sum_inputs) and convert_nan_to_zero else sum_inputs
         return {**group, group_key: sum_inputs}
@@ -56,7 +89,7 @@ def sum_fertilisers(cycle: dict):
         ])
     ]
     convert_nan_to_zero = cycle.get('completeness', {}).get('fertiliser', False)
-    values = reduce(group_inputs(fertilisers, convert_nan_to_zero), FERTILISER_COLUMNS, {})
+    values = reduce(_group_fert_inputs(fertilisers, convert_nan_to_zero), FERTILISER_COLUMNS, {})
     return values
 
 

@@ -2,7 +2,7 @@ from hestia_earth.utils.model import find_primary_product
 
 from tests.utils import is_empty
 from tests.integration.utils import load_posterior_cycles, validate_value, calculate_false_rates
-from hestia_earth.distribution.utils.cycle import get_input_ids
+from hestia_earth.distribution.utils.cycle import get_fert_ids
 from hestia_earth.distribution.posterior_fert import get_post
 from hestia_earth.distribution.cycle import sum_fertilisers
 
@@ -35,7 +35,7 @@ def _validate_cycle(cycle: dict):
 
     fertilisers_values = sum_fertilisers(cycle)
     passes = []
-    for val, fert_id in zip(fertilisers_values.values(), get_input_ids()):
+    for val, fert_id in zip(fertilisers_values.values(), get_fert_ids()):
         mu, sd = _load_posterior(country_id, product_id, fert_id)
         passes.append(validate_value(val, mu, sd))
     return all(passes)
