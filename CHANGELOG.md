@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.14](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.13...v0.0.14) (2023-07-07)
+
+
+### Bug Fixes
+
+* **likelihood:** fix grouping value for fertilisers in `kg` ([a30245d](https://gitlab.com/hestia-earth/hestia-distribution/commit/a30245d2aa595bbf41bfe817cc12e3ff0101e212))
+* **likelihood:** write to file even if no cycles found ([80e64cf](https://gitlab.com/hestia-earth/hestia-distribution/commit/80e64cffe4fac691064372e03a716996b668ae89))
+
 ### [0.0.13](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.12...v0.0.13) (2023-06-30)
 
 
