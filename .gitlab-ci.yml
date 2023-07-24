@@ -43,6 +43,9 @@ validate-jsonld:
 
 test:
   stage: test
+  variables:
+    AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID_RO
+    AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY_RO
   script:
     - source envs/.dev.env
     - pip install pytest-cov pytest-xdist coverage
