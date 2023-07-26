@@ -26,9 +26,9 @@ def validate_value(value: float, mu: float, sd: float, Z: float = 1.96):
 
 
 def calculate_false_rates(results: list, expected: list):
-    results = np.array(results).astype(bool)
-    expected = np.array(expected).astype(bool)
-    false_pos = len([f for f in np.where(results)[0] if f in np.where(~expected)[0]]) / len(results)
-    false_neg = len([f for f in np.where(~results)[0] if f in np.where(expected)[0]]) / len(results)
+    res = np.array(results).astype(bool)
+    exp = np.array(expected).astype(bool)
+    false_pos = len([f for f in np.where(res)[0] if f in np.where(~exp)[0]]) / len(res) if len(res) > 0 else 0
+    false_neg = len([f for f in np.where(~res)[0] if f in np.where(exp)[0]]) / len(res) if len(res) > 0 else 0
     print(f"False positive rate: {false_pos}, false negative rate: {false_neg}")
     return false_pos, false_neg
