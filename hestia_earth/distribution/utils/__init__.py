@@ -44,7 +44,7 @@ def get_stats_from_df(df, column: str, row_id: str):
     try:
         yield_stats = df.loc[row_id][column]
         # this happens when read priors in from a CSV file
-        vals = [float(v) for v in yield_stats.strip('()').split(',')] if type(yield_stats) == str else yield_stats
+        vals = [float(v) for v in yield_stats.strip('()').split(',')] if isinstance(yield_stats, str) else yield_stats
         return vals[0], vals[1]  # mu, sigma
     except Exception:
         return None, None  # data could not be parsed
@@ -57,7 +57,7 @@ def df_to_csv_buffer(df: pd.DataFrame):
 
 
 def drop_incomplete_cycles(df: pd.DataFrame, col_suffix: str = 'completeness'):
-    df = df.to_frame() if type(df) == pd.Series else df
+    df = df.to_frame() if isinstance(df, pd.Series) else df
     columns = [col for col in df.columns if col.startswith(col_suffix)]
     for col in columns:
         df = df[df[col]].drop(col, axis=1)

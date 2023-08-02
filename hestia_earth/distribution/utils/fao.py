@@ -184,7 +184,7 @@ def get_fao_irrigation(country_id: str, n_years: int = 10):
 
     rates = [_get_irrigation_rates(ir, land) for ir in irri_columns for land in land_columns]
 
-    return next((r for r in rates if type(r[0]) == np.ndarray), [])
+    return next((r for r in rates if isinstance(r[0], np.ndarray)), [])
 
 
 def get_mean_std_per_country_per_product(term_id: str, country_id: str, get_fao_func):

@@ -79,7 +79,7 @@ def get_prior_by_country_by_product(filepath: str, country_id: str, term_id: str
     country_name = ' '.join(country_id.split(NO_VALUE)[1:])
     vals = df_stats.loc[term_id, country_id]
 
-    if type(vals) == float:
+    if isinstance(vals, float):
         logger.error(f'No result of {term_id} from {country_name}')
         return None
 
@@ -123,7 +123,7 @@ def get_countries_priors(term_ids: list, get_fao_func):
                 output_values.append(None)
         value = _weighted_avg_and_cov(means, weights) if sum(weights) > 0 else np.nan
         world_means[term_index] = value
-        df.loc[term_id, :] = _update_stats_with_cov(output_values, value[1]) if type(value) != float else np.nan
+        df.loc[term_id, :] = _update_stats_with_cov(output_values, value[1]) if not isinstance(value, float) else np.nan
 
     df[WEIGHTED_AVG_HEADER] = world_means.tolist()
 

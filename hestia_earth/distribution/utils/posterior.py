@@ -186,7 +186,7 @@ def update_all_post_data(
             except KeyError:
                 # data on product or country or input does not exist
                 data = np.nan
-            df.loc[product_id, column] = str(data) if type(data) != float else NO_VALUE
+            df.loc[product_id, column] = str(data) if not isinstance(data, float) else NO_VALUE
 
     df.index.rename(INDEX_COLUMN, inplace=True)
     write_to_storage(filepath, df_to_csv_buffer(df))

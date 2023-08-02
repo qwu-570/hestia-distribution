@@ -1,5 +1,6 @@
 from hestia_earth.utils.api import search, download_hestia
 from hestia_earth.utils.tools import non_empty_list
+from hestia_earth.schema import CycleFunctionalUnit
 
 from ..log import logger
 
@@ -82,6 +83,11 @@ def find_cycles(country_id: str, product_id: str, limit: int, recalculated: bool
                 {
                     'match': {
                         'site.country.name.keyword': country_name
+                    }
+                },
+                {
+                    'match': {
+                        'functionalUnit': CycleFunctionalUnit._1_HA.value
                     }
                 }
             ],
