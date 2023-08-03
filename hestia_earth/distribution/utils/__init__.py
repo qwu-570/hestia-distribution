@@ -34,7 +34,7 @@ def get_country_ids():
         'termType': TermTermType.REGION.value,
         'gadmLevel': 0
     }, 1000)
-    return list(map(lambda n: n['@id'], terms))
+    return sorted(list(map(lambda n: n['@id'], terms)))
 
 
 def is_nonempty_str(value): return (type(value) in [str, np.str_, np.string_]) and value != '' and value != NO_VALUE
