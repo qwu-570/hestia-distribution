@@ -23,7 +23,7 @@ cp requirements.txt layer/requirements.txt
 
 # remove libraries included in other layers
 sed -i -e 's/hestia_earth.utils>=0.10.0//g' layer/requirements.txt
-sed -i -e 's/numpy//g' layer/requirements.txt
+sed -i -e 's/numpy>=1.22.0//g' layer/requirements.txt
 sed -i -e 's/pandas>=1.2.0//g' layer/requirements.txt
 sed -i -e 's/pymc==4.4.0//g' layer/requirements.txt
 
