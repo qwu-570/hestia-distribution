@@ -12,7 +12,7 @@ Utils library to manipulate distributions on the Hestia platform
 By default, all output files will be stored under _./data_ folder.
 You can set the env variable `DISTRIBUTION_DATA_FOLDER` to store in a different folder.
 
-To get posterior distribution:
+### To get univariate posterior distribution:
 ```python
 from hestia_earth.distribution.posterior_yield import get_post_ensemble, get_post
 
@@ -21,6 +21,17 @@ mu_ensemble, sd_ensemble = get_post_ensemble('GADM-GBR', 'wheatGrain')
 
 # Or, if only instrested in the mean of the mu and sd values, run:
 mu, sd = get_post('GADM-GBR', 'wheatGrain')
+```
+
+### To calculate the probability of a set of values using bivariate distribution:
+```python
+from hestia_earth.distribution.utils.MCMC_bivariate import calculate_fit_2d
+
+# get the likelihood of a candidate based on the bivariate distribution between Grain
+# yield and Nitrogen fertiliser usage of a given country and a given product, run:
+yield_value = 8500
+n_use = 200
+likelihood = calculate_fit_2d([n_use, yield_value], 'GADM-GBR', 'wheatGrain', to_plot=True)
 ```
 
 ## Advance Usage

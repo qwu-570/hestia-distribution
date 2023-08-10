@@ -1,0 +1,71 @@
+### Usage
+### pip install seaborn
+import argparse
+import numpy as np
+import matplotlib.pyplot as plt
+from dotenv import load_dotenv
+
+
+load_dotenv()
+
+
+from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS
+from hestia_earth.distribution.utils.MCMC_bivariate import _fit_user_data_2d, _get_df_bounds
+from hestia_earth.distribution.likelihood import generate_likl_file
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--output', type=str, default='yield_vs_n.png',
+                    help='Filepath to save the result to as PNG.')
+parser.add_argument('--y', type=int, required=True,
+                    help='Candidate grain yield value (kg/ha) to be tested.')
+parser.add_argument('--n', type=int, required=True,
+                    help='Candidate nitrogen usage (kgN/ha) to be tested.')
+parser.add_argument('--country-id', type=str, required=True,
+                    help='Region `@id` from Hestia glossary')
+parser.add_argument('--product-id', type=str, required=True,
+                    help='Product term `@id` from Hestia glossary')
+parser.add_argument('--threshold', type=float, default=0.95,
+                    help='Percentile threshold to be accepted')
+args = parser.parse_args()
+
+
+def main():
+    plot_bivariate([args.n, args.y], args.country_id, args.product_id,
+                   [FERTILISER_COLUMNS[0], YIELD_COLUMN],
+                   args.output, args.threshold)
+
+
+def plot_bivariate(candidate: list, country_id: str, product_id: str, columns: list,
+                   output_file: str, threshold: float = 0.95):
+
+    df = generate_likl_file(country_id, product_id)
+    likelihood, Z = _fit_user_data_2d(candidate, df, columns, return_z=True)
+
+    m1, m2, xmin, xmax, ymin, ymax = _get_df_bounds(df, columns)
+
+    # plot Z
+    fig, ax = plt.subplots(figsize=(8, 8))
+    im1 = ax.imshow(np.rot90(Z), cmap=plt.cm.gist_earth_r,
+                    extent=[xmin, xmax, ymin, ymax])
+    ax.plot(m1, m2, 'k.', markersize=1)
+    ax.set_xlim([xmin, xmax])
+    ax.set_ylim([ymin, ymax])
+
+    # plot candidate
+    marker = 'ro' if likelihood < 1 - threshold else 'co'
+    ax.plot(candidate[0], candidate[1], marker,
+            label=f'Candidate {candidate} stands above {likelihood:.2%} of samples.')
+
+    plt.gca().set_aspect('auto', adjustable='datalim')
+    plt.legend()
+    plt.colorbar(im1)
+    plt.title(f"Where your data stand, 2D Distribution ({columns[1].split(' (')[0]} vs {columns[0].split('(')[0]})")
+    plt.xlabel(columns[0])
+    plt.ylabel(columns[1])
+
+    plt.savefig(output_file, format='png')
+
+
+if __name__ == "__main__":
+    main()
