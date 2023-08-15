@@ -24,22 +24,20 @@ def _get_df_bounds(df, columns):
 
 def _fit_user_data_2d(candidate, df, columns=list, return_z: bool = False):
     m1, m2, xmin, xmax, ymin, ymax = _get_df_bounds(df, columns)
+    plottable = xmin != xmax and ymin != ymax
 
     X, Y = np.mgrid[xmin:xmax:100j, ymin:ymax:100j]
     positions = np.vstack([X.ravel(), Y.ravel()])
 
     values = np.vstack([m1, m2])
-    kernel = st.gaussian_kde(values)
-    Z = np.reshape(kernel(positions).T, X.shape)
-    Z = Z / Z.sum()
-
-    likelihood = _compute_MC_likelihood(candidate, kernel)
+    likelihood = _compute_MC_likelihood(candidate, st.gaussian_kde(values)) if plottable else None
 
     def calculate_Z():
+        kernel = st.gaussian_kde(values)
         Z = np.reshape(kernel(positions).T, X.shape)
         return Z / Z.sum()
 
-    return likelihood, calculate_Z() if return_z else None
+    return likelihood, calculate_Z() if return_z and plottable else [[xmin, xmax], [ymin, ymax]]
 
 
 def calculate_fit_2d(candidate: list, country_id: str, product_id: str,

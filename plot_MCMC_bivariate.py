@@ -19,8 +19,12 @@ parser.add_argument('--output', type=str, default='yield_vs_n.png',
                     help='Filepath to save the result to as PNG.')
 parser.add_argument('--y', type=int, required=True,
                     help='Candidate grain yield value (kg/ha) to be tested.')
-parser.add_argument('--n', type=int, required=True,
-                    help='Candidate nitrogen usage (kgN/ha) to be tested.')
+parser.add_argument('--n', type=int, default=None,
+                    help='Candidate Nitrogen usage (kgN/ha) to be tested.')
+parser.add_argument('--p', type=int, default=None,
+                    help='Candidate Phosphorus usage (kgP2O5/ha) to be tested.')
+parser.add_argument('--k', type=int, default=None,
+                    help='Candidate Potassium usage (kgK2O  /ha) to be tested.')
 parser.add_argument('--country-id', type=str, required=True,
                     help='Region `@id` from Hestia glossary')
 parser.add_argument('--product-id', type=str, required=True,
@@ -31,8 +35,18 @@ args = parser.parse_args()
 
 
 def main():
-    plot_bivariate([args.n, args.y], args.country_id, args.product_id,
-                   [FERTILISER_COLUMNS[0], YIELD_COLUMN],
+    if args.n is not None:
+        var_name = args.n
+        col_name = FERTILISER_COLUMNS[0]  # 'n'
+    elif args.p is not None:
+        var_name = args.p
+        col_name = FERTILISER_COLUMNS[1]  # 'p'
+    elif args.k is not None:
+        var_name = args.k
+        col_name = FERTILISER_COLUMNS[2]  # 'k'
+
+    plot_bivariate([var_name, args.y], args.country_id, args.product_id,
+                   [col_name, YIELD_COLUMN],
                    args.output, args.threshold)
 
 
@@ -42,29 +56,31 @@ def plot_bivariate(candidate: list, country_id: str, product_id: str, columns: l
     df = generate_likl_file(country_id, product_id)
     likelihood, Z = _fit_user_data_2d(candidate, df, columns, return_z=True)
 
-    m1, m2, xmin, xmax, ymin, ymax = _get_df_bounds(df, columns)
+    if likelihood != None:
 
-    # plot Z
-    fig, ax = plt.subplots(figsize=(8, 8))
-    im1 = ax.imshow(np.rot90(Z), cmap=plt.cm.gist_earth_r,
-                    extent=[xmin, xmax, ymin, ymax])
-    ax.plot(m1, m2, 'k.', markersize=1)
-    ax.set_xlim([xmin, xmax])
-    ax.set_ylim([ymin, ymax])
+        m1, m2, xmin, xmax, ymin, ymax = _get_df_bounds(df, columns)
 
-    # plot candidate
-    marker = 'ro' if likelihood < 1 - threshold else 'co'
-    ax.plot(candidate[0], candidate[1], marker,
-            label=f'Candidate {candidate} stands above {likelihood:.2%} of samples.')
+        # plot Z
+        fig, ax = plt.subplots(figsize=(8, 8))
+        im1 = ax.imshow(np.rot90(Z), cmap=plt.cm.gist_earth_r,
+                        extent=[xmin, xmax, ymin, ymax])
+        ax.plot(m1, m2, 'k.', markersize=1)
+        ax.set_xlim([xmin, xmax])
+        ax.set_ylim([ymin, ymax])
 
-    plt.gca().set_aspect('auto', adjustable='datalim')
-    plt.legend()
-    plt.colorbar(im1)
-    plt.title(f"Where your data stand, 2D Distribution ({columns[1].split(' (')[0]} vs {columns[0].split('(')[0]})")
-    plt.xlabel(columns[0])
-    plt.ylabel(columns[1])
+        # plot candidate
+        marker = 'ro' if likelihood < 1 - threshold else 'co'
+        ax.plot(candidate[0], candidate[1], marker,
+                label=f'Candidate {candidate} stands above {likelihood:.2%} of samples.')
 
-    plt.savefig(output_file, format='png')
+        plt.gca().set_aspect('auto', adjustable='datalim')
+        plt.legend()
+        plt.colorbar(im1)
+        plt.title(f"Where your data stand, 2D Distribution ({columns[1].split(' (')[0]} vs {columns[0].split('(')[0]})")
+        plt.xlabel(columns[0])
+        plt.ylabel(columns[1])
+
+        plt.savefig(output_file, format='png')
 
 
 if __name__ == "__main__":
