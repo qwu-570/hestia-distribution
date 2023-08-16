@@ -143,14 +143,27 @@ def sum_water(cycle: dict):
     return 0 if np.isnan(value) and cycle.get('completeness', {}).get('water', False) else value
 
 
+def sum_yield(cycle: dict):
+    product = find_primary_product(cycle) or {}
+    products = [
+        p for p in cycle.get('products', []) if all([
+            p.get('term', {}).get('@id') == product.get('term', {}).get('@id'),
+            list_average(p.get('value', []), 0) > 0
+        ])
+    ]
+    value = list_sum(flatten([list_average(p.get('value', [])) for p in products]))
+    return np.nan if np.isnan(value) else value
+
+
 def group_cycle_inputs(cycle: dict, brandname_to_ai: dict = {}):
     fertilisers_values = sum_fertilisers(cycle)
     pesticides_value = sum_pesticides(cycle, brandname_to_ai)
     water_values = sum_water(cycle)
+    yield_value = sum_yield(cycle)
 
     return {
         INDEX_COLUMN: cycle.get('@id'),
-        YIELD_COLUMN: list_average((find_primary_product(cycle) or {}).get('value', []), np.nan),
+        YIELD_COLUMN: yield_value,
         'completeness.products': cycle.get('completeness', {}).get('products', False),
         **fertilisers_values,
         'completeness.fertiliser': cycle.get('completeness', {}).get('fertiliser', False),

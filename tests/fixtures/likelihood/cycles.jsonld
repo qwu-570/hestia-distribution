@@ -70,6 +70,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -185,6 +186,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -288,6 +290,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       }
@@ -403,6 +406,7 @@
           4690
         ],
         "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       }
@@ -529,6 +533,7 @@
           4350
         ],
         "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       }
@@ -664,6 +669,7 @@
           4790
         ],
         "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       }
@@ -787,10 +793,26 @@
           "@id": "wheatGrain"
         },
         "value": [
-          10280
+          9280
         ],
         "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "variety": "variety 1",
         "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          1000
+        ],
+        "variety": "variety 3",
+        "primary": false,
         "@type": "Product"
       }
     ],
@@ -913,10 +935,26 @@
           "@id": "wheatGrain"
         },
         "value": [
-          10360
+          9360
         ],
         "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "variety": "variety 1",
         "primary": true,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          1000
+        ],
+        "variety": "variety 3",
+        "primary": false,
         "@type": "Product"
       }
     ],
@@ -1051,6 +1089,7 @@
           5700
         ],
         "description": "mean yields are transformed to normalise the data; original data in Supplementary Table 3",
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       }

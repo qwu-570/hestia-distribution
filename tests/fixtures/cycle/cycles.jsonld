@@ -40,7 +40,7 @@
         },
         "description": "Winter Wheat, grain",
         "value": [
-          7287.5
+          6287.5
         ],
         "properties": [
           {
@@ -70,6 +70,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -84,6 +85,21 @@
         "value": [
           148.8
         ],
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          1000
+        ],
+        "variety": "variety 3",
+        "primary": false,
         "@type": "Product"
       }
     ],
@@ -146,7 +162,7 @@
         },
         "description": "Winter Wheat, grain",
         "value": [
-          8247.142857142857
+          7247.142857142857
         ],
         "properties": [
           {
@@ -176,6 +192,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -190,6 +207,21 @@
         "value": [
           197.2
         ],
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          1000
+        ],
+        "variety": "variety 3",
+        "primary": false,
         "@type": "Product"
       }
     ],
@@ -278,7 +310,7 @@
         },
         "description": "Winter Wheat, grain",
         "value": [
-          8254.285714285716
+          7254.285714285716
         ],
         "properties": [
           {
@@ -308,6 +340,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -322,6 +355,21 @@
         "value": [
           170
         ],
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          1000
+        ],
+        "variety": "variety 3",
+        "primary": false,
         "@type": "Product"
       }
     ],
@@ -427,6 +475,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -516,7 +565,7 @@
         },
         "description": "Winter Wheat, grain",
         "value": [
-          7709.999999999999
+          6709.999999999999
         ],
         "properties": [
           {
@@ -546,6 +595,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -560,6 +610,21 @@
         "value": [
           175.6
         ],
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          1000
+        ],
+        "variety": "variety 3",
+        "primary": false,
         "@type": "Product"
       }
     ],
@@ -652,6 +717,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -758,6 +824,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -864,6 +931,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -955,6 +1023,7 @@
             "@type": "Property"
           }
         ],
+        "variety": "variety 1",
         "primary": true,
         "@type": "Product"
       },
@@ -1098,10 +1167,26 @@
           "@id": "wheatGrain"
         },
         "value": [
-          7731.958762886598
+          6731.958762886598
         ],
+        "variety": "variety 1",
         "primary": true,
         "economicValueShare": 100,
+        "@type": "Product"
+      },
+      {
+        "term": {
+          "@type": "Term",
+          "termType": "crop",
+          "name": "Wheat, grain",
+          "units": "kg",
+          "@id": "wheatGrain"
+        },
+        "value": [
+          1000
+        ],
+        "variety": "variety 3",
+        "primary": false,
         "@type": "Product"
       }
     ],
