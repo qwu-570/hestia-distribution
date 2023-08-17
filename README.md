@@ -31,7 +31,7 @@ from hestia_earth.distribution.utils.MCMC_bivariate import calculate_fit_2d
 # yield and Nitrogen fertiliser usage of a given country and a given product, run:
 yield_value = 8500
 n_use = 200
-likelihood = calculate_fit_2d([n_use, yield_value], 'GADM-GBR', 'wheatGrain', to_plot=True)
+likelihood = calculate_fit_2d([n_use, yield_value], 'GADM-GBR', 'wheatGrain')
 ```
 
 ## Advance Usage
@@ -112,3 +112,12 @@ python plot_posterior_yield.py --country-id="GADM-GBR" --product-id="wheatGrain"
 ```
 
 For more information, run `python plot_posterior_yield.py --help`.
+
+#### Plot bivariate distribution between Yield and fetiliser use
+
+In order to plot the bivariate distribution between Yield and N, P or K fetiliser use for a specific product and a specific country, run:
+```
+python plot_MCMC_bivariate.py --y=8500 --n=200 --country-id='GADM-GBR' --product-id='wheatGrain' --output='gbr-yield-vs-nitrogen.png'
+```
+
+For more information, run `python plot_MCMC_bivariate.py --help`.
