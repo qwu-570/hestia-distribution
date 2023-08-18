@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.15](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.14...v0.0.15) (2023-08-18)
+
+
+### Features
+
+* **likelihood:** restrict to cycles with functional unit of `1 ha` ([fe2f4a9](https://gitlab.com/hestia-earth/hestia-distribution/commit/fe2f4a98a8a1c4ea91852f6245186c773153b128))
+* return sorted list of countries ([7b09617](https://gitlab.com/hestia-earth/hestia-distribution/commit/7b09617763feccc49380f2ce09507f4c010c1db5))
+* **utils:** add bivariate plotting for pesticide and irrigation ([9edcbaf](https://gitlab.com/hestia-earth/hestia-distribution/commit/9edcbaf6ef46a7488f99d867b4696ac82c997e4f))
+* **utils:** add bivariate probability using mcmc method ([2481bad](https://gitlab.com/hestia-earth/hestia-distribution/commit/2481bad2ae09d813f8a63d5d4ba2c3e825a176f5))
+* **utils:** bivariate plotting for p and k fertilisers ([e82f564](https://gitlab.com/hestia-earth/hestia-distribution/commit/e82f564a47239e44888b984c0c7ac383dbb9c967))
+
+
+### Bug Fixes
+
+* **cycle:** sum yield of products with same term ([4692ffd](https://gitlab.com/hestia-earth/hestia-distribution/commit/4692ffd00a21eae41bb7ae41aa7cddcda5db1771)), closes [#45](https://gitlab.com/hestia-earth/hestia-distribution/issues/45)
+
 ### [0.0.14](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.13...v0.0.14) (2023-07-07)
 
 
