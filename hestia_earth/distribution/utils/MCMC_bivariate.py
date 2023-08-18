@@ -16,23 +16,24 @@ def _compute_MC_likelihood(candidate: list, kernel):
 def _get_df_bounds(df, columns):
     df = df[columns].dropna(axis=0, how='any')
     m1, m2 = df[columns[0]].to_list(), df[columns[1]].to_list()
-    xmin, xmax = min(m1), max(m1)
-    ymin, ymax = min(m2), max(m2)
-
-    return m1, m2, xmin, xmax, ymin, ymax
+    return (
+        m1, m2, min(m1), max(m1), min(m2), max(m2)
+    ) if len(m1) > 0 else (
+        [], [], None, None, None, None
+    )
 
 
 def _fit_user_data_2d(candidate, df, columns=list, return_z: bool = False):
     m1, m2, xmin, xmax, ymin, ymax = _get_df_bounds(df, columns)
-    plottable = xmin != xmax and ymin != ymax
-
-    X, Y = np.mgrid[xmin:xmax:100j, ymin:ymax:100j]
-    positions = np.vstack([X.ravel(), Y.ravel()])
+    plottable = xmin != xmax and ymin != ymax and m1 != [] and m2 != []
 
     values = np.vstack([m1, m2])
     likelihood = _compute_MC_likelihood(candidate, st.gaussian_kde(values)) if plottable else None
 
     def calculate_Z():
+        X, Y = np.mgrid[xmin:xmax:100j, ymin:ymax:100j]
+        positions = np.vstack([X.ravel(), Y.ravel()])
+
         kernel = st.gaussian_kde(values)
         Z = np.reshape(kernel(positions).T, X.shape)
         return Z / Z.sum()

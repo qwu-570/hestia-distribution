@@ -9,7 +9,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS
+from hestia_earth.distribution.cycle import (
+    YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
+)
 from hestia_earth.distribution.utils.MCMC_bivariate import _fit_user_data_2d, _get_df_bounds
 from hestia_earth.distribution.likelihood import generate_likl_file
 
@@ -24,7 +26,11 @@ parser.add_argument('--n', type=int, default=None,
 parser.add_argument('--p', type=int, default=None,
                     help='Candidate Phosphorus usage (kgP2O5/ha) to be tested.')
 parser.add_argument('--k', type=int, default=None,
-                    help='Candidate Potassium usage (kgK2O  /ha) to be tested.')
+                    help='Candidate Potassium usage (kgK2O/ha) to be tested.')
+parser.add_argument('--pest', type=float, default=None,
+                    help='Total pesticide usage (kg active ingredient / ha) to be tested.')
+parser.add_argument('--water', type=float, default=None,
+                    help='Total irrigation water usage (m3 / ha) to be tested.')
 parser.add_argument('--country-id', type=str, required=True,
                     help='Region `@id` from Hestia glossary')
 parser.add_argument('--product-id', type=str, required=True,
@@ -44,6 +50,12 @@ def main():
     elif args.k is not None:
         var_name = args.k
         col_name = FERTILISER_COLUMNS[2]  # 'k'
+    elif args.pest is not None:
+        var_name = args.pest
+        col_name = PESTICIDE_COLUMN  # 'pesticide'
+    elif args.water is not None:
+        var_name = args.water
+        col_name = IRRIGATION_COLUMN  # 'water'
 
     plot_bivariate([var_name, args.y], args.country_id, args.product_id,
                    [col_name, YIELD_COLUMN],
