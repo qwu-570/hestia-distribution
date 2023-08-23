@@ -37,8 +37,8 @@
     "country": {
       "@type": "Term",
       "termType": "region",
-      "name": "France",
-      "@id": "GADM-FRA"
+      "name": "United Kingdom",
+      "@id": "GADM-GBR"
     }
   },
   "products": [
