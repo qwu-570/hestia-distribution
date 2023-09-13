@@ -12,7 +12,7 @@ load_dotenv()
 from hestia_earth.distribution.cycle import (
     YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
 )
-from hestia_earth.distribution.utils.MCMC_bivariate import _fit_user_data_2d, _get_df_bounds
+from hestia_earth.distribution.utils.MCMC_mv import _fit_user_data_mv, _get_df_bounds
 from hestia_earth.distribution.likelihood import generate_likl_file
 
 
@@ -66,7 +66,7 @@ def plot_bivariate(candidate: list, country_id: str, product_id: str, columns: l
                    output_file: str, threshold: float = 0.95):
 
     df = generate_likl_file(country_id, product_id)
-    likelihood, Z = _fit_user_data_2d(candidate, df, columns, return_z=True)
+    likelihood, Z = _fit_user_data_mv(candidate, df, columns, return_z=True)
 
     if likelihood != None:
 

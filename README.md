@@ -120,4 +120,10 @@ In order to plot the bivariate distribution between Yield and N, P or K fetilise
 python plot_MCMC_bivariate.py --y=8500 --n=200 --country-id='GADM-GBR' --product-id='wheatGrain' --output='gbr-yield-vs-nitrogen.png'
 ```
 
+Or
+
+```
+python plot_MCMC_mv.py --y=8500 --n=200 --p=50 --k=50  --pest=5  --country-id='GADM-GBR' --product-id='wheatGrain' --output='gbr-yield-vs-nitrogen.png'
+```
+
 For more information, run `python plot_MCMC_bivariate.py --help`.

@@ -23,7 +23,7 @@ def _get_df_bounds(df, columns):
     return [[r[i] for r in results] for i in range(3)]  # [m, mins, maxs]
 
 
-def _fit_user_data_mv(candidate, df, columns=list, return_z: bool = False):
+def _fit_user_data_mv(candidate, df, columns=list, return_z: bool = False, dim_x: int = 0, dim_y: int = 1):
     m, mins, maxs = _get_df_bounds(df, columns)
 
     plottable = all([m[i] != [] and mins[i] != maxs[i] for i in range(len(m))])
@@ -40,7 +40,9 @@ def _fit_user_data_mv(candidate, df, columns=list, return_z: bool = False):
         Z = np.reshape(kernel(positions).T, X.shape)
         return Z / Z.sum()
 
-    return likelihood, calculate_Z() if return_z and plottable else [[mins[0], maxs[0]], [[mins[1], maxs[1]]]]
+    return likelihood, calculate_Z(dim_x, dim_y) if return_z and plottable else [
+           [mins[dim_x], maxs[dim_x]], [[mins[dim_y], maxs[dim_y]]]
+           ]
 
 
 def calculate_fit_mv(candidate: list, country_id: str, product_id: str,
@@ -65,6 +67,7 @@ def calculate_fit_mv(candidate: list, country_id: str, product_id: str,
         'Nitrogen (kg N)' and 'Grain yield (kg/ha)'
     return_z: bool
         Whether to calculate Z for plotting. Defaults to `False`.
+        Only set to 'True' when plotting 2D distributions.
 
     Returns
     -------
