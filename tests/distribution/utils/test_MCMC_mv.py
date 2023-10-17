@@ -74,3 +74,10 @@ def test_calculate_fit_2d_yield_vs_npk(*args):
                                            columns=FERTILISER_COLUMNS[:3] + [YIELD_COLUMN])
     assert likelihood_a < 0.05
     assert likelihood_b > 0.9
+
+
+@patch(f"{class_path}.generate_likl_file", side_effect=fake_generate_likl_file('utils'))
+def test_calculate_fit_2d_return_z(*args):
+    likelihood, Z = calculate_fit_2d([180, 8500], 'GADM-GBR', 'wheatGrain', return_z=True)
+    assert likelihood > 0.05
+    assert Z.shape == (100, 100)

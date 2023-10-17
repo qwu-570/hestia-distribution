@@ -19,7 +19,9 @@ def _get_data_bounds(data: list):
 
 def _get_df_bounds(df, columns):
     df = df[columns].dropna(axis=0, how='any')
-    results = [_get_data_bounds(df[col].to_list()) for col in columns]
+    results = [_get_data_bounds(df[col].to_list()) for col in columns] if len(df) > 0 else (
+            [None, None, None]
+    )
     return [[r[i] for r in results] for i in range(3)]  # [m, mins, maxs]
 
 
