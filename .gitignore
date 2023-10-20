@@ -9,7 +9,6 @@ coverage/
 .coverage
 coverage.xml
 layer/python/
-layer/requirements.txt*
 *.zip
 .env
 samples/

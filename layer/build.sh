@@ -18,15 +18,6 @@ PACKAGE_VERSION=$(cat $PACKAGE_PATH \
   | sed 's/[",]//g' \
   | tr -d '[[:space:]]')
 
-# create requirements.txt
-cp requirements.txt layer/requirements.txt
-
-# remove libraries included in other layers
-sed -i -e 's/hestia_earth.utils>=0.10.0//g' layer/requirements.txt
-sed -i -e 's/numpy>=1.22.0//g' layer/requirements.txt
-sed -i -e 's/pandas>=1.2.0//g' layer/requirements.txt
-sed -i -e 's/pymc==4.4.0//g' layer/requirements.txt
-
 docker run --rm -v $(pwd):/var/task public.ecr.aws/sam/build-python3.9 pip install -r layer/requirements.txt -t $PKG_PATH
 
 # copy the current library
