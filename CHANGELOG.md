@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.1.0](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.15...v0.1.0) (2023-10-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* **mcmc:** Requires pymc version `5.0.2`.
+
+### Features
+
+* **distribution:** replace bivariate with multivariate distribution ([ef655b0](https://gitlab.com/hestia-earth/hestia-distribution/commit/ef655b0c26f043cb0ad5bb32e7bed847fe9ae4fe)), closes [#48](https://gitlab.com/hestia-earth/hestia-distribution/issues/48)
+* **mcmc:** multivariate posterior with yield and fertiliser inputs ([83b18ed](https://gitlab.com/hestia-earth/hestia-distribution/commit/83b18ed5547653d9ba6121da77ea0867ff998d5f))
+
 ### [0.0.15](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.14...v0.0.15) (2023-08-18)
 
 
