@@ -66,7 +66,7 @@ deploy-dev:
   script:
     - python setup.py sdist bdist_wheel
     - pip install twine
-    - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --repository-url https://test.pypi.org/legacy/ dist/* || true
+    - twine upload -u $PYPI_USERNAME -p $PYPI_TOKEN_TEST --repository-url https://test.pypi.org/legacy/ dist/* || true
     - twine upload -u npm -p $GITLAB_NPM_TOKEN --repository-url https://$GITLAB_PYPI_URL dist/* || true
   only:
     - develop
@@ -76,7 +76,7 @@ deploy:
   script:
     - python setup.py sdist bdist_wheel
     - pip install twine
-    - twine upload -u $PYPI_USERNAME -p $PYPI_PASSWORD --skip-existing dist/*
+    - twine upload -u $PYPI_USERNAME -p $PYPI_TOKEN --skip-existing dist/*
   only:
     - tags
 
