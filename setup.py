@@ -31,6 +31,6 @@ setup(
     install_requires=REQUIRES,
     python_requires='>=3',
     extras_require={
-        "stats": ["pymc==4.4.0"]
+        "stats": ["pymc==4.4.0", "scipy"]
     }
 )

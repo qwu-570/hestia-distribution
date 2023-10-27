@@ -70,15 +70,15 @@ def plot_bivariate(candidate: list, country_id: str, product_id: str, columns: l
 
     if likelihood != None:
 
-        m1, m2, xmin, xmax, ymin, ymax = _get_df_bounds(df, columns)
+        m, mins, maxs = _get_df_bounds(df, columns)
 
         # plot Z
         fig, ax = plt.subplots(figsize=(8, 8))
         im1 = ax.imshow(np.rot90(Z), cmap=plt.cm.gist_earth_r,
-                        extent=[xmin, xmax, ymin, ymax])
-        ax.plot(m1, m2, 'k.', markersize=1)
-        ax.set_xlim([xmin, xmax])
-        ax.set_ylim([ymin, ymax])
+                        extent=[mins[0], maxs[0], mins[1], maxs[1]])
+        ax.plot(m[0], m[1], 'k.', markersize=1)
+        ax.set_xlim([mins[0], maxs[0]])
+        ax.set_ylim([mins[1], maxs[1]])
 
         # plot candidate
         marker = 'ro' if likelihood < 1 - threshold else 'co'

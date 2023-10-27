@@ -15,7 +15,10 @@ from hestia_earth.distribution.utils.cycle import (
     YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN,
     _FERT_GROUPS
 )
-from hestia_earth.distribution.utils.MCMC_mv import _fit_user_data_mv, _get_df_bounds
+from hestia_earth.distribution.utils.MCMC_mv import (
+    _fit_user_data_mv, _get_df_bounds, read_mv, _mv_filename, MV_COLUMNS,
+    find_likelihood_from_static_file
+)
 from hestia_earth.distribution.likelihood import generate_likl_file
 from hestia_earth.distribution.posterior_yield import get_post_ensemble as get_yield_ensemble
 from hestia_earth.distribution.posterior_fert import get_post_ensemble as get_fert_ensemble
@@ -54,32 +57,37 @@ def main():
         FERTILISER_COLUMNS[0]: args.n,
         FERTILISER_COLUMNS[1]: args.p,
         FERTILISER_COLUMNS[2]: args.k,
-        PESTICIDE_COLUMN: args.pest,
-        IRRIGATION_COLUMN: args.water
+        PESTICIDE_COLUMN: args.pest,  # if give, on-demand mv calculation will be triggered
+        IRRIGATION_COLUMN: args.water  # if give, on-demand mv calculation will be triggered
     }
 
     inputs = {k: v for k, v in inputs.items() if v is not None}
 
-    plot_multivariate(list(inputs.values())+[args.y], args.country_id, args.product_id,
+    if args.pest != None or args.water != None:
+        plot_multivariate_on_demand(list(inputs.values())+[args.y], args.country_id, args.product_id,
                    list(inputs.keys())+[YIELD_COLUMN],
                    args.output, args.threshold, args.background)
+    else:
+        plot_multivariate_static(list(inputs.values())+[args.y], args.country_id, args.product_id,
+                   args.output, args.threshold)
 
 
-def plot_multivariate(candidate: list, country_id: str, product_id: str, columns: list,
+def plot_multivariate_static(candidate: list, country_id: str, product_id: str,
+                   output_file: str, threshold: float = 0.95):
+
+    likl, loc = find_likelihood_from_static_file(candidate, country_id, product_id)
+    plt.imshow(likl[:][loc[1]][loc[2]][:])  # plot N vs Yield 
+    plt.plot(candidate[3], candidate[0], color='r')
+
+
+def plot_multivariate_on_demand(candidate: list, country_id: str, product_id: str, columns: list,
                    output_file: str, threshold: float = 0.95, use_posterior_background: bool = False):
     df = generate_likl_file(country_id, product_id)
 
     if use_posterior_background:
         columns = FERTILISER_COLUMNS[:3] + [PESTICIDE_COLUMN, YIELD_COLUMN]
         df_background = cycle_yield_distribution({})
-        '''
-        trace, _post_pred, _means = posterior_mv(country_id, product_id)
-        df_background[YIELD_COLUMN] = np.concatenate(trace['posterior']['mu'].T[0])
-        df_background[FERTILISER_COLUMNS[0]] = np.concatenate(trace['posterior']['mu'].T[1])
-        df_background[FERTILISER_COLUMNS[1]] = np.concatenate(trace['posterior']['mu'].T[2])
-        df_background[FERTILISER_COLUMNS[2]] = np.concatenate(trace['posterior']['mu'].T[3])
-        df_background[PESTICIDE_COLUMN] = np.concatenate(trace['posterior']['mu'].T[4])
-        '''
+        
         df_background[YIELD_COLUMN] = np.concatenate(get_yield_ensemble(country_id, product_id)).flatten()
         for input_id in FERTILISER_COLUMNS[:3]:
             fert_id = _FERT_GROUPS[input_id.strip(')').split('kg ')[-1]]

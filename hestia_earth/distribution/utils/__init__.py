@@ -62,3 +62,15 @@ def drop_incomplete_cycles(df: pd.DataFrame, col_suffix: str = 'completeness'):
     for col in columns:
         df = df[df[col]].drop(col, axis=1)
     return df
+
+
+def _progress(values: list):
+    import os
+    # disable when using on AWS
+    if os.environ.get('AWS_REGION') is None:
+        try:
+
+            from tqdm import tqdm
+            return tqdm(values)
+        except ModuleNotFoundError:
+            return values

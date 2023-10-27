@@ -75,6 +75,14 @@ python generate_posterior_pest.py --country-id="GADM-GBR"
 
 Note: all commands above will update the same CSV file so they must not be run **at the same time**.
 
+
+### Generate multivariate distribution
+
+* In order to generate multivariate distribution (between yield and N, P, K fetiliser inputs) for a specific country and product, run:
+```
+python generate_MCMC_mv.py --country-id="GADM-GBR" --product-id="wheatGrain" --sample-size=10
+```
+
 ### Plotting
 
 #### Prior Yield
@@ -123,7 +131,13 @@ python plot_MCMC_bivariate.py --y=8500 --n=200 --country-id='GADM-GBR' --product
 Or
 
 ```
-python plot_MCMC_mv.py --y=8500 --n=200 --p=50 --k=50  --pest=5  --country-id='GADM-GBR' --product-id='wheatGrain' --output='gbr-yield-vs-nitrogen.png'
+python plot_MCMC_mv.py --y=8500 --n=200 --p=50 --k=50  --pest=5  --country-id='GADM-GBR' --product-id='wheatGrain' --output='gbr-yield-vs-nitrogen-on-demand.png'
+```
+
+Or
+
+```
+python plot_MCMC_mv.py --y=8500 --n=200 --p=50 --k=50  --country-id='GADM-GBR' --product-id='wheatGrain' --output='gbr-yield-vs-nitrogen-static.png'
 ```
 
 For more information, run `python plot_MCMC_bivariate.py --help`.

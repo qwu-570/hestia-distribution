@@ -5,12 +5,14 @@ import numpy as np
 from hestia_earth.schema import TermTermType
 from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.tools import non_empty_list
-from hestia_earth.utils.lookup import download_lookup
 
 from hestia_earth.distribution.log import logger
 from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
 from hestia_earth.distribution.likelihood import generate_likl_file
-from . import NO_VALUE, df_to_csv_buffer, get_stats_from_df, drop_incomplete_cycles
+from . import (
+    NO_VALUE, df_to_csv_buffer, get_stats_from_df, drop_incomplete_cycles,
+    get_product_ids, _progress
+)
 from .storage import file_exists, load_from_storage, write_to_storage
 from .cycle import get_input_ids
 
@@ -23,14 +25,6 @@ TERM_TYPE_TO_COLUMN = {
     TermTermType.PESTICIDEAI.value: PESTICIDE_COLUMN,
     TermTermType.WATER.value: IRRIGATION_COLUMN
 }
-
-
-def _progress(values: list):
-    try:
-        from tqdm import tqdm
-        return tqdm(values)
-    except ModuleNotFoundError:
-        return values
 
 
 def posterior_by_country(df_prior: pd.DataFrame, data, country_id: str, term_id: str, n_sample=500):
@@ -168,7 +162,7 @@ def update_all_post_data(
     df_prior: pd.DataFrame, country_id: str, product_ids: list = None, columns=[YIELD_COLUMN], overwrite: bool = True
 ):
     # generate for all products by default
-    product_ids = product_ids or download_lookup('crop.csv')['termid']
+    product_ids = product_ids or get_product_ids()
 
     # try to load existing file as it may contain other posterior data that should not be replaced
     filepath = f"{FOLDER}/posterior_{country_id}.csv"
