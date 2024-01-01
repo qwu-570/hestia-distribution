@@ -19,7 +19,7 @@ rm -rf layer.zip
 zip -r layer.zip python
 
 aws lambda publish-layer-version \
-    --region us-east-1 \
+    --region $REGION \
     --layer-name "hestia-$STAGE-python39-distribution" \
     --description "Distribution running on python 3.9" \
     --zip-file "fileb://layer.zip" \
