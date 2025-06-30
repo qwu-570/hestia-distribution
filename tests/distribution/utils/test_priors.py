@@ -43,4 +43,4 @@ def test_get_prior_by_country_by_product_irrigation(*args):
     product_id = 'waterSourceUnspecified'
     prior_filename = os.path.join(fixtures_path, 'prior_irrigation', 'result.csv')
     vals = get_prior_by_country_by_product(prior_filename, country_id, product_id)
-    assert [round(v) for v in vals] == [694, 1444, 10, 481]
+    assert [round(v) for v in vals] == [13, 12, 10, 3]

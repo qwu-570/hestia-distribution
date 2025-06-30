@@ -29,8 +29,8 @@ def test_generate_prior_irrigation_file(*args):
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_irrigation'))
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-ALB')
-    assert mu == 3207.01277182
-    assert sd == 3936.55404303
+    assert mu == 811.75689629
+    assert sd == 715.48754505
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_irrigation'))

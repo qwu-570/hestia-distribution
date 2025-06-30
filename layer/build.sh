@@ -18,6 +18,9 @@ PACKAGE_VERSION=$(cat $PACKAGE_PATH \
   | sed 's/[",]//g' \
   | tr -d '[[:space:]]')
 
+# create requirements.txt
+cp requirements.txt layer/requirements.txt
+
 docker run --rm -v $(pwd):/var/task public.ecr.aws/sam/build-python3.9 pip install -r layer/requirements.txt -t $PKG_PATH
 
 # copy the current library
