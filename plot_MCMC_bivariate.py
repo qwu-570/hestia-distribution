@@ -9,7 +9,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
-from hestia_earth.distribution.cycle import (
+from hestia_earth.distribution.utils.cycle import (
     YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
 )
 from hestia_earth.distribution.utils.MCMC_mv import _fit_user_data_mv, _get_df_bounds

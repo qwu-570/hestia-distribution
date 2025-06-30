@@ -1,1 +1,6 @@
-{"posterior": {"mu": [], "sd": []}}
+{
+  "posterior": {
+    "mu": [],
+    "sd": []
+  }
+}

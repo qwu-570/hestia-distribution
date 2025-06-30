@@ -12,22 +12,26 @@
     "defaultMethodClassification": "modelled",
     "endDate": "1998",
     "completeness": {
+      "soilAmendment": false,
+      "pesticideVeterinaryDrug": false,
+      "product": false,
+      "animalPopulation": true,
+      "otherChemical": false,
+      "operation": true,
+      "freshForage": true,
+      "ingredient": true,
+      "liveAnimalInput": true,
+      "seed": true,
+      "waste": true,
       "fertiliser": false,
-      "soilAmendments": false,
-      "pesticidesAntibiotics": false,
       "water": true,
       "electricityFuel": false,
-      "products": false,
       "cropResidue": false,
       "excreta": true,
       "animalFeed": true,
-      "other": false,
       "material": false,
-      "liveAnimals": true,
       "transport": true,
-      "waste": true,
-      "@type": "Completeness",
-      "operations": true
+      "@type": "Completeness"
     },
     "products": [
       {
@@ -113,7 +117,8 @@
       }
     ],
     "cycleDuration": 365,
-    "defaultMethodClassificationDescription": "description"
+    "defaultMethodClassificationDescription": "description",
+    "startDateDefinition": "harvest of previous crop"
   },
   {
     "@id": "yyynddii7ims",
@@ -128,22 +133,26 @@
     "defaultMethodClassification": "modelled",
     "endDate": "1998",
     "completeness": {
+      "soilAmendment": false,
+      "pesticideVeterinaryDrug": false,
+      "product": false,
+      "animalPopulation": true,
+      "otherChemical": false,
+      "operation": true,
+      "freshForage": true,
+      "ingredient": true,
+      "liveAnimalInput": true,
+      "seed": true,
+      "waste": true,
       "fertiliser": false,
-      "soilAmendments": false,
-      "pesticidesAntibiotics": false,
       "water": true,
       "electricityFuel": false,
-      "products": false,
       "cropResidue": false,
       "excreta": true,
       "animalFeed": true,
-      "other": false,
       "material": false,
-      "liveAnimals": true,
       "transport": true,
-      "waste": true,
-      "@type": "Completeness",
-      "operations": true
+      "@type": "Completeness"
     },
     "products": [
       {
@@ -220,7 +229,8 @@
       }
     ],
     "cycleDuration": 365,
-    "defaultMethodClassificationDescription": "description"
+    "defaultMethodClassificationDescription": "description",
+    "startDateDefinition": "harvest of previous crop"
   },
   {
     "@id": "sqtjr1okpabo",
@@ -228,22 +238,26 @@
     "endDate": "2011",
     "functionalUnit": "1 ha",
     "completeness": {
+      "soilAmendment": false,
+      "pesticideVeterinaryDrug": false,
+      "product": true,
+      "animalPopulation": true,
+      "otherChemical": false,
+      "operation": true,
+      "freshForage": true,
+      "ingredient": true,
+      "liveAnimalInput": true,
+      "seed": true,
+      "waste": true,
       "fertiliser": false,
-      "soilAmendments": false,
-      "pesticidesAntibiotics": false,
       "water": false,
       "electricityFuel": false,
-      "products": true,
       "cropResidue": false,
       "excreta": true,
-      "other": false,
       "material": false,
       "animalFeed": true,
-      "liveAnimals": true,
       "transport": true,
-      "waste": true,
-      "@type": "Completeness",
-      "operations": true
+      "@type": "Completeness"
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -361,7 +375,8 @@
       }
     ],
     "cycleDuration": 365,
-    "defaultMethodClassificationDescription": "description"
+    "defaultMethodClassificationDescription": "description",
+    "startDateDefinition": "harvest of previous crop"
   },
   {
     "@id": "u26m_6vozv60",
@@ -370,22 +385,26 @@
     "functionalUnit": "1 ha",
     "description": "experiment Urea",
     "completeness": {
+      "soilAmendment": true,
+      "pesticideVeterinaryDrug": true,
+      "product": true,
+      "animalPopulation": true,
+      "otherChemical": false,
+      "operation": true,
+      "freshForage": true,
+      "ingredient": true,
+      "liveAnimalInput": true,
+      "seed": true,
+      "waste": true,
       "fertiliser": true,
-      "soilAmendments": true,
-      "pesticidesAntibiotics": true,
       "water": true,
       "electricityFuel": true,
-      "products": true,
       "cropResidue": false,
       "excreta": true,
-      "other": false,
       "material": true,
       "animalFeed": true,
-      "liveAnimals": true,
       "transport": true,
-      "waste": true,
-      "@type": "Completeness",
-      "operations": true
+      "@type": "Completeness"
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -488,7 +507,8 @@
       }
     ],
     "cycleDuration": 365,
-    "defaultMethodClassificationDescription": "description"
+    "defaultMethodClassificationDescription": "description",
+    "startDateDefinition": "harvest of previous crop"
   },
   {
     "@id": "zgtqhcjiwjf1",
@@ -497,22 +517,26 @@
     "functionalUnit": "1 ha",
     "description": "experiment Urea+DCD",
     "completeness": {
+      "soilAmendment": true,
+      "pesticideVeterinaryDrug": true,
+      "product": true,
+      "animalPopulation": true,
+      "otherChemical": false,
+      "operation": true,
+      "freshForage": true,
+      "ingredient": true,
+      "liveAnimalInput": true,
+      "seed": true,
+      "waste": true,
       "fertiliser": true,
-      "soilAmendments": true,
-      "pesticidesAntibiotics": true,
       "water": true,
       "electricityFuel": true,
-      "products": true,
       "cropResidue": false,
       "excreta": true,
-      "other": false,
       "material": true,
       "animalFeed": true,
-      "liveAnimals": true,
       "transport": true,
-      "waste": true,
-      "@type": "Completeness",
-      "operations": true
+      "@type": "Completeness"
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -624,7 +648,8 @@
       }
     ],
     "cycleDuration": 365,
-    "defaultMethodClassificationDescription": "description"
+    "defaultMethodClassificationDescription": "description",
+    "startDateDefinition": "harvest of previous crop"
   },
   {
     "@id": "6-j9sipsekrg",
@@ -633,22 +658,26 @@
     "functionalUnit": "1 ha",
     "description": "experiment AN4",
     "completeness": {
+      "soilAmendment": true,
+      "pesticideVeterinaryDrug": true,
+      "product": true,
+      "animalPopulation": true,
+      "otherChemical": false,
+      "operation": true,
+      "freshForage": true,
+      "ingredient": true,
+      "liveAnimalInput": true,
+      "seed": true,
+      "waste": true,
       "fertiliser": true,
-      "soilAmendments": true,
-      "pesticidesAntibiotics": true,
       "water": true,
       "electricityFuel": true,
-      "products": true,
       "cropResidue": false,
       "excreta": true,
-      "other": false,
       "material": true,
       "animalFeed": true,
-      "liveAnimals": true,
       "transport": true,
-      "waste": true,
-      "@type": "Completeness",
-      "operations": true
+      "@type": "Completeness"
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -751,7 +780,8 @@
       }
     ],
     "cycleDuration": 365,
-    "defaultMethodClassificationDescription": "description"
+    "defaultMethodClassificationDescription": "description",
+    "startDateDefinition": "harvest of previous crop"
   },
   {
     "@id": "mpbh6rfhskjn",
@@ -760,22 +790,26 @@
     "functionalUnit": "1 ha",
     "description": "experiment AN3",
     "completeness": {
+      "soilAmendment": true,
+      "pesticideVeterinaryDrug": true,
+      "product": true,
+      "animalPopulation": true,
+      "otherChemical": false,
+      "operation": true,
+      "freshForage": true,
+      "ingredient": true,
+      "liveAnimalInput": true,
+      "seed": true,
+      "waste": true,
       "fertiliser": true,
-      "soilAmendments": true,
-      "pesticidesAntibiotics": true,
       "water": true,
       "electricityFuel": true,
-      "products": true,
       "cropResidue": false,
       "excreta": true,
-      "other": false,
       "material": true,
       "animalFeed": true,
-      "liveAnimals": true,
       "transport": true,
-      "waste": true,
-      "@type": "Completeness",
-      "operations": true
+      "@type": "Completeness"
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -893,7 +927,8 @@
       }
     ],
     "cycleDuration": 365,
-    "defaultMethodClassificationDescription": "description"
+    "defaultMethodClassificationDescription": "description",
+    "startDateDefinition": "harvest of previous crop"
   },
   {
     "@id": "tjcchpb3b01s",
@@ -902,22 +937,26 @@
     "functionalUnit": "1 ha",
     "description": "experiment AN+DCD",
     "completeness": {
+      "soilAmendment": true,
+      "pesticideVeterinaryDrug": true,
+      "product": true,
+      "animalPopulation": true,
+      "otherChemical": false,
+      "operation": true,
+      "freshForage": true,
+      "ingredient": true,
+      "liveAnimalInput": true,
+      "seed": true,
+      "waste": true,
       "fertiliser": true,
-      "soilAmendments": true,
-      "pesticidesAntibiotics": true,
       "water": true,
       "electricityFuel": true,
-      "products": true,
       "cropResidue": false,
       "excreta": true,
-      "other": false,
       "material": true,
       "animalFeed": true,
-      "liveAnimals": true,
       "transport": true,
-      "waste": true,
-      "@type": "Completeness",
-      "operations": true
+      "@type": "Completeness"
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -1044,7 +1083,8 @@
       }
     ],
     "cycleDuration": 365,
-    "defaultMethodClassificationDescription": "description"
+    "defaultMethodClassificationDescription": "description",
+    "startDateDefinition": "harvest of previous crop"
   },
   {
     "@id": "fgnwljnehwrw",
@@ -1053,22 +1093,26 @@
     "functionalUnit": "1 ha",
     "description": "experiment AN split",
     "completeness": {
+      "soilAmendment": true,
+      "pesticideVeterinaryDrug": false,
+      "product": true,
+      "animalPopulation": true,
+      "otherChemical": false,
+      "operation": true,
+      "freshForage": true,
+      "ingredient": true,
+      "liveAnimalInput": true,
+      "seed": true,
+      "waste": true,
       "fertiliser": true,
-      "soilAmendments": true,
-      "pesticidesAntibiotics": false,
       "water": true,
       "electricityFuel": true,
-      "products": true,
       "cropResidue": false,
       "excreta": true,
-      "other": false,
       "material": true,
       "animalFeed": true,
-      "liveAnimals": true,
       "transport": true,
-      "waste": true,
-      "@type": "Completeness",
-      "operations": true
+      "@type": "Completeness"
     },
     "dataPrivate": true,
     "defaultMethodClassification": "modelled",
@@ -1188,6 +1232,7 @@
       }
     ],
     "cycleDuration": 365,
-    "defaultMethodClassificationDescription": "description"
+    "defaultMethodClassificationDescription": "description",
+    "startDateDefinition": "harvest of previous crop"
   }
 ]

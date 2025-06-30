@@ -2,7 +2,7 @@ import os
 import pandas as pd
 from tests.utils import fixtures_path
 
-from hestia_earth.distribution.utils import drop_incomplete_cycles
+from hestia_earth.distribution.utils.csv import drop_incomplete_cycles
 
 class_path = 'hestia_earth.distribution.utils'
 fixtures_folder = os.path.join(fixtures_path, 'utils')

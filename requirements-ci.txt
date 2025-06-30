@@ -1,5 +1,6 @@
+arviz==0.16.1
+scipy==1.11.3
 pymc==5.0.2
 tqdm
 boto3
 botocore
-scipy

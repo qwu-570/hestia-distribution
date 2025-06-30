@@ -2,7 +2,7 @@ from .utils import get_stats_from_df
 from .utils.storage import file_exists
 from .utils.fao import get_fao_pestuse
 from .utils.priors import FOLDER, read_prior_stats, generate_and_save_priors, get_countries_priors
-from .cycle import PESTICIDE_COLUMN
+from .utils.cycle import PESTICIDE_COLUMN
 
 PRIOR_PEST_FILENAME = 'FAO_Pest_prior_per_country.csv'
 PEST_COLUMN_FAO = 'Pesticides (total)'

@@ -9,21 +9,25 @@
   "defaultMethodClassification": "verified survey data",
   "defaultMethodClassificationDescription": "Data collected through series of direct, semi-structured interviews with producers and further correspondence via post and e-mail",
   "completeness": {
+    "soilAmendment": true,
+    "pesticideVeterinaryDrug": true,
+    "product": true,
+    "animalPopulation": false,
+    "otherChemical": true,
+    "operation": false,
+    "freshForage": true,
+    "ingredient": true,
+    "liveAnimalInput": true,
+    "seed": true,
+    "waste": true,
     "fertiliser": true,
-    "soilAmendments": true,
-    "pesticidesAntibiotics": true,
     "water": false,
     "electricityFuel": false,
-    "products": true,
     "cropResidue": false,
     "excreta": true,
-    "other": true,
     "material": false,
     "animalFeed": true,
-    "waste": true,
-    "liveAnimals": false,
     "transport": false,
-    "operations": false,
     "@type": "Completeness"
   },
   "site": {
@@ -88,7 +92,7 @@
       "term": {
         "@type": "Term",
         "name": "Seed",
-        "termType": "other",
+        "termType": "seed",
         "@id": "seed",
         "units": "kg"
       },
@@ -98,5 +102,6 @@
   "cycleDuration": 365,
   "name": "Wheat, grain - France - 2010 - Farmer baker using animal labo...",
   "schemaVersion": "21.4.0",
-  "dataPrivate": true
+  "dataPrivate": true,
+  "startDateDefinition": "harvest of previous crop"
 }

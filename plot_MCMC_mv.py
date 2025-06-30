@@ -10,15 +10,15 @@ from math import ceil
 load_dotenv()
 
 
-from hestia_earth.distribution.cycle import cycle_yield_distribution
 from hestia_earth.distribution.utils.cycle import (
     YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN,
     _FERT_GROUPS
 )
 from hestia_earth.distribution.utils.MCMC_mv import (
-    _fit_user_data_mv, _get_df_bounds, read_mv, _mv_filename, MV_COLUMNS,
+    _fit_user_data_mv, _get_df_bounds,
     find_likelihood_from_static_file
 )
+from hestia_earth.distribution.cycle import cycle_yield_distribution
 from hestia_earth.distribution.likelihood import generate_likl_file
 from hestia_earth.distribution.posterior_yield import get_post_ensemble as get_yield_ensemble
 from hestia_earth.distribution.posterior_fert import get_post_ensemble as get_fert_ensemble
@@ -76,7 +76,7 @@ def plot_multivariate_static(candidate: list, country_id: str, product_id: str,
                    output_file: str, threshold: float = 0.95):
 
     likl, loc = find_likelihood_from_static_file(candidate, country_id, product_id)
-    plt.imshow(likl[:][loc[1]][loc[2]][:])  # plot N vs Yield 
+    plt.imshow(likl[:][loc[1]][loc[2]][:])  # plot N vs Yield
     plt.plot(candidate[3], candidate[0], color='r')
 
 
@@ -87,7 +87,7 @@ def plot_multivariate_on_demand(candidate: list, country_id: str, product_id: st
     if use_posterior_background:
         columns = FERTILISER_COLUMNS[:3] + [PESTICIDE_COLUMN, YIELD_COLUMN]
         df_background = cycle_yield_distribution({})
-        
+
         df_background[YIELD_COLUMN] = np.concatenate(get_yield_ensemble(country_id, product_id)).flatten()
         for input_id in FERTILISER_COLUMNS[:3]:
             fert_id = _FERT_GROUPS[input_id.strip(')').split('kg ')[-1]]

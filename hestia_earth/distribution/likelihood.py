@@ -2,10 +2,11 @@ from io import BytesIO
 import pandas as pd
 from hestia_earth.schema import TermTermType
 
-from .utils import NO_VALUE, df_to_csv_buffer
+from .utils import NO_VALUE
+from .utils.csv import df_to_csv_buffer
 from .utils.storage import file_exists, load_from_storage, write_to_storage
-from .utils.cycle import find_cycles
-from .cycle import INDEX_COLUMN, cycle_yield_distribution
+from .utils.cycle import INDEX_COLUMN, find_cycles
+from .cycle import cycle_yield_distribution
 
 FOLDER = 'likelihood_files'
 TERM_TYPE_TO_KEY = {

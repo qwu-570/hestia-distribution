@@ -7,7 +7,7 @@ from . import NO_VALUE, is_nonempty_str
 LOOKUP_YIELD = 'region-crop-cropGroupingFaostatProduction-yield.csv'
 LOOKUP_FERTUSE = 'region-inorganicFertiliser-fertilisersUsage.csv'
 LOOKUP_PESTUSE = 'region-crop-pesticidesUsage.csv'
-LOOKUP_AREA = 'region-faostatCroplandArea.csv'
+LOOKUP_AREA = 'region-faostatArea.csv'
 LOOKUP_IRRIGATED = 'region-irrigated.csv'
 LOOKUP_WATER = 'region-irrigationWaterWithdrawal.csv'
 

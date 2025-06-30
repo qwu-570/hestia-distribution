@@ -1,4 +1,4 @@
-cycle.id,Grain yield (kg/ha),completeness.products,Nitrogen (kg N),Phosphorus (kg P2O5),Potassium (kg K2O),Magnesium (kg Mg),completeness.fertiliser,pesticideUnspecifiedAi,completeness.pesticidesAntibiotics,waterSourceUnspecified,completeness.water
+cycle.id,Grain yield (kg/ha),completeness.product,Nitrogen (kg N),Phosphorus (kg P2O5),Potassium (kg K2O),Magnesium (kg Mg),completeness.fertiliser,pesticideUnspecifiedAi,completeness.pesticideVeterinaryDrug,waterSourceUnspecified,completeness.water
 myssd_w9zmyv,1082,False,-,-,-,-,False,-,False,0,True
 yyynddii7ims,7710,False,240,-,-,-,False,-,False,0,True
 sqtjr1okpabo,6737,True,235,-,-,-,False,-,False,-,False

@@ -1,4 +1,5 @@
 from io import BytesIO
+import os
 import json
 import pandas as pd
 import numpy as np
@@ -7,14 +8,11 @@ from hestia_earth.utils.api import download_hestia
 from hestia_earth.utils.tools import non_empty_list
 
 from hestia_earth.distribution.log import logger
-from hestia_earth.distribution.cycle import YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN
 from hestia_earth.distribution.likelihood import generate_likl_file
-from . import (
-    NO_VALUE, df_to_csv_buffer, get_stats_from_df, drop_incomplete_cycles,
-    get_product_ids, _progress
-)
+from . import NO_VALUE, get_stats_from_df, get_product_ids, _progress
+from .csv import df_to_csv_buffer, drop_incomplete_cycles
 from .storage import file_exists, load_from_storage, write_to_storage
-from .cycle import get_input_ids
+from .cycle import YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN, IRRIGATION_COLUMN, get_input_ids
 
 FOLDER = 'posterior_files'
 INDEX_COLUMN = 'term.id'
@@ -58,10 +56,10 @@ def _filter_fert_columns(term: dict):
 
 
 FILTER_COLUMNS_BY_TERM_TYPE = {
-    TermTermType.CROP.value: lambda term: [YIELD_COLUMN, 'completeness.products'],
+    TermTermType.CROP.value: lambda term: [YIELD_COLUMN, 'completeness.product'],
     TermTermType.INORGANICFERTILISER.value: _filter_fert_columns,
     TermTermType.ORGANICFERTILISER.value: _filter_fert_columns,
-    TermTermType.PESTICIDEAI.value: lambda term: [PESTICIDE_COLUMN, 'completeness.pesticidesAntibiotics'],
+    TermTermType.PESTICIDEAI.value: lambda term: [PESTICIDE_COLUMN, 'completeness.pesticideVeterinaryDrug'],
     TermTermType.WATER.value: lambda term: [IRRIGATION_COLUMN, 'completeness.water']
 }
 
@@ -99,8 +97,8 @@ def _write_post(country_id: str, product_id: str, term_id: str, filepath: str, d
     return data.get('posterior', {}).get('mu', []), data.get('posterior', {}).get('sd', [])
 
 
-def _post_filename(country_id: str, product_id: str = '', term_id: str = ''):
-    return f"{'_'.join(non_empty_list(['posterior', country_id, product_id, term_id]))}.json"
+def _post_filename(country_id: str, product_id: str = '', term_id: str = '', ext: str = 'json'):
+    return f"{'_'.join(non_empty_list(['posterior', country_id, product_id, term_id]))}.{ext}"
 
 
 def get_esemble_means(mu_ensemble: list, sd_ensemble: list):
@@ -132,7 +130,7 @@ def get_post_ensemble_data(
     country_id: str, product_id: str, term_id: str = '',
     overwrite=False, df_prior: pd.DataFrame = None, generate_prior=None
 ):
-    filepath = f"{FOLDER}/{_post_filename(country_id, product_id, term_id)}"
+    filepath = os.path.join(FOLDER, _post_filename(country_id, product_id, term_id))
     read_existing = file_exists(filepath) and not overwrite
     return _read_post(filepath) if read_existing else _write_post(country_id, product_id, term_id,
                                                                   filepath, df_prior, generate_prior)
@@ -165,7 +163,7 @@ def update_all_post_data(
     product_ids = product_ids or get_product_ids()
 
     # try to load existing file as it may contain other posterior data that should not be replaced
-    filepath = f"{FOLDER}/posterior_{country_id}.csv"
+    filepath = os.path.join(FOLDER, _post_filename(country_id, ext='csv'))
     df = _read_all_post_data(filepath, product_ids)
 
     for product_id in _progress(product_ids):
@@ -188,6 +186,7 @@ def update_all_post_data(
 
 
 def get_post_data(country_id: str, product_id: str, column: str = YIELD_COLUMN):
-    data = load_from_storage(f"{FOLDER}/posterior_{country_id}.csv")
+    filepath = os.path.join(FOLDER, _post_filename(country_id, ext='csv'))
+    data = load_from_storage(filepath)
     df = pd.read_csv(BytesIO(data), index_col=INDEX_COLUMN, dtype=object)
     return get_stats_from_df(df, column, product_id)

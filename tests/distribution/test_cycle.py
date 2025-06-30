@@ -3,9 +3,12 @@ import os
 import json
 from tests.utils import fixtures_path, round_df_column
 
-from hestia_earth.distribution.cycle import (
+from hestia_earth.distribution.utils.cycle import (
     INDEX_COLUMN, YIELD_COLUMN, PESTICIDE_COLUMN, IRRIGATION_COLUMN,
-    cycle_yield_distribution, group_cycle_inputs, get_input_group, _convert_to_nutrient
+    get_input_group, _convert_to_nutrient
+)
+from hestia_earth.distribution.cycle import (
+    cycle_yield_distribution, group_cycle_inputs
 )
 
 fixtures_folder = os.path.join(fixtures_path, 'cycle')

@@ -1,11 +1,11 @@
 import numpy as np
 import os
 import json
+from hestia_earth.utils.tools import non_empty_list
 
 from hestia_earth.distribution.likelihood import generate_likl_file
-from hestia_earth.utils.tools import non_empty_list
-from .cycle import YIELD_COLUMN, FERTILISER_COLUMNS
 from . import get_product_ids, _progress
+from .cycle import YIELD_COLUMN, FERTILISER_COLUMNS
 from .storage import file_exists, write_to_storage, load_from_storage
 
 

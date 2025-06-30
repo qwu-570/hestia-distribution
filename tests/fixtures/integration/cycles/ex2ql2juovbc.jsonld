@@ -7,21 +7,25 @@
   "defaultMethodClassification": "physical measurement",
   "defaultMethodClassificationDescription": "Data taken from the Broadbalk field experiment",
   "completeness": {
+    "soilAmendment": true,
+    "pesticideVeterinaryDrug": false,
+    "product": true,
+    "animalPopulation": true,
+    "otherChemical": false,
+    "operation": false,
+    "freshForage": true,
+    "ingredient": true,
+    "liveAnimalInput": true,
+    "seed": true,
+    "waste": true,
     "fertiliser": true,
-    "soilAmendments": true,
-    "pesticidesAntibiotics": false,
     "water": true,
     "electricityFuel": false,
-    "products": true,
     "cropResidue": false,
     "excreta": true,
-    "other": false,
     "material": true,
     "animalFeed": true,
-    "waste": true,
-    "liveAnimals": true,
     "transport": true,
-    "operations": false,
     "@type": "Completeness"
   },
   "site": {
@@ -160,5 +164,6 @@
   "cycleDuration": 365,
   "name": "Wheat, grain - Hertfordshire, United Kingdom - 2000 - N rate 144 kg/ha",
   "schemaVersion": "19.0.0",
-  "dataPrivate": true
+  "dataPrivate": true,
+  "startDateDefinition": "harvest of previous crop"
 }

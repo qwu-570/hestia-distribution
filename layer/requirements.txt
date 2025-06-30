@@ -1,1 +1,1 @@
-hestia_earth.schema
+hestia-earth-schema

@@ -1,4 +1,4 @@
 [flake8]
-exclude = node_modules, generate_*, plot_*
+exclude = node_modules, generate_*, plot_*, layer
 max-line-length = 120
 max-complexity = 6

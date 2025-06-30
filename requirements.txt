@@ -1,4 +1,4 @@
-hestia_earth.schema>=14.0.0
-hestia_earth.utils>=0.10.0
+hestia-earth-schema>=33.0.0
+hestia-earth-utils>=0.14.0
 numpy==1.25.0
 pandas>=1.2.0

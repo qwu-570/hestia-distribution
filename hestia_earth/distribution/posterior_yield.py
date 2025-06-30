@@ -1,10 +1,8 @@
-import pandas as pd
-
 from .utils.posterior import update_all_post_data, get_post_data, get_post_ensemble_data
 from .prior_yield import generate_prior_yield_file
 
 
-def get_post_ensemble(country_id: str, product_id: str, overwrite=False, df_prior: pd.DataFrame = None):
+def get_post_ensemble(country_id: str, product_id: str, overwrite=False, df_prior=None):
     """
     Return posterior data for a given country and a given product.
     If posterior file exisits, data will be read in; otherwise, generate posterior data and store
