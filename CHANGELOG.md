@@ -2,6 +2,27 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.2.0](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.1.0...v0.2.0) (2025-06-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* **requirements:** Must install `numpy` and `pandas` separately.
+* **cycle:** Requires `schema` version `33` and above.
+
+### Features
+
+* **cycle:** move functions to utils to skip pandas requirement ([35d2a34](https://gitlab.com/hestia-earth/hestia-distribution/commit/35d2a34b8c32caaf165cce9e2acd5d350c78aa2b))
+
+
+### Bug Fixes
+
+* **integration:** zero division error ([38a1483](https://gitlab.com/hestia-earth/hestia-distribution/commit/38a1483bb6cc89bbda233db6a4e68bf45ac12a3d))
+* **multivariate:** use scipy only to generate data ([3ef3394](https://gitlab.com/hestia-earth/hestia-distribution/commit/3ef33941ba5c94fb30e4db4473c6d19cb75d6776))
+
+
+* **requirements:** remove numpy and pandas ([52a7ba9](https://gitlab.com/hestia-earth/hestia-distribution/commit/52a7ba920a001fba3fb076c1554bad4c3f4b1de1))
+
 ## [0.1.0](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.0.15...v0.1.0) (2023-10-20)
 
 
