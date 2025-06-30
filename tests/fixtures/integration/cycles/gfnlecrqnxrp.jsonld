@@ -7,21 +7,25 @@
   "defaultMethodClassification": "verified survey data",
   "defaultMethodClassificationDescription": "All physical data (yields, variable and fixed costs, gross margins, physical data on fertiliser and pesticide treatments and field operations) was obtained from farm records",
   "completeness": {
+    "soilAmendment": true,
+    "pesticideVeterinaryDrug": true,
+    "product": true,
+    "animalPopulation": true,
+    "otherChemical": true,
+    "operation": true,
+    "freshForage": true,
+    "ingredient": true,
+    "liveAnimalInput": true,
+    "seed": true,
+    "waste": true,
     "fertiliser": true,
-    "soilAmendments": true,
-    "pesticidesAntibiotics": true,
     "water": true,
     "electricityFuel": true,
-    "products": true,
     "cropResidue": false,
     "excreta": true,
-    "other": true,
     "material": true,
     "animalFeed": true,
-    "waste": true,
-    "liveAnimals": true,
     "transport": true,
-    "operations": true,
     "@type": "Completeness"
   },
   "site": {
@@ -114,7 +118,7 @@
       "term": {
         "@type": "Term",
         "name": "Seed",
-        "termType": "other",
+        "termType": "seed",
         "@id": "seed",
         "units": "kg"
       },
@@ -295,5 +299,6 @@
   "cycleDuration": 365,
   "name": "Wheat, grain - Lincolnshire, United Kingdom - 2005 - Organic production. The farm i...",
   "schemaVersion": "18.1.0",
-  "dataPrivate": true
+  "dataPrivate": true,
+  "startDateDefinition": "harvest of previous crop"
 }

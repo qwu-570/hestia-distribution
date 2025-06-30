@@ -2,7 +2,7 @@ from .utils import get_stats_from_df
 from .utils.storage import file_exists
 from .utils.fao import get_fao_irrigation
 from .utils.priors import FOLDER, read_prior_stats, generate_and_save_priors, get_countries_priors
-from .cycle import IRRIGATION_COLUMN
+from .utils.cycle import IRRIGATION_COLUMN
 
 PRIOR_IRRIGATION_FILENAME = 'FAO_Irrigation_prior_per_country.csv'
 

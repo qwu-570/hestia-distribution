@@ -6,7 +6,7 @@
   "treatment": "Wheat-pea intercrop, not N-fertilised",
   "numberOfReplications": 3,
   "startDate": "2007-10-26",
-  "startDateDefinition": "sowing date",
+  "startDateDefinition": "harvest of previous crop",
   "endDate": "2008-07-04",
   "functionalUnit": "1 ha",
   "site": {
@@ -64,7 +64,7 @@
       "term": {
         "@type": "Term",
         "name": "Seed",
-        "termType": "other",
+        "termType": "seed",
         "@id": "seed",
         "units": "kg"
       },
@@ -233,22 +233,26 @@
     }
   ],
   "completeness": {
+    "soilAmendment": true,
+    "pesticideVeterinaryDrug": true,
+    "product": true,
+    "animalPopulation": true,
+    "otherChemical": true,
+    "operation": true,
+    "freshForage": true,
+    "ingredient": true,
+    "liveAnimalInput": true,
+    "seed": true,
+    "waste": true,
     "electricityFuel": true,
     "transport": false,
     "material": true,
     "fertiliser": true,
-    "other": true,
-    "pesticidesAntibiotics": true,
-    "soilAmendments": true,
     "water": true,
-    "products": true,
     "cropResidue": false,
     "excreta": true,
     "animalFeed": true,
-    "liveAnimals": true,
-    "waste": true,
-    "@type": "Completeness",
-    "operations": true
+    "@type": "Completeness"
   },
   "cycleDuration": 252,
   "name": "Wheat, grain - La Chapelle-Saint-Sauveur (Commune simple), Varades, Ancenis, Loire-Atlantique, Pays de la Loire, France - 2008-07-04 - Wheat-pea intercrop, not N-fertilised",

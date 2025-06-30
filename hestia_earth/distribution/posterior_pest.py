@@ -1,12 +1,10 @@
-import pandas as pd
-
-from .cycle import PESTICIDE_COLUMN
+from .utils.cycle import PESTICIDE_COLUMN
 from .utils.posterior import update_all_post_data, get_post_data, get_post_ensemble_data
 from .prior_pest import generate_prior_pest_file
 
 
 def get_post_ensemble(country_id: str, product_id: str, sub_class: str = PESTICIDE_COLUMN,
-                      overwrite=False, df_prior: pd.DataFrame = None):
+                      overwrite=False, df_prior=None):
     """
     Return posterior data for a given country, a given product and a given input.
     If posterior file exisits, data will be read in; otherwise, generate posterior data and store

@@ -3,7 +3,7 @@ from hestia_earth.utils.model import find_primary_product
 from tests.utils import is_empty
 from tests.integration.utils import load_posterior_cycles, validate_value, calculate_false_rates
 from hestia_earth.distribution.posterior_pest import get_post
-from hestia_earth.distribution.cycle import sum_pesticides
+from hestia_earth.distribution.utils.cycle import sum_pesticides
 
 # avoid getting the same value multiple times
 _posterior_data = {}
@@ -21,7 +21,7 @@ def _load_posterior(country_id: str, product_id: str):
 
 
 def _should_validate(cycle: dict):
-    return cycle.get('completeness', {}).get('pesticidesAntibiotics', False)  # and not is_empty(sum_pesticides(cycle))
+    return cycle.get('completeness', {}).get('pesticideVeterinaryDrug', False)
 
 
 def _validate_cycle(cycle: dict):

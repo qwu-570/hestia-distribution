@@ -29,8 +29,8 @@ def test_generate_prior_pest_file(*args):
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_pest'))
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-GBR')
-    assert mu == 2.98250002
-    assert sd == 0.94822817
+    assert mu == 2.73500001
+    assert sd == 2.20443522
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_pest'))

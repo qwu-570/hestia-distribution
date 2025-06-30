@@ -1,5 +1,3 @@
-from io import BytesIO
-import pandas as pd
 import numpy as np
 from hestia_earth.schema import SchemaType, TermTermType
 from hestia_earth.utils.lookup import download_lookup
@@ -50,27 +48,14 @@ def get_stats_from_df(df, column: str, row_id: str):
         return None, None  # data could not be parsed
 
 
-def df_to_csv_buffer(df: pd.DataFrame):
-    buffer = BytesIO()
-    df.to_csv(buffer)
-    return buffer.getvalue()
-
-
-def drop_incomplete_cycles(df: pd.DataFrame, col_suffix: str = 'completeness'):
-    df = df.to_frame() if isinstance(df, pd.Series) else df
-    columns = [col for col in df.columns if col.startswith(col_suffix)]
-    for col in columns:
-        df = df[df[col]].drop(col, axis=1)
-    return df
-
-
 def _progress(values: list):
     import os
     # disable when using on AWS
     if os.environ.get('AWS_REGION') is None:
         try:
-
             from tqdm import tqdm
             return tqdm(values)
         except ModuleNotFoundError:
             return values
+    else:
+        return values

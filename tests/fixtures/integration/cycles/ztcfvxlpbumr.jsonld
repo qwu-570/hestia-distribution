@@ -9,21 +9,25 @@
   "defaultMethodClassification": "verified survey data",
   "defaultMethodClassificationDescription": "Data provided by the chamber of agriculture of the Eure et Loire region",
   "completeness": {
+    "soilAmendment": true,
+    "pesticideVeterinaryDrug": true,
+    "product": true,
+    "animalPopulation": false,
+    "otherChemical": true,
+    "operation": false,
+    "freshForage": true,
+    "ingredient": true,
+    "liveAnimalInput": true,
+    "seed": true,
+    "waste": true,
     "fertiliser": true,
-    "soilAmendments": true,
-    "pesticidesAntibiotics": true,
     "water": false,
     "electricityFuel": false,
-    "products": true,
     "cropResidue": false,
     "excreta": true,
-    "other": true,
     "material": false,
     "animalFeed": true,
-    "waste": true,
-    "liveAnimals": false,
     "transport": false,
-    "operations": false,
     "@type": "Completeness"
   },
   "site": {
@@ -179,7 +183,7 @@
       "term": {
         "@type": "Term",
         "name": "Seed",
-        "termType": "other",
+        "termType": "seed",
         "@id": "seed",
         "units": "kg"
       },
@@ -300,5 +304,6 @@
   "cycleDuration": 365,
   "name": "Wheat, grain - Beaucé, France - 2010 - Represents practices of conven...",
   "schemaVersion": "21.4.0",
-  "dataPrivate": true
+  "dataPrivate": true,
+  "startDateDefinition": "harvest of previous crop"
 }

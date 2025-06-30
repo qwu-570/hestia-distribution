@@ -13,7 +13,7 @@ REQUIRES = (HERE / 'requirements.txt').read_text().splitlines()
 
 # This call to setup() does all the work
 setup(
-    name='hestia-earth-distribution',
+    name='hestia_earth_distribution',
     version=VERSION,
     description="Hestia's Distribution library",
     long_description=README,

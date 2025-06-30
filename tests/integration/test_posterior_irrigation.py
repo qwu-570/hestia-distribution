@@ -3,7 +3,7 @@ from hestia_earth.utils.model import find_primary_product
 from tests.utils import is_empty
 from tests.integration.utils import load_posterior_cycles, validate_value, calculate_false_rates
 from hestia_earth.distribution.posterior_irrigation import get_post
-from hestia_earth.distribution.cycle import sum_water
+from hestia_earth.distribution.utils.cycle import sum_water
 
 # avoid getting the same value multiple times
 _posterior_data = {}

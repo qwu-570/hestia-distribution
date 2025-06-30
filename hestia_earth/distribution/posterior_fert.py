@@ -1,11 +1,9 @@
-import pandas as pd
-
 from .utils.cycle import get_fert_group_id, get_fert_ids
 from .utils.posterior import update_all_post_data, get_post_data, get_post_ensemble_data
 from .prior_fert import generate_prior_fert_file
 
 
-def get_post_ensemble(country_id: str, product_id: str, input_id: str, overwrite=False, df_prior: pd.DataFrame = None):
+def get_post_ensemble(country_id: str, product_id: str, input_id: str, overwrite=False, df_prior=None):
     """
     Return posterior data for a given country, a given product and a given input.
     If posterior file exisits, data will be read in; otherwise, generate posterior data and store

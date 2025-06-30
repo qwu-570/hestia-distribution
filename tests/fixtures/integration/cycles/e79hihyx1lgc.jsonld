@@ -7,21 +7,25 @@
   "defaultMethodClassification": "physical measurement",
   "defaultMethodClassificationDescription": "designed experiment",
   "completeness": {
+    "soilAmendment": false,
+    "pesticideVeterinaryDrug": false,
+    "product": true,
+    "animalPopulation": true,
+    "otherChemical": false,
+    "operation": false,
+    "freshForage": true,
+    "ingredient": true,
+    "liveAnimalInput": true,
+    "seed": true,
+    "waste": true,
     "fertiliser": false,
-    "soilAmendments": false,
-    "pesticidesAntibiotics": false,
     "water": false,
     "electricityFuel": false,
-    "products": true,
     "cropResidue": false,
     "excreta": true,
-    "other": false,
     "material": false,
     "animalFeed": true,
-    "waste": true,
-    "liveAnimals": true,
     "transport": false,
-    "operations": false,
     "@type": "Completeness"
   },
   "site": {
@@ -136,5 +140,6 @@
   "cycleDuration": 365,
   "name": "Wheat, grain - Midlothian (Unitary District), Scotland, United Kingdom - 2005 - Liquad UAN 100 kg/ha N",
   "schemaVersion": "19.0.0",
-  "dataPrivate": true
+  "dataPrivate": true,
+  "startDateDefinition": "harvest of previous crop"
 }

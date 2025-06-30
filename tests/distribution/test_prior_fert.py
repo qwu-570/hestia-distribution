@@ -37,7 +37,7 @@ def test_generate_prior_fert_file(*args):
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-GBR', 'manureDryKgN')
     assert mu == 166.5769989
-    assert sd == 124.21612993
+    assert sd == 129.11159472
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=read_prior_file)

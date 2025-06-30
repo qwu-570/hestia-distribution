@@ -1,4 +1,4 @@
-cycle.id,Grain yield (kg/ha),valid_yield,Nitrogen (kg N),valid_bi_n,Phosphorus (kg P2O5),valid_bi_p,Potassium (kg K2O),valid_bi_k,Magnesium (kg Mg),completeness.fertiliser,valid_fert,pesticideUnspecifiedAi,completeness.pesticidesAntibiotics,valid_pest,valid_bi_pest,waterSourceUnspecified,completeness.water,valid_water,valid_mv
+cycle.id,Grain yield (kg/ha),valid_yield,Nitrogen (kg N),valid_bi_n,Phosphorus (kg P2O5),valid_bi_p,Potassium (kg K2O),valid_bi_k,Magnesium (kg Mg),completeness.fertiliser,valid_fert,pesticideUnspecifiedAi,completeness.pesticideVeterinaryDrug,valid_pest,valid_bi_pest,waterSourceUnspecified,completeness.water,valid_water,valid_mv
 4dzw5u1dsser,6720,TRUE,180,TRUE,-,-,-,-,-,FALSE,-,0.1,FALSE,-,-,-,FALSE,-,-
 ye52-_0ntx7u,5520,TRUE,140,TRUE,-,-,-,-,-,FALSE,-,-,FALSE,-,-,-,FALSE,-,-
 h5sbd1pl-7pi,10710,TRUE,180,TRUE,-,-,-,-,-,FALSE,-,-,FALSE,-,-,-,FALSE,-,-

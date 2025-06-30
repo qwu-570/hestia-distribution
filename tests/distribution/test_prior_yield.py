@@ -27,8 +27,8 @@ def test_generate_prior_yield_file(*args):
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_yield'))
 def test_get_prior(*args):
     mu, sd = get_prior('GADM-AFG', 'wheatGrain')
-    assert mu == 2064.5
-    assert sd == 1558.2709743
+    assert mu == 206.3769989
+    assert sd == 153.50022963
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_yield'))

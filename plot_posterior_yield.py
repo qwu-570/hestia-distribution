@@ -5,17 +5,15 @@ import arviz as az
 import matplotlib.pyplot as plt
 from dotenv import load_dotenv
 
-
 load_dotenv()
 
 
 from hestia_earth.distribution.log import logger
 from hestia_earth.distribution.utils import get_stats_from_df
+from hestia_earth.distribution.utils.cycle import YIELD_COLUMN
 from hestia_earth.distribution.posterior_yield import get_post_ensemble
 from hestia_earth.distribution.prior_yield import generate_prior_yield_file
 from hestia_earth.distribution.likelihood import generate_likl_file
-from hestia_earth.distribution.cycle import YIELD_COLUMN
-
 
 
 parser = argparse.ArgumentParser(description='Plot Yield Posterior figures')

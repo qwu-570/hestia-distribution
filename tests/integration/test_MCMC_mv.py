@@ -9,9 +9,9 @@ from tests.utils import fixtures_path
 from tests.integration.utils import load_posterior_cycles, calculate_false_rates
 from hestia_earth.distribution.utils.MCMC_mv import calculate_fit_2d, calculate_fit_mv
 from hestia_earth.distribution.utils.cycle import (
-    YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN  # IRRIGATION_COLUMN
+    YIELD_COLUMN, FERTILISER_COLUMNS, PESTICIDE_COLUMN,
+    sum_fertilisers, sum_pesticides
 )
-from hestia_earth.distribution.cycle import sum_fertilisers, sum_pesticides
 
 class_path = 'hestia_earth.distribution.utils.MCMC_mv'
 

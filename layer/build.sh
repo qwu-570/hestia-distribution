@@ -23,6 +23,8 @@ docker run --rm -v $(pwd):/var/task public.ecr.aws/sam/build-python3.9 pip insta
 # copy the current library
 mkdir -p ${PKG_PATH}hestia_earth
 cp -R "./hestia_earth/${LIBRARY}/" "${PKG_PATH}hestia_earth/${LIBRARY}"
+# remove numpy as already included in another layer
+rm -rf ${PKG_PATH}numpy*
 
 # Removing nonessential files
 find ${PKG_PATH} -type d -name "tests" -exec rm -r {} +

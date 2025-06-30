@@ -8,21 +8,25 @@
   "defaultMethodClassification": "physical measurement",
   "defaultMethodClassificationDescription": "designed experiment for the LINK Integrated Farming Systems (LINK-IFS) Project (1992–1997)",
   "completeness": {
+    "soilAmendment": false,
+    "pesticideVeterinaryDrug": true,
+    "product": true,
+    "animalPopulation": true,
+    "otherChemical": false,
+    "operation": false,
+    "freshForage": true,
+    "ingredient": true,
+    "liveAnimalInput": true,
+    "seed": true,
+    "waste": true,
     "fertiliser": false,
-    "soilAmendments": false,
-    "pesticidesAntibiotics": true,
     "water": false,
     "electricityFuel": false,
-    "products": true,
     "cropResidue": false,
     "excreta": true,
-    "other": false,
     "material": false,
     "animalFeed": true,
-    "waste": true,
-    "liveAnimals": true,
     "transport": false,
-    "operations": false,
     "@type": "Completeness"
   },
   "site": {
@@ -82,5 +86,6 @@
   "cycleDuration": 365,
   "name": "Wheat, grain - Cambridgeshire, United Kingdom - 1997 - Rotation pattern: Winter oilse...",
   "schemaVersion": "19.0.0",
-  "dataPrivate": true
+  "dataPrivate": true,
+  "startDateDefinition": "harvest of previous crop"
 }

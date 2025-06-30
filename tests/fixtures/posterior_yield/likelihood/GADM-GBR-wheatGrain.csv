@@ -1,4 +1,4 @@
-cycle.id,Grain yield (kg/ha),completeness.products
+cycle.id,Grain yield (kg/ha),completeness.product
 cycle1,1082,True
 cycle2,7710,True
 cycle3,6737,False
