@@ -248,7 +248,7 @@ def update_all_mv(country_id: str, sample_size: int = 100, overwrite=False):
         try:
             # try to load existing file
             filepath = _mv_filename(country_id, product_id)
-            if ~os.path.exists(filepath) or overwrite:
+            if not os.path.exists(filepath) or overwrite:
                 update_mv(country_id, product_id, sample_size)
         except KeyError:
             # data on product or country or input does not exist

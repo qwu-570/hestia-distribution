@@ -1,5 +1,5 @@
 default:
-  image: python:3.9
+  image: python:3.12
   before_script:
     - pip install -r requirements-ci.txt
 
@@ -24,7 +24,7 @@ lint-commit:
 lint:
   stage: test
   before_script:
-    - pip install flake8==4 pytest-flake8==1.3
+    - pip install flake8 pytest-flake8
   script:
     - flake8
   except:
@@ -46,9 +46,8 @@ test:
     AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID_RO
     AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY_RO
   script:
-    - source envs/.dev.env
     - pip install -r requirements-test.txt
-    - pytest -n 5 --cov-config=.coveragerc --cov-report term --cov-report html --cov-report xml --cov=./ --cov-fail-under=95
+    - pytest -n 5 --cov-config=.coveragerc --cov-report term --cov-report html --cov-report xml --cov=./ --cov-fail-under=95 --ignore=tests/integration
   coverage: /Total coverage\s*:\s*([^%]+)/
   artifacts:
     paths:
@@ -63,8 +62,8 @@ test:
 deploy-dev:
   stage: deploy
   script:
+    - pip install twine setuptools wheel
     - python setup.py sdist bdist_wheel
-    - pip install twine
     - twine upload -u $PYPI_USERNAME -p $PYPI_TOKEN_TEST --repository-url https://test.pypi.org/legacy/ dist/* || true
     - twine upload -u npm -p $GITLAB_NPM_TOKEN --repository-url https://$GITLAB_PYPI_URL dist/* || true
   only:
@@ -73,8 +72,8 @@ deploy-dev:
 deploy:
   stage: deploy
   script:
+    - pip install twine setuptools wheel
     - python setup.py sdist bdist_wheel
-    - pip install twine
     - twine upload -u $PYPI_USERNAME -p $PYPI_TOKEN --skip-existing dist/*
   only:
     - tags

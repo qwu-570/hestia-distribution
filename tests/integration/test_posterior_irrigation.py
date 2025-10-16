@@ -10,7 +10,7 @@ _posterior_data = {}
 
 
 def _load_posterior(country_id: str, product_id: str):
-    global _posterior_data
+    global _posterior_data  # noqa: F824
 
     if not _posterior_data.get(country_id, {}).get(product_id):
         mu, sd = get_post(country_id, product_id)

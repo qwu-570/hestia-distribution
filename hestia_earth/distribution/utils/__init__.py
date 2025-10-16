@@ -1,6 +1,6 @@
 import numpy as np
 from hestia_earth.schema import SchemaType, TermTermType
-from hestia_earth.utils.lookup import download_lookup
+from hestia_earth.utils.lookup import download_lookup, lookup_term_ids
 from hestia_earth.utils.api import find_node
 
 SIGMA_SCALER = 3.0  # Scaler (for standard deviation) value of the prior
@@ -16,7 +16,7 @@ def get_product_ids():
     List[str]
         A list of Hestia `@id`.
     """
-    return download_lookup('crop.csv')['termid']
+    return lookup_term_ids(download_lookup('crop.csv'))
 
 
 def get_country_ids():
@@ -56,6 +56,5 @@ def _progress(values: list):
             from tqdm import tqdm
             return tqdm(values)
         except ModuleNotFoundError:
-            return values
-    else:
-        return values
+            pass
+    return values

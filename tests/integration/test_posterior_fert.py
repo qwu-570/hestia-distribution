@@ -1,5 +1,4 @@
 from hestia_earth.utils.model import find_primary_product
-
 from tests.utils import is_empty
 from tests.integration.utils import load_posterior_cycles, validate_value, calculate_false_rates
 from hestia_earth.distribution.utils.cycle import get_fert_ids, sum_fertilisers
@@ -10,7 +9,7 @@ _posterior_data = {}
 
 
 def _load_posterior(country_id: str, product_id: str, fert_id: str):
-    global _posterior_data
+    global _posterior_data  # noqa: F824
 
     if not _posterior_data.get(country_id, {}).get(product_id, {}).get(fert_id):
         mu, sd = get_post(country_id, product_id, fert_id)

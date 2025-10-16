@@ -1,6 +1,5 @@
 import numpy as np
-from hestia_earth.schema import SiteSiteType
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name, lookup_columns
 
 from . import NO_VALUE, is_nonempty_str
 
@@ -162,9 +161,7 @@ def _pad_fao_array(series1: np.array, series2: np.array):
 
 
 def get_fao_irrigation(country_id: str, n_years: int = 10):
-
-    def _get_irrigation_rates(irrigation_column: str = 'Irrigation water withdrawal',
-                              landarea_column: str = 'cropland irrigated'):
+    def _get_irrigation_rates(irrigation_column: str, landarea_column: str):
         water_str = get_table_value(lookup_water, 'termid', country_id, column_name(irrigation_column))
         water = fao_str_record_to_array(water_str, n_years=n_years, scaler=1e-9) if is_nonempty_str(water_str) else None
 
@@ -175,12 +172,10 @@ def get_fao_irrigation(country_id: str, n_years: int = 10):
         return year_water_land[0], year_water_land[1] / year_water_land[2]
 
     lookup_irrigated_land = download_lookup(LOOKUP_IRRIGATED)
-    lookup_water = download_lookup(LOOKUP_WATER)
+    land_columns = [v for v in lookup_columns(lookup_irrigated_land) if v != 'termid']
 
-    irri_columns = ['Irrigation water withdrawal', 'Agricultural water withdrawal',
-                    'Total freshwater withdrawal', 'Total water withdrawal']
-    land_columns = ['cropland irrigated', 'agriculture irrigated', 'all irrigated',
-                    'cropland', 'agriculture']
+    lookup_water = download_lookup(LOOKUP_WATER)
+    irri_columns = [v for v in lookup_columns(lookup_water) if v != 'termid']
 
     rates = [_get_irrigation_rates(ir, land) for ir in irri_columns for land in land_columns]
 
@@ -212,5 +207,5 @@ def get_mean_std_per_country_per_product(term_id: str, country_id: str, get_fao_
 
 def get_cropland_area(country_id: str):
     lookup = download_lookup(LOOKUP_AREA)
-    area_str = get_table_value(lookup, 'termid', country_id, column_name(SiteSiteType.CROPLAND.value))
+    area_str = get_table_value(lookup, 'termid', country_id, column_name('Cropland'))
     return fao_str_record_to_array(area_str).mean() if area_str is not None else np.nan

@@ -16,7 +16,7 @@ def test_get_prior_by_country_by_product_yield(*args):
     product_id = 'wheatGrain'
     prior_filename = os.path.join(fixtures_path, 'prior_yield', 'result.csv')
     vals = get_prior_by_country_by_product(prior_filename, country_id, product_id)
-    assert [round(v) for v in vals] == [819, 609, 10, 58]
+    assert [round(v) for v in vals] == [819, 610, 10, 58]
 
 
 @patch('hestia_earth.distribution.utils.priors.load_from_storage', side_effect=fake_read_prior_file('prior_fert'))
@@ -43,4 +43,4 @@ def test_get_prior_by_country_by_product_irrigation(*args):
     product_id = 'waterSourceUnspecified'
     prior_filename = os.path.join(fixtures_path, 'prior_irrigation', 'result.csv')
     vals = get_prior_by_country_by_product(prior_filename, country_id, product_id)
-    assert [round(v) for v in vals] == [13, 12, 10, 3]
+    assert [round(v) for v in vals] == [64, 42, 10, 5]

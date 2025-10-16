@@ -1,5 +1,5 @@
 import pathlib
-from setuptools import find_packages, setup
+from setuptools import find_namespace_packages, setup
 
 from hestia_earth.distribution.version import VERSION
 
@@ -23,13 +23,12 @@ setup(
     author_email='guillaume@hestia.earth',
     license='MIT',
     classifiers=[
-        'License :: OSI Approved :: GNU General Public License v3 (GPLv3)',
-        'Programming Language :: Python :: 3.6',
+        'Programming Language :: Python :: 3.12',
     ],
-    packages=find_packages(exclude=('tests', 'scripts')),
+    packages=find_namespace_packages(include=['hestia_earth.*']),
+    python_requires='>=3.12',
     include_package_data=True,
     install_requires=REQUIRES,
-    python_requires='>=3',
     extras_require={
         "stats": ["pymc", "scipy", "pandas"]
     }

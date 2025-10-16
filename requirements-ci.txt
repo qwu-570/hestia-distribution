@@ -1,9 +1,9 @@
 -r requirements.txt
+pymc
 boto3
 botocore
 arviz==0.16.1
 scipy==1.11.3
-pymc==5.0.2
 tqdm
-numpy==1.25.0
-pandas>=1.2.0
+numpy==1.26.4
+pandas==2.1.4
