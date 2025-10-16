@@ -2,6 +2,36 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [0.3.0](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.2.0...v0.3.0) (2025-10-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* Minimum Python version supported is `3.12`.
+
+# Conflicts:
+#	.flake8
+#	.gitlab-ci.yml
+#	envs/.dev.env
+#	envs/.develop.env
+#	hestia_earth/distribution/utils/__init__.py
+#	layer/build.sh
+#	layer/deploy.sh
+#	requirements-ci.txt
+#	requirements.txt
+#	tests/distribution/test_prior_fert.py
+#	tests/distribution/test_prior_irrigation.py
+#	tests/distribution/test_prior_pest.py
+#	tests/distribution/test_prior_yield.py
+#	tests/distribution/utils/test_priors.py
+#	tests/fixtures/prior_fert/result.csv
+#	tests/fixtures/prior_irrigation/result.csv
+#	tests/fixtures/prior_pest/result.csv
+#	tests/fixtures/prior_yield/result.csv
+#	tests/integration/test_posterior_fert.py
+
+* use python 3.12 ([5d5ef22](https://gitlab.com/hestia-earth/hestia-distribution/commit/5d5ef2202689d7e464c3f1a5c48a672a2f8cc501))
+
 ## [0.2.0](https://gitlab.com/hestia-earth/hestia-distribution/compare/v0.1.0...v0.2.0) (2025-06-30)
 
 
