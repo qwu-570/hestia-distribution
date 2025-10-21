@@ -2,8 +2,6 @@
 pymc
 boto3
 botocore
-arviz==0.16.1
-scipy==1.11.3
+arviz
+scipy
 tqdm
-numpy==1.26.4
-pandas==2.1.4

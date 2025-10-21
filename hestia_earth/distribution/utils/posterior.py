@@ -117,7 +117,7 @@ def get_esemble_means(mu_ensemble: list, sd_ensemble: list):
     tuple(mu, sd)
         The mean of posterior mu and the mean of posterior sigma (sd)
     """
-    return (np.array(mu_ensemble).mean(), np.array(sd_ensemble).mean()) if all([
+    return (float(np.array(mu_ensemble).mean()), float(np.array(sd_ensemble).mean())) if all([
         len(mu_ensemble) > 0,
         len(sd_ensemble) > 0
     ]) else np.nan
@@ -188,5 +188,6 @@ def update_all_post_data(
 def get_post_data(country_id: str, product_id: str, column: str = YIELD_COLUMN):
     filepath = os.path.join(FOLDER, _post_filename(country_id, ext='csv'))
     data = load_from_storage(filepath)
+    print(filepath, data)
     df = pd.read_csv(BytesIO(data), index_col=INDEX_COLUMN, dtype=object)
     return get_stats_from_df(df, column, product_id)

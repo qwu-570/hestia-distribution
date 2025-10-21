@@ -90,13 +90,18 @@ def _weighted_avg_and_cov(values: list, weights: list):
     weights = weights / sum(weights)
     average = np.dot(values, weights)
     variance = np.average((values-average)**2, weights=weights)
-    return (round(average, 8), round(math.sqrt(variance)/average, 8))
+    return (float(round(average, 8)), float(round(math.sqrt(variance)/average, 8)))
 
 
 def _update_stats_with_cov(values: list, cov: float):
     # (mu, scaled_sigma, n, sigma) = val
     return [
-        (val[0], max(round(val[0] * cov, 8), val[1]), val[2], val[3]) if val is not None else None for val in values
+        (
+            float(val[0]),
+            float(max(round(val[0] * cov, 8), val[1])),
+            val[2],
+            float(val[3])
+        ) if val is not None else None for val in values
     ]
 
 

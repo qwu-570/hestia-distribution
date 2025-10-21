@@ -1,4 +1,5 @@
 from hestia_earth.utils.model import find_primary_product
+
 from tests.utils import is_empty
 from tests.integration.utils import load_posterior_cycles, validate_value, calculate_false_rates
 from hestia_earth.distribution.utils.cycle import get_fert_ids, sum_fertilisers

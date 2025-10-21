@@ -1,5 +1,5 @@
 import numpy as np
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name, lookup_columns
+from hestia_earth.utils.lookup import download_lookup, get_table_value, lookup_columns
 
 from . import NO_VALUE, is_nonempty_str
 
@@ -26,7 +26,7 @@ def get_FAO_crop_name(product_id: str):
         FAO Crop product term, e.g. 'Wheat'.
     """
     lookup = download_lookup('crop.csv')
-    return get_table_value(lookup, 'termid', product_id, column_name('cropGroupingFaostatProduction'))
+    return get_table_value(lookup, 'term.id', product_id, 'cropGroupingFaostatProduction')
 
 
 def fao_str_record_to_array(fao_str: str, output_type=np.float32, n_years: int = 10, scaler: int = 1):
@@ -88,7 +88,7 @@ def get_fao_yield(country_id: str, product_id: str, n_years: int = 10):
     """
     lookup = download_lookup(LOOKUP_YIELD)
     product_name = get_FAO_crop_name(product_id)
-    yield_str = get_table_value(lookup, 'termid', country_id, column_name(product_name))
+    yield_str = get_table_value(lookup, 'term.id', country_id, product_name)
     return fao_str_record_to_array(yield_str, n_years=n_years, scaler=10) if is_nonempty_str(yield_str) else None
 
 
@@ -113,7 +113,7 @@ def get_fao_fertuse(country_id: str, fert_id: str, n_years: int = 10):
         A 2-D array with years and yield values from FAO yield record, if successful.
     """
     lookup = download_lookup(LOOKUP_FERTUSE)
-    fert_str = get_table_value(lookup, 'termid', country_id, column_name(fert_id))
+    fert_str = get_table_value(lookup, 'term.id', country_id, fert_id)
     return fao_str_record_to_array(fert_str, np.single, n_years, 1) if is_nonempty_str(fert_str) else None
 
 
@@ -136,8 +136,7 @@ def get_fao_pestuse(country_id: str, pest_col_name: str, n_years: int = 10):
         A 2-D array with years and yield values from FAO yield record, if successful.
     """
     lookup = download_lookup(LOOKUP_PESTUSE)
-    col_name = column_name(pest_col_name).replace('(', '').replace(')', '')
-    output_str = get_table_value(lookup, 'termid', country_id, col_name)
+    output_str = get_table_value(lookup, 'term.id', country_id, pest_col_name)
     return fao_str_record_to_array(output_str, np.single, n_years, 1) if is_nonempty_str(output_str) else None
 
 
@@ -162,20 +161,20 @@ def _pad_fao_array(series1: np.array, series2: np.array):
 
 def get_fao_irrigation(country_id: str, n_years: int = 10):
     def _get_irrigation_rates(irrigation_column: str, landarea_column: str):
-        water_str = get_table_value(lookup_water, 'termid', country_id, column_name(irrigation_column))
+        water_str = get_table_value(lookup_water, 'term.id', country_id, irrigation_column)
         water = fao_str_record_to_array(water_str, n_years=n_years, scaler=1e-9) if is_nonempty_str(water_str) else None
 
-        land_str = get_table_value(lookup_irrigated_land, 'termid', country_id, column_name(landarea_column))
+        land_str = get_table_value(lookup_irrigated_land, 'term.id', country_id, landarea_column)
         land = fao_str_record_to_array(land_str, n_years=n_years, scaler=0.001) if is_nonempty_str(land_str) else None
         year_water_land = _pad_fao_array(water, land)
 
         return year_water_land[0], year_water_land[1] / year_water_land[2]
 
     lookup_irrigated_land = download_lookup(LOOKUP_IRRIGATED)
-    land_columns = [v for v in lookup_columns(lookup_irrigated_land) if v != 'termid']
+    land_columns = [v for v in lookup_columns(lookup_irrigated_land) if v != 'term.id']
 
     lookup_water = download_lookup(LOOKUP_WATER)
-    irri_columns = [v for v in lookup_columns(lookup_water) if v != 'termid']
+    irri_columns = [v for v in lookup_columns(lookup_water) if v != 'term.id']
 
     rates = [_get_irrigation_rates(ir, land) for ir in irri_columns for land in land_columns]
 
@@ -207,5 +206,5 @@ def get_mean_std_per_country_per_product(term_id: str, country_id: str, get_fao_
 
 def get_cropland_area(country_id: str):
     lookup = download_lookup(LOOKUP_AREA)
-    area_str = get_table_value(lookup, 'termid', country_id, column_name('Cropland'))
+    area_str = get_table_value(lookup, 'term.id', country_id, 'Cropland')
     return fao_str_record_to_array(area_str).mean() if area_str is not None else np.nan

@@ -30,6 +30,7 @@ setup(
     include_package_data=True,
     install_requires=REQUIRES,
     extras_require={
-        "stats": ["pymc", "scipy", "pandas"]
+        "stats": ["pymc", "scipy"],
+        "plotting": ["arviz"]
     }
 )

@@ -35,7 +35,7 @@ def get_country_ids():
     return sorted(list(map(lambda n: n['@id'], terms)))
 
 
-def is_nonempty_str(value): return (type(value) in [str, np.str_, np.string_]) and value != '' and value != NO_VALUE
+def is_nonempty_str(value): return (type(value) in [str, np.str_]) and value != '' and value != NO_VALUE
 
 
 def get_stats_from_df(df, column: str, row_id: str):

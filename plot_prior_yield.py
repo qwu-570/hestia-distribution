@@ -6,7 +6,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
-from hestia_earth.utils.lookup import download_lookup, get_table_value, column_name
+from hestia_earth.utils.lookup import download_lookup, get_table_value
 from dotenv import load_dotenv
 
 
@@ -78,11 +78,11 @@ def _create_df_fao():
     lookup = download_lookup(LOOKUP_YIELD)
     fao_products = lookup.dtype.names[1:]
 
-    df_fao = pd.DataFrame(index=lookup['termid'], columns=fao_products)
+    df_fao = pd.DataFrame(index=lookup['term.id'], columns=fao_products)
 
-    for country_id in lookup['termid']:
+    for country_id in lookup['term.id']:
         for product_name in fao_products:
-            fao_yields = get_table_value(lookup, 'termid', country_id, column_name(product_name))
+            fao_yields = get_table_value(lookup, 'term.id', country_id, product_name)
             df_fao.loc[country_id, product_name] = fao_yields
     return df_fao
 
