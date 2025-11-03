@@ -25,8 +25,14 @@ def get_post_ensemble(country_id: str, product_id: str, overwrite=False, df_prio
     tuple(mu, sd)
         List of float storing the posterior mu and sd ensembles.
     """
-    return get_post_ensemble_data(country_id, product_id, 'waterSourceUnspecified', overwrite=overwrite,
-                                  df_prior=df_prior, generate_prior=generate_prior_irrigation_file)
+    return get_post_ensemble_data(
+        country_id,
+        product_id,
+        "waterSourceUnspecified",
+        overwrite=overwrite,
+        df_prior=df_prior,
+        generate_prior=generate_prior_irrigation_file,
+    )
 
 
 def update_all_post(country_id: str, overwrite=True):
@@ -48,7 +54,9 @@ def update_all_post(country_id: str, overwrite=True):
         A DataFrame storing all posterior data.
     """
     df_prior = generate_prior_irrigation_file()
-    return update_all_post_data(df_prior, country_id, columns=[IRRIGATION_COLUMN], overwrite=overwrite)
+    return update_all_post_data(
+        df_prior, country_id, columns=[IRRIGATION_COLUMN], overwrite=overwrite
+    )
 
 
 def get_post(country_id: str, product_id: str):

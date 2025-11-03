@@ -1,14 +1,19 @@
 from .utils import get_stats_from_df
 from .utils.storage import file_exists
 from .utils.fao import get_fao_pestuse
-from .utils.priors import FOLDER, read_prior_stats, generate_and_save_priors, get_countries_priors
+from .utils.priors import (
+    FOLDER,
+    read_prior_stats,
+    generate_and_save_priors,
+    get_countries_priors,
+)
 from .utils.cycle import PESTICIDE_COLUMN
 
-PRIOR_PEST_FILENAME = 'FAO_Pest_prior_per_country.csv'
-PEST_COLUMN_FAO = 'Pesticides (total)'
+PRIOR_PEST_FILENAME = "FAO_Pest_prior_per_country.csv"
+PEST_COLUMN_FAO = "Pesticides (total)"
 
 
-def get_fao_pest(country_id: str, term_id: str = '', n_years: int = 10):
+def get_fao_pest(country_id: str, term_id: str = "", n_years: int = 10):
     """
     Look up the FAO pesticide use per country from the glossary.
 
@@ -50,7 +55,11 @@ def generate_prior_pest_file(overwrite=False):
     """
     filepath = f"{FOLDER}/{PRIOR_PEST_FILENAME}"
     read_existing = file_exists(filepath) and not overwrite
-    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, _get_priors)
+    return (
+        read_prior_stats(filepath)
+        if read_existing
+        else generate_and_save_priors(filepath, _get_priors)
+    )
 
 
 def get_prior(country_id: str):

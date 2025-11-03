@@ -9,13 +9,14 @@ load_dotenv()
 from hestia_earth.distribution.posterior_pest import update_all_post, get_post_ensemble
 
 
-parser = argparse.ArgumentParser(description='Generating Pesticides Posterior Files')
-parser.add_argument('--overwrite', action='store_true',
-                    help='Whether to overwrite existing file')
-parser.add_argument('--country-id', type=str, required=True,
-                    help='Region `@id` from Hestia glossary')
-parser.add_argument('--product-id', type=str,
-                    help='Term `@id` from Hestia glossary')
+parser = argparse.ArgumentParser(description="Generating Pesticides Posterior Files")
+parser.add_argument(
+    "--overwrite", action="store_true", help="Whether to overwrite existing file"
+)
+parser.add_argument(
+    "--country-id", type=str, required=True, help="Region `@id` from Hestia glossary"
+)
+parser.add_argument("--product-id", type=str, help="Term `@id` from Hestia glossary")
 args = parser.parse_args()
 
 

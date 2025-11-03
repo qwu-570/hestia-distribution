@@ -3,8 +3,13 @@ from .utils.posterior import update_all_post_data, get_post_data, get_post_ensem
 from .prior_pest import generate_prior_pest_file
 
 
-def get_post_ensemble(country_id: str, product_id: str, sub_class: str = PESTICIDE_COLUMN,
-                      overwrite=False, df_prior=None):
+def get_post_ensemble(
+    country_id: str,
+    product_id: str,
+    sub_class: str = PESTICIDE_COLUMN,
+    overwrite=False,
+    df_prior=None,
+):
     """
     Return posterior data for a given country, a given product and a given input.
     If posterior file exisits, data will be read in; otherwise, generate posterior data and store
@@ -29,8 +34,14 @@ def get_post_ensemble(country_id: str, product_id: str, sub_class: str = PESTICI
     tuple(mu, sd)
         List of float storing the posterior mu and sd ensembles.
     """
-    return get_post_ensemble_data(country_id, product_id, sub_class,
-                                  overwrite=overwrite, df_prior=df_prior, generate_prior=generate_prior_pest_file)
+    return get_post_ensemble_data(
+        country_id,
+        product_id,
+        sub_class,
+        overwrite=overwrite,
+        df_prior=df_prior,
+        generate_prior=generate_prior_pest_file,
+    )
 
 
 def update_all_post(country_id: str, overwrite=True):
@@ -52,7 +63,9 @@ def update_all_post(country_id: str, overwrite=True):
         A DataFrame storing all posterior data.
     """
     df_prior = generate_prior_pest_file()
-    return update_all_post_data(df_prior, country_id, columns=[PESTICIDE_COLUMN], overwrite=overwrite)
+    return update_all_post_data(
+        df_prior, country_id, columns=[PESTICIDE_COLUMN], overwrite=overwrite
+    )
 
 
 def get_post(country_id: str, product_id: str):

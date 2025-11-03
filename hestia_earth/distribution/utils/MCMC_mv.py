@@ -9,7 +9,7 @@ from .cycle import YIELD_COLUMN, FERTILISER_COLUMNS
 from .storage import file_exists, write_to_storage, load_from_storage
 
 
-FOLDER = 'mv_files'
+FOLDER = "mv_files"
 MV_COLUMNS = FERTILISER_COLUMNS[:3] + [YIELD_COLUMN]
 
 
@@ -25,15 +25,22 @@ def _get_data_bounds(data: list):
     return (data, min(data), max(data)) if len(data) > 0 else ([], None, None)
 
 
-def _get_df_bounds(df, columns: list,):
-    df = df[columns].dropna(axis=0, how='any')
-    results = [_get_data_bounds(df[col].to_list()) for col in columns] if len(df) > 0 else (
-            [None, None, None]
+def _get_df_bounds(
+    df,
+    columns: list,
+):
+    df = df[columns].dropna(axis=0, how="any")
+    results = (
+        [_get_data_bounds(df[col].to_list()) for col in columns]
+        if len(df) > 0
+        else ([None, None, None])
     )
     return [[r[i] for r in results] for i in range(3)]  # [m, mins, maxs]
 
 
-def _fit_user_data_mv(candidate, df, columns: list, return_z: bool = False, dim_x: int = 0, dim_y: int = 1):
+def _fit_user_data_mv(
+    candidate, df, columns: list, return_z: bool = False, dim_x: int = 0, dim_y: int = 1
+):
     m, mins, maxs = _get_df_bounds(df, columns)
 
     plottable = all([m[i] != [] and mins[i] != maxs[i] for i in range(len(m))])
@@ -45,11 +52,16 @@ def _fit_user_data_mv(candidate, df, columns: list, return_z: bool = False, dim_
 
         def calculate_likl(values):
             kernel = st.gaussian_kde(values)
-            return _compute_MC_likelihood(candidate, kernel) if (
-                                          plottable and ~np.isnan(candidate).any()) else None
+            return (
+                _compute_MC_likelihood(candidate, kernel)
+                if (plottable and ~np.isnan(candidate).any())
+                else None
+            )
 
         def calculate_Z(dim_x: int = 0, dim_y: int = 1):
-            X, Y = np.mgrid[mins[dim_x]:maxs[dim_x]:100j, mins[dim_y]:maxs[dim_y]:100j]
+            X, Y = np.mgrid[
+                mins[dim_x] : maxs[dim_x] : 100j, mins[dim_y] : maxs[dim_y] : 100j
+            ]
             positions = np.vstack([X.ravel(), Y.ravel()])
 
             kernel = st.gaussian_kde(values)
@@ -57,16 +69,22 @@ def _fit_user_data_mv(candidate, df, columns: list, return_z: bool = False, dim_
             return Z / Z.sum()
 
         likelihood = calculate_likl(values) if len(df) > 2 else None
-        return likelihood, calculate_Z(dim_x, dim_y) if return_z and plottable else [
-            [mins[dim_x], maxs[dim_x]],
-            [[mins[dim_y], maxs[dim_y]]]
-        ]
+        return likelihood, (
+            calculate_Z(dim_x, dim_y)
+            if return_z and plottable
+            else [[mins[dim_x], maxs[dim_x]], [[mins[dim_y], maxs[dim_y]]]]
+        )
     except ImportError:
         raise ImportError("Run `pip install scipy` to use this functionality")
 
 
-def calculate_fit_mv(candidate: list, country_id: str, product_id: str,
-                     columns=MV_COLUMNS, return_z: bool = False):
+def calculate_fit_mv(
+    candidate: list,
+    country_id: str,
+    product_id: str,
+    columns=MV_COLUMNS,
+    return_z: bool = False,
+):
     """
     Return the likelihood of a combination of candidate values using bivariate or multivariate distribution.
     The returned probability approximates how reasonable the candidate is by using Monte Carlo integration.
@@ -98,9 +116,13 @@ def calculate_fit_mv(candidate: list, country_id: str, product_id: str,
     return _fit_user_data_mv(candidate, df, columns, return_z=return_z)
 
 
-def calculate_fit_2d(candidate: list, country_id: str, product_id: str,
-                     columns=[FERTILISER_COLUMNS[0], YIELD_COLUMN],
-                     return_z: bool = False):
+def calculate_fit_2d(
+    candidate: list,
+    country_id: str,
+    product_id: str,
+    columns=[FERTILISER_COLUMNS[0], YIELD_COLUMN],
+    return_z: bool = False,
+):
     """
     Return the likelihood of a combination of candidate values using bivariate distribution.
     The returned probability approximates how reasonable the candidate is by using Monte Carlo integration.
@@ -130,7 +152,7 @@ def calculate_fit_2d(candidate: list, country_id: str, product_id: str,
     return calculate_fit_mv(candidate, country_id, product_id, columns, return_z)
 
 
-def _mv_filename(country_id: str, product_id: str = ''):
+def _mv_filename(country_id: str, product_id: str = ""):
     return f"{FOLDER}/{'_'.join(non_empty_list(['mv_samples', country_id, product_id]))}.json"
 
 
@@ -164,6 +186,7 @@ def update_mv(country_id: str, product_id: str, sample_size: int = 30):
     values = np.vstack(m)
     try:
         import scipy.stats as st
+
         kernel = st.gaussian_kde(values)
     except ImportError:
         raise ImportError("Run `pip install scipy` to use this functionality")
@@ -181,9 +204,13 @@ def update_mv(country_id: str, product_id: str, sample_size: int = 30):
     # store sample grid and likelihood
     fn = _mv_filename(country_id, product_id)
     data = {
-        'multivariate': {'likelihood': output_likl.tolist(), 'grids': samples.tolist()}
+        "multivariate": {"likelihood": output_likl.tolist(), "grids": samples.tolist()}
     }
-    write_to_storage(fn, json.dumps(data).encode('utf-8')) if not file_exists(fn) else None
+    (
+        write_to_storage(fn, json.dumps(data).encode("utf-8"))
+        if not file_exists(fn)
+        else None
+    )
     return output_likl, samples
 
 
@@ -205,12 +232,14 @@ def read_mv(filename: str):
 
     """
     data = json.loads(load_from_storage(filename))
-    likelihood = data.get('multivariate', {}).get('likelihood', [])
-    sample_grid = data.get('multivariate', {}).get('grids', [])
+    likelihood = data.get("multivariate", {}).get("likelihood", [])
+    sample_grid = data.get("multivariate", {}).get("grids", [])
     return likelihood, sample_grid
 
 
-def get_mv_data(country_id: str, product_id: str, sample_size: int = 30, overwrite=False):
+def get_mv_data(
+    country_id: str, product_id: str, sample_size: int = 30, overwrite=False
+):
     """
     Get static samples on fixed dimensions (MV_COLUMNS) to be used for validaiton or visualisation.
 
@@ -234,7 +263,11 @@ def get_mv_data(country_id: str, product_id: str, sample_size: int = 30, overwri
     """
     filepath = f"{FOLDER}/{_mv_filename(country_id, product_id)}"
     read_existing = file_exists(filepath) and not overwrite
-    return read_mv(filepath) if read_existing else update_mv(country_id, product_id, sample_size=sample_size)
+    return (
+        read_mv(filepath)
+        if read_existing
+        else update_mv(country_id, product_id, sample_size=sample_size)
+    )
 
 
 def update_all_mv(country_id: str, sample_size: int = 100, overwrite=False):
@@ -252,7 +285,7 @@ def update_all_mv(country_id: str, sample_size: int = 100, overwrite=False):
                 update_mv(country_id, product_id, sample_size)
         except KeyError:
             # data on product or country or input does not exist
-            print(f'Not enough likelihood data for {country_id} {product_id}')
+            print(f"Not enough likelihood data for {country_id} {product_id}")
 
 
 def find_likelihood_from_static_file(candidate: list, country_id: str, product_id: str):
@@ -278,10 +311,11 @@ def find_likelihood_from_static_file(candidate: list, country_id: str, product_i
         Positions of candidate on the grid space of each column in MV_COLUMNS
 
     """
+
     def _find_nearest_grid(grid_4d):
         index = [-1] * len(MV_COLUMNS)
         for i, c in enumerate(candidate):
-            index[i] = (np.abs(np.asarray(grid_4d[i])-c)).argmin()
+            index[i] = (np.abs(np.asarray(grid_4d[i]) - c)).argmin()
         return index
 
     likl, grids = read_mv(_mv_filename(country_id, product_id))

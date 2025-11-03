@@ -1,6 +1,9 @@
 from hestia_earth.utils.storage._s3_client import _load_from_bucket, _exists_in_bucket
 from hestia_earth.utils.storage._local_client import _exists_in_folder
-from hestia_earth.utils.storage._azure_client import _load_from_container, _exists_in_container
+from hestia_earth.utils.storage._azure_client import (
+    _load_from_container,
+    _exists_in_container,
+)
 
 from ._s3_client import _get_bucket, _write_to_bucket
 from ._azure_client import _get_container, _write_to_container

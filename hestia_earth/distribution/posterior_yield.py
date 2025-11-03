@@ -24,8 +24,13 @@ def get_post_ensemble(country_id: str, product_id: str, overwrite=False, df_prio
     tuple(mu, sd)
         List of float storing the posterior mu and sd ensembles.
     """
-    return get_post_ensemble_data(country_id, product_id,
-                                  overwrite=overwrite, df_prior=df_prior, generate_prior=generate_prior_yield_file)
+    return get_post_ensemble_data(
+        country_id,
+        product_id,
+        overwrite=overwrite,
+        df_prior=df_prior,
+        generate_prior=generate_prior_yield_file,
+    )
 
 
 def update_all_post(country_id: str, overwrite=True):

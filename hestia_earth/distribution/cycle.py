@@ -1,10 +1,6 @@
 import pandas as pd
 
-from .utils.cycle import (
-    INDEX_COLUMN,
-    group_cycle_inputs,
-    get_totalAI_of_brandnames
-)
+from .utils.cycle import INDEX_COLUMN, group_cycle_inputs, get_totalAI_of_brandnames
 
 
 def cycle_yield_distribution(cycles: list):

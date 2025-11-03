@@ -9,9 +9,10 @@ load_dotenv()
 from hestia_earth.distribution.prior_irrigation import generate_prior_irrigation_file
 
 
-parser = argparse.ArgumentParser(description='Generating Irrigation Priors File')
-parser.add_argument('--overwrite', action='store_true',
-                    help='Whether to overwrite existing file')
+parser = argparse.ArgumentParser(description="Generating Irrigation Priors File")
+parser.add_argument(
+    "--overwrite", action="store_true", help="Whether to overwrite existing file"
+)
 args = parser.parse_args()
 
 

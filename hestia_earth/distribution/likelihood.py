@@ -8,11 +8,11 @@ from .utils.storage import file_exists, load_from_storage, write_to_storage
 from .utils.cycle import INDEX_COLUMN, find_cycles
 from .cycle import cycle_yield_distribution
 
-FOLDER = 'likelihood_files'
+FOLDER = "likelihood_files"
 TERM_TYPE_TO_KEY = {
-    TermTermType.CROP.value: 'products',
-    TermTermType.INORGANICFERTILISER.value: 'inputs',
-    TermTermType.ORGANICFERTILISER.value: 'inputs'
+    TermTermType.CROP.value: "products",
+    TermTermType.INORGANICFERTILISER.value: "inputs",
+    TermTermType.ORGANICFERTILISER.value: "inputs",
 }
 
 
@@ -30,10 +30,13 @@ def _generate_likl_file(country_id: str, product_id: str, filepath: str, limit: 
     return df
 
 
-def likl_filename(country_id: str, product_id: str): return f'{country_id}_{product_id}_non-aggregated_cycles.csv'
+def likl_filename(country_id: str, product_id: str):
+    return f"{country_id}_{product_id}_non-aggregated_cycles.csv"
 
 
-def generate_likl_file(country_id: str, product_id: str, limit: int = 10000, overwrite=False):
+def generate_likl_file(
+    country_id: str, product_id: str, limit: int = 10000, overwrite=False
+):
     """
     Return all likelihood data for a given country and a given product.
     If likelihood file exisits, data will be read in; otherwise, generate likelihood data and store
@@ -57,4 +60,8 @@ def generate_likl_file(country_id: str, product_id: str, limit: int = 10000, ove
     """
     filepath = f"{FOLDER}/{likl_filename(country_id, product_id)}"
     read_existing = file_exists(filepath) and not overwrite
-    return _read_likl_file(filepath) if read_existing else _generate_likl_file(country_id, product_id, filepath, limit)
+    return (
+        _read_likl_file(filepath)
+        if read_existing
+        else _generate_likl_file(country_id, product_id, filepath, limit)
+    )

@@ -2,10 +2,13 @@ from .utils import get_stats_from_df, get_product_ids
 from .utils.storage import file_exists
 from .utils.fao import get_fao_yield
 from .utils.priors import (
-    FOLDER, read_prior_stats, generate_and_save_priors, get_countries_priors
+    FOLDER,
+    read_prior_stats,
+    generate_and_save_priors,
+    get_countries_priors,
 )
 
-PRIOR_YIELD_FILENAME = 'FAO_Yield_prior_per_product_per_country.csv'
+PRIOR_YIELD_FILENAME = "FAO_Yield_prior_per_product_per_country.csv"
 
 
 def _get_priors():
@@ -32,7 +35,11 @@ def generate_prior_yield_file(overwrite=False):
     """
     filepath = f"{FOLDER}/{PRIOR_YIELD_FILENAME}"
     read_existing = file_exists(filepath) and not overwrite
-    return read_prior_stats(filepath) if read_existing else generate_and_save_priors(filepath, _get_priors)
+    return (
+        read_prior_stats(filepath)
+        if read_existing
+        else generate_and_save_priors(filepath, _get_priors)
+    )
 
 
 def get_prior(country_id: str, product_id: str):
